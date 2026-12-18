@@ -123,12 +123,10 @@ p{margin:0}
 .stk .bar i{position:absolute;inset:0 .98% 0 0;background:var(--blue);border-radius:.8rem}
 
 /* 8 отзывы */
-#reviews{position:relative;height:92rem}
+#reviews{position:relative;height:92rem;overflow:hidden}
 .rv-bg{position:absolute;inset:0;background:var(--dark);border-radius:2rem}
 .rv-h{position:absolute;left:4.8rem;top:14rem;color:#fff}
-.rv-track{position:absolute;left:0;right:0;top:26.4rem;display:flex;gap:2.1rem;padding:0 4.8rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 4.8rem;scrollbar-width:none;cursor:grab}
-.rv-track::-webkit-scrollbar{display:none}
-.rv-track.drag{cursor:grabbing;scroll-snap-type:none}
+.rv-track{position:absolute;left:0;top:26.4rem;display:flex;gap:2.1rem;padding:0 4.8rem;will-change:transform}
 .rv{position:relative;flex:none;width:44rem;height:56rem;border-radius:2rem;overflow:hidden;background:#fff;scroll-snap-align:start;user-select:none}
 .rv .ava{position:absolute;left:2.4rem;top:2.4rem;width:5.6rem;height:5.6rem;border-radius:50%;overflow:hidden;background:linear-gradient(90deg,#c7d9ff,#6b8cfa);display:grid;place-items:center;color:#fff;font-weight:700}
 .rv .ava img{width:100%;height:100%;object-fit:cover}
@@ -222,33 +220,42 @@ p{margin:0}
 .fbot .dl2{text-decoration:none}
 @media(hover:hover){.fbot a:hover{opacity:.7}}
 
-@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+.head{transition:translate .6s cubic-bezier(.23,1,.32,1),opacity .35s cubic-bezier(.23,1,.32,1)}.head.away{translate:0 -100%;opacity:0;pointer-events:none}
+.roll{display:inline-flex;white-space:pre}.roll .c{display:inline-block;height:1lh;clip-path:inset(-.12em -.35em)}
+.roll .c i{display:block;font-style:normal;transition:transform .55s cubic-bezier(.23,1,.32,1);transition-delay:calc(var(--i)*16ms)}
+.roll .c i::after{content:attr(data-l);display:block;margin-top:.25em}
+@media(hover:hover){a:hover .roll .c i,button:hover .roll .c i{transform:translateY(calc(-1lh - .25em))}}
+.w{display:inline-block}
+.rv::before{content:"";position:absolute;inset:0;z-index:3;background:rgba(29,29,31,.55);opacity:0;transition:opacity .6s var(--e);pointer-events:none}.rv.dim::before{opacity:1}
+.rv-pr{position:absolute;right:4.8rem;top:21.2rem;width:21.2rem;height:.1rem;background:rgba(255,255,255,.25)}.rv-pr i{position:absolute;left:0;top:-.05rem;height:.2rem;background:#fff;width:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body class="lock">
 
 <div class="pre" id="pre" aria-hidden="true">
   <p class="pct lead" id="pct">0%</p>
-  <div class="letters"><video class="media" src="video/macro.mp4" poster="img/poster-macro.jpg" muted playsinline loop autoplay preload="auto"></video></div>
+  <div class="letters"><video class="media" data-src="video/macro" data-now poster="img/poster-macro.jpg" muted playsinline loop autoplay preload="auto"></video></div>
 </div>
 
 <header class="head" id="head">
-  <a class="logo" href="#hero" aria-label="Сома"><img class="lg-l" src="img/logo.svg" alt=""><img class="lg-d" src="img/logo-dark.svg" alt=""></a>
+  <a class="logo" href="#hero" aria-label="Сома"><img decoding="async" class="lg-l" src="img/logo.svg" alt=""><img decoding="async" class="lg-d" src="img/logo-dark.svg" alt=""></a>
   <nav class="menu"><a href="#about">О Соме</a><a href="#how">Как работает</a><a href="#faq">Вопросы</a></nav>
-  <a class="btn" id="order" href="#product">Заказать<span class="arr">→</span></a>
+  <a class="btn" id="order" href="#product"><span class="rl">Заказать</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a>
 </header>
 
 <main>
 <section id="hero" data-head="light">
-  <div class="hero-media" id="heroMedia"><video class="media" src="video/hero.mp4" poster="img/poster-hero.jpg" muted playsinline loop autoplay preload="auto"></video></div>
+  <div class="hero-media" id="heroMedia"><video class="media" data-src="video/hero" data-now poster="img/poster-hero.jpg" muted playsinline loop autoplay preload="auto"></video></div>
   <p class="hero-desc lead" id="heroDesc">Персональный камень для работы с&nbsp;эмоциональной болью</p>
 </section>
 
 <section id="about" data-head="light">
   <div class="cards">
-    <div class="card"><div class="ph"><img src="img/card1.webp" alt="" loading="lazy"></div><div class="t" style="left:2.7rem;top:3.3rem"><p class="h3">Впитывает боль</p><p class="lead" style="width:34.9rem">В прямом смысле впитывает вашу эмоциональную боль</p></div></div>
-    <div class="card"><div class="ph"><img src="img/card2.webp" alt="" loading="lazy"></div><div class="t" style="left:3.2rem"><p class="h3">Только для вас</p><p class="lead" style="width:25.4rem">Сома привязывается к&nbsp;той руке, которая коснулась её первой. В&nbsp;другой руке она не&nbsp;работает</p></div></div>
-    <div class="card"><div class="ph"><img src="img/card3.webp" alt="" loading="lazy"></div><div class="t" style="left:2.99rem"><p class="h3">Можно остановить</p><p class="lead" style="width:31rem">Остановиться можно в&nbsp;любой момент: достаточно разжать ладонь</p></div></div>
+    <div class="card"><div class="ph"><img decoding="async" src="img/card1.webp" alt="" loading="lazy"></div><div class="t" style="left:2.7rem;top:3.3rem"><p class="h3">Впитывает боль</p><p class="lead" style="width:34.9rem">В прямом смысле впитывает вашу эмоциональную боль</p></div></div>
+    <div class="card"><div class="ph"><img decoding="async" src="img/card2.webp" alt="" loading="lazy"></div><div class="t" style="left:3.2rem"><p class="h3">Только для вас</p><p class="lead" style="width:25.4rem">Сома привязывается к&nbsp;той руке, которая коснулась её первой. В&nbsp;другой руке она не&nbsp;работает</p></div></div>
+    <div class="card"><div class="ph"><img decoding="async" src="img/card3.webp" alt="" loading="lazy"></div><div class="t" style="left:2.99rem"><p class="h3">Можно остановить</p><p class="lead" style="width:31rem">Остановиться можно в&nbsp;любой момент: достаточно разжать ладонь</p></div></div>
   </div>
 </section>
 
@@ -258,16 +265,16 @@ p{margin:0}
     <p class="h2" id="relA">Расставания, несказанные слова, ошибки, к&nbsp;которым вы возвращаетесь снова и&nbsp;снова</p>
     <p class="h2" id="relB">Можно ли сохранить воспоминание, не&nbsp;сохраняя боль?</p>
   </div>
-  <div class="rel-v" id="relV"><video class="media" src="video/macro.mp4" poster="img/poster-macro.jpg" muted playsinline loop autoplay preload="auto"></video></div>
+  <div class="rel-v" id="relV"><video class="media" data-src="video/macro" poster="img/poster-macro.jpg" muted playsinline loop preload="none"></video></div>
 </section>
 
 <section id="ache" class="scene" data-head="light">
   <p class="ache-h h1" id="acheH">Ведь иногда хочется,<br>чтобы не&nbsp;болело</p>
-  <div class="ache-p" id="acheP"><img class="media" src="img/hands.webp" alt="Сома в ладонях"></div>
+  <div class="ache-p" id="acheP"><img decoding="async" class="media" src="img/hands.webp" alt="Сома в ладонях" loading="lazy"></div>
 </section>
 
 <section id="how" class="scene" data-head="light">
-  <div class="how-v" id="howV"><video class="media" src="video/macro.mp4" poster="img/poster-macro.jpg" muted playsinline loop preload="metadata"></video></div>
+  <div class="how-v" id="howV"><video class="media" data-src="video/macro" poster="img/poster-macro.jpg" muted playsinline loop preload="none"></video></div>
   <div class="how-t" id="howT">
     <div id="s1">
       <p class="lbl lead">Как работает</p>
@@ -293,14 +300,14 @@ p{margin:0}
     <button class="sw" role="radio" aria-checked="false" aria-label="Голубая" data-c="1" style="background:#99c7f7"></button>
     <button class="sw on" role="radio" aria-checked="true" aria-label="Синяя" data-c="2" style="background:#4261f4"></button>
   </div>
-  <div class="stone" id="stoneEl"><div id="lev" style="width:100%;height:100%"><img id="stoneImg" src="img/stone.webp" alt="Сома"></div></div>
-  <div class="card cyc" id="cyc"><div class="ph"><img src="img/card3.webp" alt="" loading="lazy"></div><div class="t" style="left:1.9rem"><p class="h3">Годовой цикл</p><p class="lead" style="width:34.4rem;margin-top:4rem">В годовщину первого прикосновения Сома снова становится прозрачной, но&nbsp;сохраняет свой оттенок.</p></div></div>
+  <div class="stone" id="stoneEl"><div id="lev" style="width:100%;height:100%"><img decoding="async" id="stoneImg" src="img/stone.webp" alt="Сома" loading="lazy"></div></div>
+  <div class="card cyc" id="cyc"><div class="ph"><img decoding="async" src="img/card3.webp" alt="" loading="lazy"></div><div class="t" style="left:1.9rem"><p class="h3">Годовой цикл</p><p class="lead" style="width:34.4rem;margin-top:4rem">В годовщину первого прикосновения Сома снова становится прозрачной, но&nbsp;сохраняет свой оттенок.</p></div></div>
 </section>
 
 <section id="app" class="scene" data-head="light">
   <p class="app-l lead" id="appL">В приложении видно состояние камня и&nbsp;сколько дней осталось до&nbsp;годовщины первого прикосновения.</p>
   <p class="app-r" id="appR">Только самое нужное. Приложение не&nbsp;знает ни&nbsp;ваших воспоминаний, ни&nbsp;ваших переживаний.</p>
-  <div class="phone" id="phone"><img src="img/phone.webp" alt="Приложение «Ваша Сома» в телефоне"><div class="screen" id="screen"><iframe id="appF" title="Прототип приложения «Ваша Сома»" loading="lazy"></iframe></div></div>
+  <div class="phone" id="phone"><img decoding="async" src="img/phone.webp" loading="lazy" alt="Приложение «Ваша Сома» в телефоне"><div class="screen" id="screen"><iframe id="appF" title="Прототип приложения «Ваша Сома»" loading="lazy"></iframe></div></div>
   <div class="stk" id="stk1" style="left:84.6rem;top:30.4rem"><p class="cap">Состояние</p><b>Отдыхает</b></div>
   <div class="stk" id="stk2" style="left:35.4rem;top:66.4rem"><p class="cap">До годовщины первого прикосновения</p><p style="display:flex;gap:.6rem;align-items:baseline"><b>3</b><span class="cap">дня</span></p><div class="bar"><i></i></div></div>
 </section>
@@ -308,11 +315,12 @@ p{margin:0}
 <section id="reviews" data-head="dark">
   <div class="rv-bg" id="rvBg"></div>
   <p class="rv-h h1" id="rvH">Истории покупателей</p>
-  <div class="rv-track" id="rvT" tabindex="0" aria-label="Отзывы, листаются вбок"></div>
+  <div class="rv-pr" aria-hidden="true"><i id="rvP"></i></div>
+  <div class="rv-track" id="rvT" aria-label="Отзывы"></div>
 </section>
 
 <section id="pause" data-head="light">
-  <div class="pv" id="pv"><video class="media" src="video/touch.mp4" poster="img/poster-touch.jpg" muted playsinline loop preload="metadata"></video></div>
+  <div class="pv" id="pv"><video class="media" data-src="video/touch" poster="img/poster-touch.jpg" muted playsinline loop preload="none"></video></div>
 </section>
 
 <section id="faq" data-head="dark">
@@ -327,16 +335,16 @@ p{margin:0}
 <section id="product" data-head="light">
   <div class="gal pa">
     <div class="ths" id="ths">
-      <button class="th stn on" aria-label="Фото 1"><img src="img/thumb-stone.webp" alt=""></button>
-      <button class="th" aria-label="Фото 2"><img src="img/hands.webp" alt=""></button>
-      <button class="th" aria-label="Фото 3"><img src="img/closeup.webp" alt=""></button>
-      <button class="th" aria-label="Фото 4"><img src="img/touch.webp" alt=""></button>
+      <button class="th stn on" aria-label="Фото 1"><img decoding="async" loading="lazy" src="img/thumb-stone.webp" alt=""></button>
+      <button class="th" aria-label="Фото 2"><img decoding="async" loading="lazy" src="img/th-hands.webp" alt=""></button>
+      <button class="th" aria-label="Фото 3"><img decoding="async" loading="lazy" src="img/th-closeup.webp" alt=""></button>
+      <button class="th" aria-label="Фото 4"><img decoding="async" loading="lazy" src="img/th-touch.webp" alt=""></button>
     </div>
     <div class="stage" id="stage">
-      <div class="sl on"><img class="gst" src="img/stone.webp" alt="Сома"></div>
-      <div class="sl"><img src="img/hands.webp" alt="Сома в ладонях" loading="lazy"></div>
-      <div class="sl"><img src="img/closeup.webp" alt="Поверхность Сомы крупно" loading="lazy"></div>
-      <div class="sl"><img src="img/touch.webp" alt="Касание Сомы" loading="lazy"></div>
+      <div class="sl on"><img decoding="async" class="gst" src="img/stone.webp" alt="Сома" loading="lazy"></div>
+      <div class="sl"><img decoding="async" src="img/hands.webp" alt="Сома в ладонях" loading="lazy"></div>
+      <div class="sl"><img decoding="async" src="img/closeup.webp" alt="Поверхность Сомы крупно" loading="lazy"></div>
+      <div class="sl"><img decoding="async" src="img/touch.webp" alt="Касание Сомы" loading="lazy"></div>
     </div>
   </div>
   <div class="pinfo">
@@ -348,15 +356,15 @@ p{margin:0}
       <div class="sizes" id="sizes" role="radiogroup" aria-label="Размер"><span class="szi" id="szi"></span><button class="sz" role="radio" data-s="S">S</button><button class="sz on" role="radio" aria-checked="true" data-s="M">M</button><button class="sz" role="radio" data-s="L">L</button></div>
       <p class="hint cap"><span class="m" id="hint">M — ладонь 8–9,5 см</span><a href="#product">Как измерить ладонь</a></p>
     </div>
-    <a class="btn pa" href="#product">Оформить заказ<span class="arr">→</span></a>
+    <a class="btn pa" href="#product"><span class="rl">Оформить заказ</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a>
   </div>
   <div class="chars" id="chars">
     <p class="cp">Характеристики</p>
-    <div class="cph" id="cph"><img id="cphA" alt=""><img id="cphB" alt="" style="opacity:0"></div>
+    <div class="cph" id="cph"><img decoding="async" id="cphA" alt=""><img decoding="async" id="cphB" alt="" style="opacity:0"></div>
   </div>
   <footer class="foot" id="foot">
     <nav class="fnav cap" id="fnav"><a href="#about">О Соме</a><a href="#how">Как работает</a><a href="#how">Когда отпустить</a><a href="#faq">Вопросы</a><a href="#product">Заказ</a></nav>
-    <div class="letters" id="fLet"><video class="media" src="video/macro.mp4" poster="img/poster-macro.jpg" muted playsinline loop preload="metadata"></video></div>
+    <div class="letters" id="fLet"><video class="media" data-src="video/macro" poster="img/poster-macro.jpg" muted playsinline loop preload="none"></video></div>
     <div class="fbot" id="fbot"><a class="dl" href="#product">Скачать инструкцию ↗</a><span class="cap">© 2026 Сома</span><a class="dl2 cap" href="#product">Скачать карту смягчения ↗</a></div>
   </footer>
 </section>
@@ -393,9 +401,9 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* разметка из данных (тексты из макета) */
 $('#rvT').innerHTML=RV.map(([k,l,q,n,s])=>`<article class="rv">
- <div class="ava">${AVA[k]?`<img src="img/ava-${k}.webp" alt="">`:l}</div>
+ <div class="ava">${AVA[k]?`<img decoding="async" src="img/ava-${k}.webp" alt="" loading="lazy">`:l}</div>
  <p class="q">${q}</p><p class="nm lead">${n}</p><p class="sb">${s}</p>
- <div class="ph"><img src="img/rev-${k}.webp" alt="" loading="lazy"><p class="nm lead">${n}</p><p class="sb">${s}</p></div></article>`).join('');
+ <div class="ph"><img decoding="async" src="img/rev-${k}.webp" alt="" loading="lazy"><p class="nm lead">${n}</p><p class="sb">${s}</p></div></article>`).join('');
 // у Марка в макете нет текста отзыва: показываю только имя, как в Figma
 $$('.rv')[1].querySelector('.q').remove();
 $('#qs').innerHTML=FAQ.map(([q,a],i)=>`<div class="qi"><button class="qr" aria-expanded="false" aria-controls="qa${i}"><span>${q}</span><span class="pm" aria-hidden="true"></span></button><div class="qa" id="qa${i}"><div><p>${a}</p></div></div></div>`).join('');
@@ -412,17 +420,27 @@ const szs=$$('.sz');
 function setSize(b){szs.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});$('#szi').style.transform=`translateX(${b.offsetLeft}px)`;$('#hint').textContent=HINT[b.dataset.s]}
 szs.forEach(b=>b.addEventListener('click',()=>setSize(b)));
 
-/* перетаскивание отзывов мышью */
-{const t=$('#rvT');let d=0,x0=0,s0=0,moved=0;
- t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d=1;moved=0;x0=e.clientX;s0=t.scrollLeft;t.classList.add('drag')});
- addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-x0;if(Math.abs(dx)>3)moved=1;t.scrollLeft=s0-dx});
- addEventListener('pointerup',()=>{if(!d)return;d=0;t.classList.remove('drag');const w=t.querySelector('.rv').offsetWidth+parseFloat(getComputedStyle(t).columnGap);t.scrollTo({left:Math.round(t.scrollLeft/w)*w,behavior:'smooth'})});
- t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const w=t.querySelector('.rv').offsetWidth;t.scrollBy({left:(e.key==='ArrowRight'?1:-1)*w,behavior:'smooth'})}});}
-
-/* видео: играть только на экране */
+/* видео: 1920 на больших и плотных экранах, 1280 на остальных; грузятся по мере приближения */
 const vids=$$('video');
+const vsfx=innerWidth*Math.min(devicePixelRatio||1,2)>1400?'':'-1280';
+const vload=v=>{if(!v.src){v.preload='auto';v.src=v.dataset.src+vsfx+'.mp4'}};
+vids.filter(v=>'now' in v.dataset).forEach(vload);
+{const lio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('video').forEach(v=>{vload(v);if(!reduce&&e.target.id!=='how')v.play().catch(()=>{})});lio.unobserve(e.target)}),{rootMargin:'100% 0px'});
+ new Set(vids.filter(v=>!('now' in v.dataset)).map(v=>v.closest('section'))).forEach(x=>lio.observe(x))}
 if(reduce)vids.forEach(v=>{v.removeAttribute('autoplay');v.pause()});
-else{const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px'});vids.forEach(v=>io.observe(v))}
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.src&&v.closest('#how')===null)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px'});vids.forEach(v=>io.observe(v))}
+
+/* буквы-«барабан» при наведении (как в меню crz.studio) */
+function roll(el){const t=el.textContent;if(!el.closest('[aria-hidden]')&&!el.getAttribute('aria-label'))el.setAttribute('aria-label',t.trim());
+ el.innerHTML='<span class="roll" aria-hidden="true">'+[...t].map((ch,i)=>{const c=ch===' '?'\u00a0':ch;return`<span class="c"><i style="--i:${i}" data-l="${c}">${c}</i></span>`}).join('')+'</span>'}
+$$('.menu a,.fnav a').forEach(roll);
+$$('.btn .rl').forEach(r=>{r.setAttribute('aria-hidden','true');r.closest('.btn').setAttribute('aria-label',r.closest('.btn').textContent.replace('→','').trim());roll(r)});
+/* разбивка текста на слова для проявления из размытия */
+function words(el){const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/([ \t\n]+)/);if(parts.length<2&&!c.textContent.trim())return;const f=document.createDocumentFragment();
+  parts.forEach(p=>{if(!p)return;if(/^[ \t\n]+$/.test(p))f.appendChild(document.createTextNode(' '));else{const w=document.createElement('span');w.className='w';w.textContent=p;f.appendChild(w);out.push(w)}});c.replaceWith(f)}
+  else if(c.nodeType===1&&c.tagName!=='BR'){if(c.classList.contains('pl')){out.push(c)}else walk(c)}})};walk(el);return out}
+['#heroDesc','#relA','#relB','#rvH','#appL','#product .ttl'].forEach(q=>words($(q)));
+$$('.rw .n').forEach(words);
 
 /* прототип приложения в телефоне */
 function fitApp(){const s=$('#screen'),f=$('#appF');f.style.transform=`scale(${s.offsetWidth/390},${s.offsetHeight/824})`}
@@ -442,11 +460,17 @@ function start(){
  const u=()=>innerWidth/1440,E=reduce?'steps(1)':'power2.inOut';
  scrollTo(0,0);
  const head=$('#head'),order=$('#order'),menu=$$('.menu a');
+ const BL=reduce?'blur(0px)':'blur(12px)';
+ /* плавная прокрутка Lenis, синхронно со ScrollTrigger */
+ let lenis=null;
+ if(!reduce&&!touch&&window.Lenis){lenis=new Lenis({lerp:.1,wheelMultiplier:1});window.__lenis=lenis;lenis.on('scroll',ST.update);g.ticker.add(t=>lenis.raf(t*1000));g.ticker.lagSmoothing(0);lenis.stop()}
+ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();
+  const y=t.getBoundingClientRect().top+scrollY;if(lenis)lenis.scrollTo(y,{duration:1.6});else scrollTo({top:y,behavior:reduce?'auto':'smooth'})}));
 
  /* --- 1 прелоадер и первый экран: одна непрерывная анимация --- */
  const hm=$('#heroMedia'),hv=hm.querySelector('video');
  const heroBtnY=()=>innerHeight-136*u()-28*u();
- const intro=g.timeline({defaults:{ease:'power3.inOut'},onComplete:()=>{g.set(hm,{clearProps:'left,top,width,height,borderRadius'});document.body.classList.remove('lock');ST.refresh()}});
+ const intro=g.timeline({defaults:{ease:'power3.inOut'},onComplete:()=>{g.set(hm,{clearProps:'left,top,width,height,borderRadius'});document.body.classList.remove('lock');lenis&&lenis.start();ST.refresh()}});
  g.set([$('.logo'),$('#heroDesc'),order],{autoAlpha:0});
  if(reduce){intro.to('#pre',{autoAlpha:0,duration:.3}).set([$('.logo'),$('#heroDesc'),order],{autoAlpha:1})}
  else{
@@ -463,17 +487,23 @@ function start(){
  g.fromTo(order,{y:heroBtnY},{y:0,ease:'none',immediateRender:true,scrollTrigger:{trigger:'#hero',start:'top top',end:()=>'+='+innerHeight*.45,scrub:reduce?true:.6,invalidateOnRefresh:true}});
  g.to(menu,{autoAlpha:1,stagger:.15,ease:'none',scrollTrigger:{trigger:'#hero',start:()=>'top+='+innerHeight*.2+' top',end:()=>'+='+innerHeight*.3,scrub:reduce?true:.6}});
 
+ if(!reduce){
+  g.fromTo(hv,{yPercent:0,scale:1},{yPercent:14,scale:1.08,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+  g.fromTo('#heroDesc .w',{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(10px)',stagger:.12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:()=>'+='+innerHeight*.5,scrub:true}});}
+ /* шапка прячется при прокрутке вниз и возвращается при прокрутке вверх */
+ {let last=0;addEventListener('scroll',()=>{const y=scrollY,lim=innerHeight*.9;if(y<lim)head.classList.remove('away');else if(y>last+6)head.classList.add('away');else if(y<last-6)head.classList.remove('away');last=y},{passive:true})}
  const mm=g.matchMedia();
  /* --- 3 полноэкранное видео → «Отпустите» --- */
  {const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#release',start:'top top',end:'+=380%',pin:true,scrub:reduce?true:.8}});
-  g.set('#relT',{y:80*u()});g.set(['#relA','#relB'],{autoAlpha:0});g.set('#relT',{autoAlpha:0});
+  g.set('#relT',{y:80*u()});g.set(['#relA','#relB'],{autoAlpha:0});g.set('#relT',{autoAlpha:0});g.set(['#relA .w','#relB .w'],{opacity:0});
   tl.to({},{duration:.6})
    .to('#relV',{autoAlpha:0,scale:1.04,duration:.8})
    .fromTo('#relT',{autoAlpha:0,y:()=>110*u()},{autoAlpha:1,y:()=>80*u(),duration:.6},'-=.2')
    .to('#relT',{y:0,duration:.8},'+=.2')
-   .fromTo('#relA',{autoAlpha:0,y:()=>20*u()},{autoAlpha:1,y:0,duration:.7},'<.15')
-   .to('#relA',{autoAlpha:0,y:()=>-14*u(),duration:.6},'+=.5')
-   .fromTo('#relB',{autoAlpha:0,y:()=>14*u()},{autoAlpha:1,y:0,duration:.6},'<.3')
+   .set(['#relA','#relB'],{autoAlpha:1},'<')
+   .fromTo('#relA .w',{opacity:0,filter:BL,y:()=>12*u()},{opacity:1,filter:'blur(0px)',y:0,duration:.5,stagger:.04},'<.15')
+   .to('#relA .w',{opacity:0,filter:BL,duration:.4,stagger:.03},'+=.5')
+   .fromTo('#relB .w',{opacity:0,filter:BL,y:()=>12*u()},{opacity:1,filter:'blur(0px)',y:0,duration:.5,stagger:.05},'-=.2')
    .to('#relG',{y:()=>-24*u(),duration:.8},'<-.3')
    .to({},{duration:.5});}
 
@@ -485,13 +515,15 @@ function start(){
 
  /* --- 5 «Как работает»: слова, смена текста, выезд видео --- */
  {const words=$$('#w1>span');
-  g.from([...words,'#s1 .lbl','#s1 .s1sub'],{autoAlpha:0,y:()=>14*u(),duration:reduce?0:.8,stagger:reduce?0:.06,ease:'power2.out',scrollTrigger:{trigger:'#how',start:'top 65%',toggleActions:'play none none reverse'}});
+  g.fromTo(['#s1 .lbl',...words,'#s1 .s1sub'],{opacity:0,filter:BL,y:()=>14*u()},{opacity:1,filter:'blur(0px)',y:0,stagger:.08,ease:'none',immediateRender:true,scrollTrigger:{trigger:'#how',start:'top 85%',end:'top 15%',scrub:reduce?true:.6,invalidateOnRefresh:true}});
+  const w2=$$('#s2 .stm>span');
   const hvid=$('#howV');
   const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#how',start:'top top',end:'+=420%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
   g.set('#s2',{autoAlpha:0});
   tl.to({},{duration:.6})
-   .to('#s1',{autoAlpha:0,y:()=>-10*u(),duration:.7})
-   .fromTo('#s2',{autoAlpha:0,y:()=>10*u()},{autoAlpha:1,y:0,duration:.7},'-=.35')
+   .to(['#s1 .lbl',...words,'#s1 .s1sub'],{opacity:0,filter:BL,y:()=>-10*u(),duration:.5,stagger:.04})
+   .set('#s2',{autoAlpha:1})
+   .fromTo(['#s2 .lbl',...w2,'#s2 .s2sub'],{opacity:0,filter:BL,y:()=>10*u()},{opacity:1,filter:'blur(0px)',y:0,duration:.5,stagger:.05},'-=.15')
    .fromTo(hvid,{left:()=>447*u(),top:()=>innerHeight,width:()=>546*u(),height:()=>307*u(),borderRadius:()=>20*u()},{top:()=>innerHeight-347*u(),duration:.7,ease:reduce?E:'power2.out'},'+=.3')
    .to(hvid,{left:0,top:0,width:()=>innerWidth,height:()=>innerHeight,borderRadius:0,duration:1.1})
    .to('#howT',{color:'#fff',duration:.5},'-=.55')
@@ -503,7 +535,7 @@ function start(){
  {const img=$('#stoneImg'),bgs=$$('.st-bg'),sws=$$('.sw');
   const pick=c=>{sws.forEach(s=>{const on=s.dataset.c==c;s.classList.toggle('on',on);s.setAttribute('aria-checked',on)});bgs.forEach(b=>b.style.opacity=b.dataset.c==c?1:0);img.style.filter=FILT[c]};
   sws.forEach(s=>s.addEventListener('click',()=>pick(s.dataset.c)));pick(2);
-  if(!reduce)g.to('#lev',{y:()=>-10*u(),duration:3.5,ease:'sine.inOut',yoyo:true,repeat:-1});
+  if(!reduce){const lev=g.to('#lev',{y:()=>-10*u(),duration:3.5,ease:'sine.inOut',yoyo:true,repeat:-1,paused:true});ST.create({trigger:'#stone',start:'top bottom',end:'bottom top',onToggle:s=>lev.paused(!s.isActive)})}
   const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#stone',start:'top top',end:'+=260%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
   tl.to({},{duration:1})
    .to(['#stTxt','#sws'],{autoAlpha:0,duration:.4})
@@ -518,8 +550,11 @@ function start(){
   const fit=()=>{const k=u(),th=innerHeight-128*k;return Math.min(1,th/(1083.45*k))};
   const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#app',start:'top top',end:'+=340%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true,
     onUpdate:s=>{if(!loaded&&s.progress>.3){loaded=1;f.src='app/index.html';f.addEventListener('load',fitApp,{once:true})}$('#screen').style.pointerEvents=s.progress>.85?'auto':'none'}}});
+  g.set('#appL',{autoAlpha:0});
   tl.fromTo(ph,{y:()=>innerHeight},{y:0,duration:1,ease:reduce?E:'power2.out'})
-   .fromTo(['#appL','#appR'],{autoAlpha:0,y:()=>16*u()},{autoAlpha:1,y:0,duration:.5,stagger:.15},'-=.2')
+   .set('#appL',{autoAlpha:1},'-=.2')
+   .fromTo('#appL .w',{opacity:0,filter:BL},{opacity:1,filter:'blur(0px)',duration:.5,stagger:.02},'<')
+   .fromTo('#appR',{autoAlpha:0,y:()=>16*u()},{autoAlpha:1,y:0,duration:.5},'-=.3')
    .fromTo('#stk1',{autoAlpha:0,y:()=>24*u(),scale:.94},{autoAlpha:1,y:0,scale:1,duration:.5},'+=.05')
    .fromTo('#stk2',{autoAlpha:0,y:()=>24*u(),scale:.94},{autoAlpha:1,y:0,scale:1,duration:.5},'-=.2')
    .to({},{duration:.4})
@@ -531,7 +566,12 @@ function start(){
 
  /* --- 8 отзывы --- */
  g.fromTo('#rvBg',{opacity:0},{opacity:1,ease:'none',scrollTrigger:{trigger:'#reviews',start:'top 90%',end:'top 35%',scrub:true}});
- g.from(['#rvH',...$$('.rv')],{autoAlpha:0,y:()=>30*u(),duration:reduce?0:.8,stagger:reduce?0:.1,ease:'power2.out',scrollTrigger:{trigger:'#reviews',start:'top 45%',toggleActions:'play none none reverse'}});
+ g.fromTo('#rvH .w',{opacity:0,filter:BL,y:()=>20*u()},{opacity:1,filter:'blur(0px)',y:0,stagger:.12,ease:'none',scrollTrigger:{trigger:'#reviews',start:'top 75%',end:'top 20%',scrub:reduce?true:.6,invalidateOnRefresh:true}});
+ g.fromTo($$('.rv'),{autoAlpha:0,y:()=>40*u()},{autoAlpha:1,y:0,stagger:.08,ease:'none',scrollTrigger:{trigger:'#reviews',start:'top 60%',end:'top 5%',scrub:reduce?true:.6,invalidateOnRefresh:true}});
+ {const tr=$('#rvT'),cards=$$('.rv'),bar=$('#rvP'),dist=()=>Math.max(0,tr.scrollWidth-innerWidth);
+  const dim=()=>cards.forEach(c=>{const r=c.getBoundingClientRect();c.classList.toggle('dim',r.left<-2||r.right>innerWidth+2)});
+  g.to(tr,{x:()=>-dist(),ease:'none',onUpdate(){bar.style.width=(this.progress()*100)+'%';dim()},scrollTrigger:{trigger:'#reviews',start:'top top',end:()=>'+='+dist()*1.4,pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true,onRefresh:dim}});
+  dim();}
 
  /* --- 9 видео на всю ширину --- */
  g.fromTo('#pv',{autoAlpha:0,scale:1.06},{autoAlpha:1,scale:1,ease:reduce?E:'none',scrollTrigger:{trigger:'#pause',start:'top bottom',end:'top 30%',scrub:true}});
@@ -549,6 +589,8 @@ function start(){
    g.to(a,{xPercent:-8*d,opacity:0,duration:reduce?0:.6,ease:'power2.inOut'});
    g.fromTo(b,{xPercent:12*d,opacity:0},{xPercent:0,opacity:1,duration:reduce?0:.7,ease:'power2.out'});cur=i}));
   g.set(sls,{opacity:0});g.set(sls[0],{opacity:1});}
+ g.fromTo('#product .ttl .w',{opacity:0,filter:BL},{opacity:1,filter:'blur(0px)',duration:reduce?0:.7,stagger:reduce?0:.1,ease:'power2.out',scrollTrigger:{trigger:'#product',start:'top 70%',toggleActions:'play none none reverse'}});
+ $$('.rw').forEach(r=>g.fromTo(r.querySelectorAll('.n .w'),{opacity:0,filter:BL,y:()=>16*u()},{opacity:1,filter:'blur(0px)',y:0,stagger:.1,ease:'none',scrollTrigger:{trigger:r,start:'top 95%',end:'top 65%',scrub:reduce?true:.6,invalidateOnRefresh:true}}));
  setSize($('.sz.on'));addEventListener('resize',()=>setSize($('.sz.on')));
 
  /* --- 11б характеристики: фото за курсором --- */
@@ -587,5 +629,6 @@ function start(){
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 </body>
 </html>
