@@ -261,7 +261,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <section id="release" class="scene" data-head="light">
   <div class="rel-g" id="relG">
     <p class="dsp" id="relT">Отпустите</p>
-    <p class="h2" id="relA">Расставания, несказанные слова, ошибки, к&nbsp;которым вы возвращаетесь снова и&nbsp;снова</p>
+    <p class="h2" id="relA">События, которые давно остались в&nbsp;прошлом, но&nbsp;всё ещё отзываются в&nbsp;настоящем.</p>
     <p class="h2" id="relB">Можно ли сохранить воспоминание, не&nbsp;сохраняя боль?</p>
   </div>
   <div class="rel-v" id="relV"><video class="media" data-src="video/macro" poster="img/poster-macro.jpg" muted playsinline loop preload="none"></video></div>
@@ -424,6 +424,7 @@ const vids=$$('video');
 const vsfx=innerWidth*Math.min(devicePixelRatio||1,2)>1400?'':'-1280';
 const vload=v=>{if(!v.src){v.preload='auto';v.src=v.dataset.src+vsfx+'.mp4'}};
 vids.filter(v=>'now' in v.dataset).forEach(vload);
+{const hv0=$('#heroMedia video');const slow=()=>{hv0.defaultPlaybackRate=.7;hv0.playbackRate=.7};slow();hv0.addEventListener('loadedmetadata',slow);hv0.addEventListener('play',slow)}
 {const lio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('video').forEach(v=>{vload(v);if(!reduce&&e.target.id!=='how')v.play().catch(()=>{})});lio.unobserve(e.target)}),{rootMargin:'100% 0px'});
  new Set(vids.filter(v=>!('now' in v.dataset)).map(v=>v.closest('section'))).forEach(x=>lio.observe(x))}
 if(reduce)vids.forEach(v=>{v.removeAttribute('autoplay');v.pause()});
@@ -505,9 +506,13 @@ function start(){
    .to({},{duration:.5});}
 
  /* --- 4 «Ведь иногда хочется»: фото выталкивает заголовок --- */
- {const tl=g.timeline({defaults:{ease:reduce?E:'none'},scrollTrigger:{trigger:'#ache',start:'top top',end:'+=160%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
-  tl.fromTo('#acheP',{y:()=>innerHeight-328*u()},{y:0,duration:1,ease:reduce?E:'power1.inOut'})
-   .fromTo('#acheH',{y:()=>innerHeight/2-88*u()-120*u()},{y:0,duration:.75,ease:reduce?E:'power1.inOut'},.25)
+ {const tl=g.timeline({defaults:{ease:reduce?E:'none'},scrollTrigger:{trigger:'#ache',start:'top top',end:'+=240%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
+  const mid=()=>innerHeight/2-88*u()-120*u();
+  // заголовок встаёт в середину так же, как «Отпустите», потом фото выталкивает его наверх
+  tl.fromTo('#acheH',{autoAlpha:0,y:()=>mid()+30*u()},{autoAlpha:1,y:mid,duration:.6,ease:E})
+   .to({},{duration:.4})
+   .fromTo('#acheP',{y:()=>innerHeight},{y:0,duration:1,ease:reduce?E:'power1.inOut'})
+   .to('#acheH',{y:0,duration:.75,ease:reduce?E:'power1.inOut'},'<.25')
    .to({},{duration:.25});}
 
  /* --- 5 «Как работает»: слова, смена текста, выезд видео --- */
@@ -521,9 +526,9 @@ function start(){
    .to(['#s1 .lbl',...words,'#s1 .s1sub'],{opacity:0,filter:BL,y:()=>-10*u(),duration:.5,stagger:.04})
    .set('#s2',{autoAlpha:1})
    .fromTo(['#s2 .lbl',...w2,'#s2 .s2sub'],{opacity:0,filter:BL,y:()=>10*u()},{opacity:1,filter:'blur(0px)',y:0,duration:.5,stagger:.05},'-=.15')
-   .fromTo(hvid,{left:()=>447*u(),top:()=>innerHeight,width:()=>546*u(),height:()=>307*u(),borderRadius:()=>20*u()},{top:()=>innerHeight-347*u(),duration:.7,ease:reduce?E:'power2.out'},'+=.3')
-   .to(hvid,{left:0,top:0,width:()=>innerWidth,height:()=>innerHeight,borderRadius:0,duration:1.1})
-   .to('#howT',{color:'#fff',duration:.5},'-=.55')
+   .fromTo(hvid,{left:()=>447*u(),top:()=>innerHeight,width:()=>546*u(),height:()=>307*u(),borderRadius:()=>20*u()},{top:()=>innerHeight-347*u(),duration:.5,ease:reduce?E:'power2.out'},'<.1')
+   .to(hvid,{left:0,top:0,width:()=>innerWidth,height:()=>innerHeight,borderRadius:0,duration:.8})
+   .to('#howT',{color:'#fff',duration:.4},'-=.45')
    .to({},{duration:.6});
   ST.create({trigger:'#how',start:'top bottom',end:'bottom top',onToggle:s=>{const v=hvid.querySelector('video');if(s.isActive&&!reduce)v.play().catch(()=>{});else v.pause()}});
   HD.push([tl.scrollTrigger,p=>p>.8]);}
