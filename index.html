@@ -579,9 +579,13 @@ function start(){
  g.fromTo('#pv',{autoAlpha:0,scale:1.06},{autoAlpha:1,scale:1,ease:reduce?E:'none',scrollTrigger:{trigger:'#pause',start:'top bottom',end:'top 30%',scrub:true}});
 
  /* --- 10 FAQ: карточки выталкивают заголовок --- */
- {const tl=g.timeline({defaults:{ease:reduce?E:'power1.inOut'},scrollTrigger:{trigger:'#faq',start:'top top',end:'+=100%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
-  tl.fromTo('#faqT',{y:()=>innerHeight/2-68*u()-232*u()},{y:0,duration:1},.15)
-   .fromTo(['#qs','#faq .more','#faq .more+a'],{y:()=>innerHeight-424*u()},{y:0,duration:1.15},0);}
+ {const tl=g.timeline({defaults:{ease:reduce?E:'power1.inOut'},scrollTrigger:{trigger:'#faq',start:'top top',end:'+=200%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
+  const mid=()=>innerHeight/2-68*u()-232*u();
+  // FAQ встаёт в середину так же, как «Отпустите», потом вопросы поднимают его наверх
+  tl.fromTo('#faqT',{autoAlpha:0,y:()=>mid()+30*u()},{autoAlpha:1,y:mid,duration:.6,ease:E})
+   .to({},{duration:.4})
+   .fromTo(['#qs','#faq .more','#faq .more+a'],{y:()=>innerHeight},{y:0,duration:1.15})
+   .to('#faqT',{y:0,duration:1},'<.15');}
 
  /* --- 11 карточка товара --- */
  g.from('#product .pa',{autoAlpha:0,y:()=>24*u(),duration:reduce?0:.8,stagger:reduce?0:.08,ease:'power2.out',scrollTrigger:{trigger:'#product',start:'top 70%',toggleActions:'play none none reverse'}});
