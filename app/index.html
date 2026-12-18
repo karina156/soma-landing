@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ваша Сома</title>
+<meta name="claude:search" content="Мобильное веб-приложение-компаньон для вымышленного камня Сома. Показывает, готов ли камень, идёт ли сеанс или камень отдыхает, и когда годовое обновление. Светлый лавандовый фон, белые плашки с матовым камнем, чёрные кнопки-капсулы, круглая нижняя навигация.">
+<meta name="theme-color" content="#F3F2FA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F3F2FA;--card:#fff;--ink:#1D1D1F;--mute:#5E5E66;--black:#0D0D0D;--grey:#E8E7F0;--blue:#4261F4;--red:#D70015;--shadow:0 10px 30px rgba(66,97,244,.08),0 1px 2px rgba(29,29,31,.04);--r:20px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/25px "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#app{max-width:440px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 20px) 12px 0}
+.top{padding:0 12px;display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.top.withback{padding-top:0}
+.back{width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;margin:0 0 8px -4px}
+h1{font-size:30px;line-height:34px;font-weight:700;letter-spacing:-.01em;margin:0}
+.lead{color:var(--mute);margin:0}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:21px;font-weight:500;color:var(--ink);align-self:flex-start;background:var(--card);border-radius:999px;padding:6px 12px 6px 10px;box-shadow:var(--shadow)}
+.status svg{flex:none}
+.plate{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);display:grid;place-items:center;overflow:hidden;position:relative}
+.plate img{display:block;width:min(86%,340px);height:auto;transition:filter .6s ease,transform .6s ease}
+.plate.big{min-height:min(52vh,420px)}
+.plate.mid{min-height:min(34vh,280px)}
+.plate.mid img{width:min(62%,250px)}
+.plate.small{min-height:150px}
+.plate.small img{width:180px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.cap{display:flex;align-items:center;gap:12px;width:100%;min-height:88px;border-radius:48px;background:var(--black);color:#fff;padding:16px 16px 16px 28px;text-align:left}
+.cap .t{flex:1;display:flex;flex-direction:column}
+.cap small{font-size:13px;line-height:17px;font-weight:500;color:#C9C9D1}
+.cap b{font-size:24px;line-height:29px;font-weight:600}
+.cap .arr{width:52px;height:52px;border-radius:50%;background:#fff;color:var(--black);display:grid;place-items:center;flex:none}
+.cap:active{transform:scale(.985)}
+.cap[disabled]{opacity:.35;cursor:default}
+.info{display:flex;flex-direction:column;gap:2px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 24px}
+.info small{font-size:13px;line-height:17px;font-weight:500;color:var(--mute)}
+.info b{font-size:21px;line-height:26px;font-weight:600}
+.note{font-size:15px;line-height:21px;color:var(--mute);margin:0;padding:0 12px}
+.ghost{min-height:56px;border-radius:48px;background:var(--grey);font-weight:500;width:100%}
+.textbtn{min-height:44px;padding:0 12px;font-size:15px;font-weight:500;color:var(--mute);align-self:center}
+.textbtn.red{color:var(--red)}
+.list{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 20px;text-align:left}
+.row+.row{border-top:1px solid #EEEDF4}
+.row .l{flex:1}
+.row em{font-style:normal;color:var(--mute)}
+.row .chev{color:var(--mute);font-size:22px;line-height:1}
+.rule{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px}
+.rule small{display:block;font-size:13px;line-height:17px;font-weight:500;color:var(--mute);margin-bottom:8px}
+.rule p{margin:0;font-size:21px;line-height:26px;font-weight:600}
+.scale{display:flex;flex-direction:column;gap:8px}
+.lvl{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:var(--r);padding:10px 16px 10px 10px;border:2px solid transparent;box-shadow:var(--shadow)}
+.lvl.cur{border-color:var(--black)}
+.lvl img{width:72px;height:auto;flex:none}
+.lvl div{flex:1;display:flex;flex-direction:column}
+.lvl b{font-weight:600}
+.lvl small{font-size:15px;line-height:21px;color:var(--mute)}
+.lvl i{font-style:normal;font-size:13px;line-height:17px;font-weight:600;background:var(--black);color:#fff;border-radius:999px;padding:4px 10px}
+.hue-name{font-size:30px;line-height:34px;font-weight:700;text-align:center;margin:4px 0 0}
+.hue-sub{text-align:center;color:var(--mute);margin:0 0 20px;font-size:15px}
+.spacer{flex:1;min-height:20px}
+nav{position:sticky;bottom:0;display:flex;justify-content:center;gap:16px;padding:14px 0 calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(rgba(243,242,250,0),var(--bg) 30%);margin:0 -12px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:76px;font-size:13px;line-height:16px;font-weight:500;color:var(--mute)}
+nav .ic{width:56px;height:56px;border-radius:50%;background:var(--grey);display:grid;place-items:center;color:var(--ink);transition:background .2s,transform .2s}
+nav [aria-current=page]{color:var(--ink);font-weight:700}
+nav [aria-current=page] .ic{background:var(--black);color:#fff;transform:scale(1.12)}
+main{flex:1;display:flex;flex-direction:column;padding-bottom:16px}
+/* онбординг */
+.ob{margin:calc(-20px - env(safe-area-inset-top)) -12px 0;display:flex;flex-direction:column;flex:1}
+.cloud{height:min(46vh,400px);background:url(img/cloud.jpg) center/cover;display:grid;place-items:center;position:relative}
+.ring{width:min(56vw,230px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.7);display:grid;place-items:center}
+.ring .dotc{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}
+.ring .dotc img{width:60px}
+.steps{display:flex;gap:6px;justify-content:center;margin:16px 0 20px}
+.steps i{height:3px;width:18px;border-radius:2px;background:#C9C8D6}
+.steps i.on{width:28px;background:var(--black)}
+.obc{padding:0 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.obb{padding:20px 16px calc(env(safe-area-inset-bottom) + 20px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.obb .cap{min-height:64px;padding:6px 20px 6px 6px;flex:1}
+.obb .cap .arr{width:52px;height:52px}
+.obb .cap b{font-size:17px;line-height:25px;font-weight:600;text-align:center;flex:1}
+.round{width:64px;height:64px;border-radius:50%;border:1px solid #D6D5E0;display:grid;place-items:center;flex:none;background:var(--card)}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.field label{font-size:13px;line-height:17px;font-weight:500;color:var(--mute)}
+input[type=date]{font:inherit;font-size:17px;width:100%;min-height:56px;border-radius:16px;border:1px solid #D6D5E0;background:var(--card);color:var(--ink);padding:0 16px;-webkit-appearance:none;appearance:none;text-align:left}
+.err{color:var(--red);font-size:15px;line-height:21px;margin:0;min-height:21px}
+/* шторка */
+.veil{position:fixed;inset:0;background:rgba(13,13,13,.35);display:flex;align-items:flex-end;justify-content:center;z-index:10;animation:fade .2s}
+.sheet{background:var(--card);border-radius:24px 24px 0 0;width:100%;max-width:440px;padding:12px 24px calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column;gap:12px;animation:up .25s ease}
+.sheet .grab{width:36px;height:5px;border-radius:3px;background:#D6D5E0;align-self:center}
+.sheet h2{font-size:24px;line-height:29px;font-weight:700;margin:8px 0 0}
+.sheet .btns{display:flex;gap:12px;margin-top:8px}
+.sheet .btns>*{flex:1;min-height:56px;border-radius:48px;font-weight:600}
+.sheet .ok{background:var(--black);color:#fff}
+.sheet .ok.red{background:var(--red)}
+.sheet .no{background:var(--grey)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:350px){h1{font-size:26px;line-height:30px}.cap b{font-size:21px;line-height:26px}nav{gap:8px}nav button{min-width:68px}nav .ic{width:50px;height:50px}.cap{padding-left:22px}}
+@media (max-height:720px){.plate.big{min-height:34vh}.plate.big img{width:min(70%,280px)}.plate.mid{min-height:22vh}.plate.mid img{width:min(46%,180px)}.top{margin-bottom:14px}.lead{font-size:16px;line-height:22px}.cap{min-height:76px}nav{padding-top:8px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<div id="layer"></div>
+<script>
+{
+const KEY='soma-app-v1';
+const IMG='img/stone.webp';
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MS=['янв.','февр.','марта','апр.','мая','июня','июля','авг.','сент.','окт.','нояб.','дек.'];
+const HUES={
+  colorless:{name:'Бесцветная',when:'Первый месяц',f:'saturate(.06) brightness(1.08) contrast(.9)'},
+  lightblue:{name:'Голубая',when:'Месяцы',f:'hue-rotate(-14deg) saturate(.7) brightness(1.12)'},
+  blue:{name:'Синяя',when:'Годы',f:''}
+};
+const PHASE_F={ready:'',session:'saturate(.55) brightness(1.08) contrast(.9)',rest:'saturate(.3) brightness(1.04) contrast(.88)'};
+
+// ---------- хранение ----------
+let canStore=true;
+const fresh=()=>({v:1,onboarded:false,firstTouch:null,phase:'ready',sessionStart:null,restStart:null,restUntil:null});
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.v===1?{...fresh(),...s}:fresh()}catch(e){canStore=false;return fresh()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canStore=false}}
+let S=load();
+let resumed=S.phase==='session';
+
+// ---------- даты ----------
+const pad=n=>String(n).padStart(2,'0');
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const parseISO=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmtShort=d=>d.getDate()+'\u00a0'+MS[d.getMonth()]+'\u00a0'+d.getFullYear();
+const fmtLong=d=>d.getDate()+'\u00a0'+MON[d.getMonth()];
+const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+function when(t){const d=new Date(t),n=new Date(),y=new Date();y.setDate(n.getDate()-1);
+  if(sameDay(d,n))return 'в\u00a0'+hm(t);
+  if(sameDay(d,y))return 'вчера в\u00a0'+hm(t);
+  return fmtLong(d)+' в\u00a0'+hm(t)}
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+function annivIn(year,first){const m=first.getMonth(),d=first.getDate();
+  const last=new Date(year,m+1,0).getDate();return new Date(year,m,Math.min(d,last))}
+function anniversary(){
+  if(!S.firstTouch)return null;
+  const first=parseISO(S.firstTouch),t=new Date();t.setHours(0,0,0,0);
+  let a=annivIn(t.getFullYear(),first);
+  const isToday=sameDay(a,t)&&t.getFullYear()>first.getFullYear();
+  if(a<t||(sameDay(a,t)&&!isToday))a=annivIn(t.getFullYear()+1,first);
+  const next=isToday?annivIn(t.getFullYear()+1,first):a;
+  const days=Math.round((next-t)/864e5);
+  return {first,isToday,next,days};
+}
+function hueKey(){
+  if(!S.firstTouch)return null;
+  const days=(Date.now()-parseISO(S.firstTouch))/864e5;
+  return days<30?'colorless':days<183?'lightblue':'blue';
+}
+const stoneF=phase=>{const h=hueKey();return [h?HUES[h].f:'',PHASE_F[phase]||''].join(' ').trim()||'none'};
+
+// ---------- типографика: без висячих предлогов ----------
+function nbsp(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/(^|[\s\u00a0(«])([а-яёА-ЯЁA-Za-z]{1,2})\s+/g,'$1$2\u00a0').replace(/(^|[\s\u00a0(«])([а-яёА-ЯЁA-Za-z]{1,2})\s+/g,'$1$2\u00a0').replace(/\s+—/g,'\u00a0—')}
+}
+
+// ---------- иконки ----------
+const I={
+  arrow:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  right:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  back:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
+  now:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12.5 5.5c3.6.3 6 2.7 5.6 6.4-.4 3.6-3.4 6.4-7 6.3-3.4-.1-5.5-2.6-5.2-5.9.3-3.9 3-7.1 6.6-6.8Z"/></svg>',
+  clock:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>',
+  soma:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></svg>',
+  live:'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#0D0D0D"/><circle cx="6" cy="6" r="2" fill="#fff"/></svg>',
+  pause:'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="#0D0D0D" stroke-width="2"/></svg>',
+  check:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0D0D0D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=(id,big,small)=>`<button class="cap" id="${id}">${'<span class="t">'+(small?`<small>${small}</small>`:'')+`<b>${big}</b></span>`}<span class="arr">${I.arrow}</span></button>`;
+const stone=(cls,phase,alt)=>`<div class="plate ${cls}"><img src="${IMG}" alt="${alt}" style="filter:${stoneF(phase)}"></div>`;
+
+// ---------- маршруты ----------
+const TABS=[['now','Сейчас',I.now],['anniversary','Годовщина',I.clock],['soma','Ваша Сома',I.soma]];
+let obStep=0,obDate='';
+const route=()=>{const h=location.hash.slice(1);return ['now','anniversary','soma','color','rules'].includes(h)?h:'now'};
+const go=h=>{if(location.hash.slice(1)!==h)location.hash=h;else render()};
+const tabOf=r=>r==='color'||r==='rules'?'soma':r;
+
+// ---------- экраны ----------
+function vNow(){
+  if(S.phase==='session'){
+        return `<div class="top">
+      <span class="status">${I.live}${resumed?'Сеанс ещё идёт':'Сеанс идёт'} · начат ${when(S.sessionStart)}</span>
+      <h1>Стала твёрдой и мутной — разожмите ладонь</h1>
+      <p class="lead">Пока Сома мягкая, держите. Остановиться можно в любой момент: просто разожмите ладонь и отложите камень</p>
+    </div>
+    <div class="stack">${stone('mid','session','Сома в ладони, сеанс идёт')}
+    ${cap('done','Камень отложен','Когда разожмёте ладонь')}</div>`;
+  }
+  if(S.phase==='rest'){
+    const known=S.restUntil&&S.restUntil>Date.now();
+    return `<div class="top">
+      <span class="status">${I.pause}Отдыхает · с ${when(S.restStart).replace(/^в\u00a0/,'')}</span>
+      <h1>${known?'Снова готова '+when(S.restUntil):'Проверьте, стала ли она мягкой'}</h1>
+      <p class="lead">${known?'Отдыхает после сеанса':'Сколько отдыхает Сома, зависит от того, что она забрала: от часа до нескольких недель. Приложение этого не видит, проверьте камень на ощупь'}</p>
+    </div>
+    <div class="stack">${stone('mid','rest','Сома отдыхает')}
+    ${cap('soft','Камень снова мягкий','Если она мягкая на ощупь')}</div>`;
+  }
+  return `<div class="top"><h1>Готова</h1><p class="lead">Мягкая, можно взять в ладонь</p></div>
+  <div class="stack">${stone('big','ready','Сома, мягкая и готовая')}
+  ${cap('start','Начать сеанс')}</div>`;
+}
+function vAnniv(){
+  const a=anniversary();
+  if(!a)return `<div class="top"><h1>Дата не указана</h1><p class="lead">Укажите день первого прикосновения — с него считается год до обновления</p></div>
+    <div class="stack">${stone('big','ready','Сома')}${cap('setdate','Указать дату')}</div>`;
+  if(a.isToday)return `<div class="top"><h1>Сома обновилась сегодня</h1><p class="lead">Мутность ушла, оттенок привязки остался</p></div>
+    <div class="stack">${stone('big','ready','Сома после обновления')}
+    <div class="info"><small>Следующее обновление</small><b>${fmtShort(a.next)}</b></div></div>`;
+  return `<div class="top"><h1>Обновление ${fmtLong(a.next)}</h1><p class="lead">${a.days===1?'Завтра':'Через '+a.days+' '+plural(a.days,'день','дня','дней')}. Мутность уйдёт, оттенок привязки останется</p></div>
+    <div class="stack">${stone('big','ready','Сома')}
+    <div class="info"><small>Первое прикосновение</small><b>${fmtShort(a.first)}</b></div>
+    <p class="note">Годовщина — отдельный цикл. Она не связана с отдыхом после сеанса</p></div>`;
+}
+function vSoma(){
+  const h=hueKey();
+  return `<div class="top"><h1>Ваша Сома</h1></div>
+  <div class="stack">${stone('small','ready','Сома')}
+  <div class="list">
+    <button class="row" id="editdate"><span class="l">Первое прикосновение</span><em>${S.firstTouch?fmtShort(parseISO(S.firstTouch)):'Указать'}</em><span class="chev" aria-hidden="true">›</span></button>
+    <button class="row" data-go="color"><span class="l">Цвет привязки</span><em>${h?HUES[h].name:'—'}</em><span class="chev" aria-hidden="true">›</span></button>
+    <button class="row" data-go="rules"><span class="l">Правила</span><span class="chev" aria-hidden="true">›</span></button>
+  </div>
+  <p class="note">Приложение не знает ни ваших воспоминаний, ни ваших переживаний. Всё хранится только на этом телефоне${canStore?'':'. Сейчас браузер не даёт сохранять данные, после закрытия они пропадут'}</p>
+  <button class="textbtn red" id="wipe">Стереть данные на этом телефоне</button></div>`;
+}
+function vColor(){
+  const h=hueKey();
+  const lv=Object.entries(HUES).map(([k,v])=>`<div class="lvl${k===h?' cur':''}"><img src="${IMG}" alt="" style="filter:${v.f||'none'}"><div><b>${v.name}</b><small>${v.when}</small></div>${k===h?'<i>Сейчас</i>':''}</div>`).join('');
+  return `<div class="top"><button class="back" data-go="soma" aria-label="Назад">${I.back}</button><h1>Цвет привязки</h1>
+    <p class="lead">Оттенок — знак долгой привязки, а не силы боли. Мутность уходит, оттенок остаётся</p></div>
+  <div class="stack">${h?`<div class="plate small" style="padding:16px 0 0"><img src="${IMG}" alt="Сома, оттенок: ${HUES[h].name}" style="filter:${HUES[h].f||'none'}"><p class="hue-name">${HUES[h].name}</p><p class="hue-sub">По дате первого прикосновения</p></div>`
+    :`<div class="info"><small>Оттенок</small><b>Нужна дата первого прикосновения</b></div>${cap('setdate','Указать дату')}`}
+  <p class="note" style="margin-top:8px">Бесцветная → голубая → синяя</p>
+  <div class="scale" role="list">${lv}</div></div>`;
+}
+function vRules(){
+  const R=['Мягкая — держите','Стала твёрдой и мутной — разожмите ладонь','Разожмите ладонь, чтобы остановиться','Забранная боль не вернётся','Воспоминание останется, если разжать ладонь, когда Сома стала твёрдой и мутной'];
+  return `<div class="top"><button class="back" data-go="soma" aria-label="Назад">${I.back}</button><h1>Правила</h1></div>
+  <div class="stack">${R.map((r,i)=>`<div class="rule"><small>Правило ${i+1}</small><p>${r}</p></div>`).join('')}
+  <p class="note">Приложение не знает ни ваших воспоминаний, ни ваших переживаний</p></div>`;
+}
+function vOnboard(){
+  if(obStep===0)return `<div class="ob"><div class="cloud"><div class="ring"><div class="dotc"><img src="${IMG}" alt=""></div></div></div>
+    <div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>
+    <div class="obc"><h1>Ваша Сома</h1><p class="lead">Приложение помнит, что с камнем сейчас: идёт сеанс, отдыхает он или готов. И подскажет, когда годовое обновление</p></div>
+    <div class="obb"><button class="cap" id="ob-next"><span class="arr">${I.right}</span><b>Начать</b></button></div></div>`;
+  const max=todayISO();
+  return `<div class="ob"><div class="cloud"><div class="ring"><div class="dotc">${obDate?I.check:'<img src="'+IMG+'" alt="">'}</div></div></div>
+    <div class="steps" aria-hidden="true"><i></i><i class="on"></i></div>
+    <div class="obc"><h1>Когда вы впервые взяли Сому в руки?</h1>
+    <p class="lead">С этого дня считается год до обновления. Дату можно изменить позже</p>
+    <div class="field"><label for="ob-date">Дата первого прикосновения</label><input type="date" id="ob-date" max="${max}" value="${esc(obDate)}"></div>
+    <p class="err" id="ob-err"></p></div>
+    <div class="obb"><button class="round" id="ob-back" aria-label="Назад">${I.back}</button>
+    <button class="cap" id="ob-save"${obDate?'':' disabled'}><span class="arr">${I.right}</span><b>Сохранить</b></button>
+    <button class="ghost" id="ob-skip">Пропустить</button></div></div>`;
+}
+
+// ---------- отрисовка ----------
+const app=document.getElementById('app'),layer=document.getElementById('layer');
+function render(){
+  if(!S.onboarded){app.innerHTML=vOnboard();nbsp(app);document.title='Ваша Сома';return}
+  const r=route(),t=tabOf(r);
+  const body={now:vNow,anniversary:vAnniv,soma:vSoma,color:vColor,rules:vRules}[r]();
+  const nav=TABS.map(([k,l,ic])=>`<button data-go="${k}"${k===t?' aria-current="page"':''}><span class="ic">${ic}</span>${l}</button>`).join('');
+  app.innerHTML=`<main>${body}<div class="spacer"></div></main><nav aria-label="Разделы">${nav}</nav>`;
+  nbsp(app);
+}
+
+// ---------- шторки ----------
+function sheet(html,onOk){
+  layer.innerHTML=`<div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;
+  nbsp(layer);
+  const close=()=>{layer.innerHTML=''};
+  layer.querySelector('#veil').addEventListener('click',e=>{if(e.target.id==='veil'||e.target.closest('.no'))close();else if(e.target.closest('.ok')&&onOk(layer)!==false)close()});
+  const f=layer.querySelector('input,.ok');f&&f.focus();
+}
+function dateSheet(){
+  sheet(`<span class="grab"></span><h2>Первое прикосновение</h2><p class="lead">Одна дата для годовщины и цвета привязки на всех экранах</p>
+    <div class="field"><label for="sh-date">Дата</label><input type="date" id="sh-date" max="${todayISO()}" value="${esc(S.firstTouch||'')}"></div><p class="err" id="sh-err"></p>
+    <div class="btns"><button class="no">Отмена</button><button class="ok">Сохранить</button></div>`,l=>{
+      const v=l.querySelector('#sh-date').value,er=l.querySelector('#sh-err');
+      if(!v){er.textContent='Выберите дату';return false}
+      if(v>todayISO()){er.textContent='Дата не может быть позже сегодняшней';return false}
+      S.firstTouch=v;save();render();
+    });
+}
+
+// ---------- действия ----------
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go)return go(b.dataset.go);
+  switch(b.id){
+    case 'start':resumed=false;S.phase='session';S.sessionStart=Date.now();S.restStart=null;S.restUntil=null;break;
+    case 'done':S.phase='rest';S.restStart=Date.now();S.restUntil=null;break;
+    case 'soft':S.phase='ready';S.sessionStart=null;S.restStart=null;S.restUntil=null;break;
+    case 'setdate':case 'editdate':return dateSheet();
+    case 'wipe':return sheet(`<span class="grab"></span><h2>Стереть данные?</h2><p class="lead">Дата первого прикосновения и состояние сеанса удалятся с этого телефона. С камнем ничего не случится</p>
+      <div class="btns"><button class="no">Отмена</button><button class="ok red">Стереть</button></div>`,()=>{
+        try{localStorage.removeItem(KEY)}catch(e){}S=fresh();obStep=0;obDate='';history.replaceState(null,'',location.pathname+location.search);render()});
+    case 'ob-next':obStep=1;break;
+    case 'ob-back':obStep=0;break;
+    case 'ob-skip':S.onboarded=true;S.firstTouch=null;break;
+    case 'ob-save':{
+      const v=document.getElementById('ob-date').value;
+      if(!v||v>todayISO()){document.getElementById('ob-err').textContent='Дата не может быть позже сегодняшней';return}
+      S.onboarded=true;S.firstTouch=v;break}
+    default:return;
+  }
+  save();render();window.scrollTo(0,0);
+});
+app.addEventListener('input',e=>{
+  if(e.target.id==='ob-date'){obDate=e.target.value;const s=document.getElementById('ob-save');s.disabled=!obDate;
+    document.getElementById('ob-err').textContent=obDate>todayISO()?'Дата не может быть позже сегодняшней':''}
+});
+addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+addEventListener('storage',e=>{if(e.key===KEY){S=load();render()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(S.phase==='session')resumed=true}else render()});
+render();
+}
+</script>
+</body>
+</html>

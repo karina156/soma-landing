@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сома — анимированный лендинг</title>
+<meta name="claude:search" content="Учебный рекламный лендинг вымышленного камня Сома для работы с эмоциональной болью. Страница с прелоадером, видео внутри букв, закреплёнными сценами при прокрутке, карточками с раскрытием фото, приложением в мокапе телефона, отзывами, FAQ и карточкой товара. Белый фон, синий акцент, гротеск Golos Text.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 1rem = 10 px макета 1440 */
+:root{color-scheme:light;--ink:#1d1d1f;--soft:#f5f5f7;--line:#d2d2d7;--mute:#6e6e73;--blue:#4261f4;--dark:#1d1d1f;--e:cubic-bezier(.22,.61,.36,1)}
+html{font-size:calc(100vw / 144)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.7rem/2.4rem "Golos Text",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.lock{overflow:hidden}
+img,video{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:.2rem solid var(--blue);outline-offset:.3rem}
+p{margin:0}
+.h1{font-weight:700;font-size:8.4rem;line-height:8.8rem;letter-spacing:-.252rem}
+.dsp{font-weight:700;font-size:15.8rem;line-height:13.6rem;letter-spacing:-.869rem}
+.h2{font-weight:500;font-size:4rem;line-height:4.8rem;letter-spacing:-.06rem}
+.h3{font-weight:500;font-size:3rem;line-height:4rem;letter-spacing:-.03rem}
+.lead{font-weight:500;font-size:2.4rem;line-height:3.2rem;letter-spacing:-.024rem}
+.cap{font-weight:500;font-size:1.3rem;line-height:1.6rem}
+.abs{position:absolute}
+.scene{position:relative;height:100vh;overflow:hidden}
+.media{object-fit:cover;width:100%;height:100%}
+
+/* кнопка */
+.btn{display:inline-flex;align-items:center;gap:1.6rem;height:4.8rem;padding:.4rem .4rem .4rem 2.4rem;border-radius:98rem;background:var(--blue);color:#fff;font-weight:700;white-space:nowrap;transition:background-color .3s,color .3s,scale .2s}
+.btn .arr{width:4rem;height:4rem;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:400;transition:background-color .3s,color .3s,transform .3s var(--e)}
+.btn:active{scale:.97}
+@media(hover:hover){.btn:hover{background:#3550e0}.btn:hover .arr{transform:translateX(.3rem)}}
+
+/* шапка */
+.head{position:fixed;inset:0 0 auto;height:10.4rem;z-index:50;pointer-events:none}
+.head>*{pointer-events:auto}
+.logo{position:absolute;left:4.8rem;top:3.2rem;width:8.47rem;height:2.826rem}
+.logo img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s}
+.logo .lg-d{opacity:0}
+.menu{position:absolute;left:50.4rem;top:2.6rem;display:flex;flex-direction:column;gap:.2rem}
+.menu a{line-height:2.4rem;transition:color .4s}
+@media(hover:hover){.menu a:hover{color:var(--mute)}.head.dark .menu a:hover{color:var(--line)}}
+#order{position:absolute;left:122.9rem;top:2.8rem}
+.head.dark .lg-l{opacity:0}.head.dark .lg-d{opacity:1}
+.head.dark .menu a{color:#fff}
+.head.dark #order{background:#fff;color:var(--ink)}
+.head.dark #order .arr{background:var(--blue);color:#fff}
+@media(hover:hover){.head.dark #order:hover{background:#e8e8ed}}
+
+/* прелоадер и буквы с видео */
+.pre{position:fixed;inset:0;z-index:100;background:#fff;overflow:hidden}
+.pre .pct{position:absolute;left:0;right:0;top:7.2rem;text-align:center;font-variant-numeric:tabular-nums}
+.letters{position:absolute;width:121.9rem;height:40.9rem;-webkit-mask:url(img/logo.svg) center/100% 100% no-repeat;mask:url(img/logo.svg) center/100% 100% no-repeat;background:#e9e9f1}
+.pre .letters{left:11.1rem;bottom:-1.7rem}
+
+/* 1 первый экран */
+#hero{height:100vh;position:relative;overflow:hidden}
+.hero-media{position:absolute;left:-.8rem;top:-.8rem;width:145.3rem;height:calc(100vh - 16.7rem);border-radius:0 0 2rem 2rem;overflow:hidden;background:#e7e6ea}
+.hero-desc{position:absolute;left:4.8rem;bottom:7.2rem;width:45.6rem}
+
+/* 2 карточки */
+#about{position:relative;height:79.2rem}
+.cards{position:absolute;left:4rem;top:16rem;display:flex;gap:2.4rem}
+.card{position:relative;width:44rem;height:56rem;border-radius:2rem;overflow:hidden;background:var(--soft);cursor:default}
+.card .ph{position:absolute;top:0;left:-13rem;width:67.2rem;height:56rem;clip-path:inset(0 0 100% 0);transition:clip-path .52s var(--e)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .t{position:absolute;left:3rem;top:3.4rem;width:36rem}
+.card .t .lead{margin-top:2.2rem}
+@media(hover:hover){.card:hover .ph{clip-path:inset(0 0 0 0)}}
+.card.on .ph{clip-path:inset(0 0 0 0)}
+
+/* 3 отпустите */
+.rel-v{position:absolute;inset:0;overflow:hidden}
+.rel-g{position:absolute;left:27.6rem;width:88.8rem;top:calc(50% - 14.4rem);height:28.8rem;text-align:center}
+.rel-g .dsp{position:absolute;left:0;right:0;top:0}
+.rel-g .h2{position:absolute;left:0;right:0;top:19.2rem}
+
+/* 4 ведь иногда */
+.ache-h{position:absolute;left:0;right:0;top:12rem;text-align:center}
+.ache-p{position:absolute;left:4.8rem;top:32.8rem;width:134.4rem;height:75.6rem;border-radius:2rem;overflow:hidden}
+
+/* 5 как работает */
+.lbl{position:absolute;left:4.8rem;top:16.8rem}
+.stm{position:absolute;left:50.4rem;top:16.8rem;width:88.8rem;display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;align-items:flex-start}
+.stm>span{white-space:nowrap;display:inline-block}
+.pill{display:inline-flex;align-items:center;gap:.2rem}
+.pl{display:inline-block;border:.1rem solid currentColor;border-radius:98rem;padding:0 1.6rem .2rem;transition:background-color .3s,color .3s,border-color .3s}
+@media(hover:hover){.pl:hover{background:var(--ink);color:#fff;border-color:var(--ink)}}
+.pl.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.how-v{position:absolute;overflow:hidden;border-radius:2rem;z-index:0}
+.how-t{position:absolute;inset:0;z-index:1;color:var(--ink)}
+.how-t .s1sub{position:absolute;left:84.6rem;top:63.2rem;width:54.6rem}
+.how-t .s2sub{position:absolute;left:50.4rem;top:31.56rem;width:54.6rem}
+
+/* 6 цвета и цикл */
+#stone{background:#fff}
+.st-bg{position:absolute;inset:0;transition:opacity 1s var(--e)}
+.st-w{position:absolute;inset:0;background:#fff;opacity:0}
+.st-txt{position:absolute;left:4.8rem;bottom:9.6rem;width:54.6rem;color:#fff}
+.sws{position:absolute;right:5rem;bottom:6rem;width:9.2rem;padding:2.4rem;display:flex;flex-direction:column;gap:2.4rem}
+.sw{width:4.4rem;height:4.4rem;border-radius:50%;outline:.1rem solid transparent;outline-offset:.3rem;transition:outline-color .4s,transform .3s}
+.sw.on{outline-color:#fff}
+@media(hover:hover){.sw:hover{transform:scale(1.08)}}
+.stone{position:absolute;left:70.3rem;top:calc(50% - 2.4rem);width:46.2rem;height:34.03rem;margin:-17.015rem 0 0 -23.1rem;will-change:transform}
+.stone img{width:100%;height:100%;transition:filter 1s var(--e)}
+.cyc{position:absolute;left:95.2rem;top:calc(50% - 27.6rem)}
+
+/* 7 приложение */
+.phone{position:absolute;left:43.26rem;top:16.1rem;width:57.58rem;height:108.35rem;transform-origin:50% 0;will-change:transform}
+.phone>img{width:100%;height:100%}
+.screen{position:absolute;left:10.32%;top:4.05%;width:79.27%;height:89.02%;border-radius:5.6rem;overflow:hidden;opacity:0;background:#F3F2FA}
+.screen iframe{border:0;width:390px;height:824px;transform-origin:0 0;position:absolute;left:0;top:0}
+.app-l{position:absolute;left:4.8rem;top:23.4rem;width:38.6rem;color:var(--mute);line-height:1.3}
+.app-r{position:absolute;left:100.1rem;bottom:2.3rem;width:35rem;color:var(--mute);line-height:1.47}
+.stk{position:absolute;width:24rem;padding:1.6rem 1.8rem;border-radius:2rem;background:var(--soft);display:flex;flex-direction:column;gap:.8rem;box-shadow:0 1rem 3rem rgba(29,29,31,.06)}
+.stk b{font-weight:500;font-size:3rem;line-height:4rem;letter-spacing:-.03rem;color:var(--blue)}
+.stk .bar{height:.6rem;border-radius:.8rem;background:#fff;position:relative;overflow:hidden}
+.stk .bar i{position:absolute;inset:0 .98% 0 0;background:var(--blue);border-radius:.8rem}
+
+/* 8 отзывы */
+#reviews{position:relative;height:92rem}
+.rv-bg{position:absolute;inset:0;background:var(--dark);border-radius:2rem}
+.rv-h{position:absolute;left:4.8rem;top:14rem;color:#fff}
+.rv-track{position:absolute;left:0;right:0;top:26.4rem;display:flex;gap:2.1rem;padding:0 4.8rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 4.8rem;scrollbar-width:none;cursor:grab}
+.rv-track::-webkit-scrollbar{display:none}
+.rv-track.drag{cursor:grabbing;scroll-snap-type:none}
+.rv{position:relative;flex:none;width:44rem;height:56rem;border-radius:2rem;overflow:hidden;background:#fff;scroll-snap-align:start;user-select:none}
+.rv .ava{position:absolute;left:2.4rem;top:2.4rem;width:5.6rem;height:5.6rem;border-radius:50%;overflow:hidden;background:linear-gradient(90deg,#c7d9ff,#6b8cfa);display:grid;place-items:center;color:#fff;font-weight:700}
+.rv .ava img{width:100%;height:100%;object-fit:cover}
+.rv .q{position:absolute;left:2.4rem;top:12rem;width:39.2rem}
+.rv .nm{position:absolute;left:2.4rem;top:47.6rem}
+.rv .sb{position:absolute;left:2.4rem;top:51.1rem;color:var(--mute)}
+.rv .ph{position:absolute;inset:0;clip-path:inset(0 0 100% 0);transition:clip-path .52s var(--e)}
+.rv .ph img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.rv .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(13,13,26,.7))}
+.rv .ph .nm,.rv .ph .sb{z-index:1;color:#fff}.rv .ph .sb{color:var(--line)}
+@media(hover:hover){.rv:hover .ph{clip-path:inset(0 0 0 0)}}
+.rv.on .ph{clip-path:inset(0 0 0 0)}
+
+/* 9 пауза */
+#pause{position:relative;overflow:hidden}
+#pause .pv{width:100%;aspect-ratio:1344/768;overflow:hidden}
+
+/* 10 FAQ */
+#faq{position:relative;background:var(--dark);color:#fff}
+.faq-in{position:relative;padding:23.2rem 0 12rem;display:flex;flex-direction:column;align-items:center}
+.faq-in .dsp{color:var(--soft)}
+.qs{margin-top:5.6rem;width:88.8rem;display:flex;flex-direction:column;gap:.8rem}
+.qi{background:#fff;color:var(--ink);border-radius:2rem;border:.1rem solid transparent;transition:border-color .4s}
+.qi.open{border-color:var(--blue)}
+.qr{display:flex;align-items:center;gap:1.6rem;width:100%;text-align:left;padding:1.5rem 1.5rem 1.5rem 2.3rem;font-weight:700}
+.qr span:first-child{flex:1}
+.pm{position:relative;flex:none;width:4rem;height:4rem;border-radius:50%;border:.1rem solid transparent;transition:background-color .3s,border-color .3s}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:1.4rem;height:.2rem;margin:-.1rem 0 0 -.7rem;background:var(--ink);border-radius:.2rem;transition:transform .35s var(--e),background-color .3s}
+.pm::after{transform:rotate(90deg)}
+.pm .x{position:absolute;inset:0;transition:transform .35s var(--e)}
+@media(hover:hover){.qr:hover .pm{background:var(--ink);border-color:var(--line)}.qr:hover .pm::before,.qr:hover .pm::after{background:#fff}.qr:hover .pm{transform:rotate(45deg)}}
+.pm{transition:background-color .3s,border-color .3s,transform .35s var(--e)}
+.qi.open .pm{background:var(--ink);border-color:var(--line);transform:rotate(45deg)}
+.qi.open .pm::before,.qi.open .pm::after{background:#fff}
+.qa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--e)}
+.qa>div{overflow:hidden}
+.qa p{width:54.6rem;color:var(--mute);padding:.1rem 2.3rem 3.2rem}
+.qi.open .qa{grid-template-rows:1fr}
+.more{margin-top:4rem;color:var(--mute)}
+.more+a{margin-top:.8rem;font-weight:700;text-decoration:underline}
+
+/* 11 товар */
+#product{position:relative;height:251.7rem}
+.gal{position:absolute;left:4.8rem;top:15.2rem;display:flex;gap:2.4rem}
+.ths{display:flex;flex-direction:column;gap:2.4rem}
+.th{position:relative;width:9rem;height:9rem;border-radius:1.2rem;overflow:hidden;background:var(--soft);border:.2rem solid transparent;transition:border-color .3s,transform .2s}
+.th img{width:100%;height:100%;object-fit:cover}
+.th.stn img{object-fit:contain;padding:1.5rem .7rem}
+.th.on{border-color:var(--blue)}
+@media(hover:hover){.th:not(.on):hover{transform:scale(1.04)}}
+.stage{position:relative;width:60.7rem;height:66rem;border-radius:2rem;overflow:hidden;background:var(--soft)}
+.sl{position:absolute;inset:0;opacity:0}
+.sl.on{opacity:1}
+.sl img{width:100%;height:100%;object-fit:cover}
+.sl .gst{position:absolute;left:8.23rem;top:19.35rem;width:37.74rem;height:27.78rem;object-fit:fill}
+.pinfo{position:absolute;left:82.2rem;top:15.2rem;width:54.6rem}
+.pinfo .ttl{font-weight:700;font-size:4.8rem;line-height:8.8rem;letter-spacing:-.144rem}
+.pinfo .pr{margin-top:-.85rem}
+.pinfo .d1{margin-top:4.8rem;width:31.1rem}
+.pinfo .d2{margin-top:3.2rem;width:31.1rem}
+.sizes{position:relative;display:flex;gap:1.6rem;margin-top:15.2rem}
+.sz{position:relative;z-index:1;width:5.6rem;height:5.6rem;border-radius:50%;border:.1rem solid var(--line);font-weight:700;transition:color .35s,border-color .35s,transform .2s}
+.sz.on{color:#fff;border-color:transparent}
+.sz:active{transform:scale(.95)}
+@media(hover:hover){.sz:not(.on):hover{border-color:var(--ink)}}
+.szi{position:absolute;left:0;top:0;width:5.6rem;height:5.6rem;border-radius:50%;background:var(--blue);transition:transform .35s var(--e)}
+.hint{display:flex;gap:1.6rem;margin-top:1.2rem;height:1.6rem}
+.hint .m{color:var(--mute)}
+.hint a{color:var(--blue);text-decoration:underline}
+.pinfo .btn{display:flex;margin-top:4.4rem;width:22.5rem;justify-content:space-between}
+.chars{position:absolute;left:4.8rem;top:97.6rem;width:134.4rem}
+.chars .cp{text-decoration:underline;padding-bottom:2.4rem}
+.rw{position:relative;display:flex;align-items:flex-end;padding:4rem 0 2.4rem;border-bottom:.1rem solid var(--line);transition:border-color .35s}
+.rw .n{width:91.2rem;transition:color .35s}
+.rw .v{flex:1;padding-bottom:.8rem;transition:color .35s}
+.chars.hov .rw .n,.chars.hov .rw .v{color:var(--line)}
+.chars.hov .rw.act .n,.chars.hov .rw.act .v{color:var(--ink)}
+.chars.hov .rw.act{border-color:var(--mute)}
+.cph{position:absolute;left:0;top:0;width:28.8rem;height:21.6rem;border-radius:1.2rem;overflow:hidden;pointer-events:none;opacity:0;z-index:2}
+.cph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+
+/* 12 подвал */
+.foot{position:absolute;left:0;top:174.1rem;width:144rem;height:76.9rem;background:var(--dark);border-radius:2rem;overflow:hidden;color:#fff}
+.fnav{position:absolute;left:0;right:0;top:3.6rem;display:flex;justify-content:center;gap:2.4rem}
+.fnav a{transition:color .3s}
+@media(hover:hover){.fnav a:hover{color:var(--line)}}
+.foot .letters{left:11.1rem;top:18rem;background:#2a2a2e}
+.fbot{position:absolute;left:10.9rem;width:122.3rem;top:66.6rem;display:flex;justify-content:space-between;align-items:flex-end}
+.fbot .dl{font-weight:700;text-decoration:underline;font-size:1.7rem;color:#fff}
+.fbot span,.fbot .dl2{color:var(--mute)}
+.fbot .dl2{text-decoration:none}
+@media(hover:hover){.fbot a:hover{opacity:.7}}
+
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body class="lock">
+
+<div class="pre" id="pre" aria-hidden="true">
+  <p class="pct lead" id="pct">0%</p>
+  <div class="letters"><video class="media" src="video/macro.mp4" poster="img/poster-macro.jpg" muted playsinline loop autoplay preload="auto"></video></div>
+</div>
+
+<header class="head" id="head">
+  <a class="logo" href="#hero" aria-label="Сома"><img class="lg-l" src="img/logo.svg" alt=""><img class="lg-d" src="img/logo-dark.svg" alt=""></a>
+  <nav class="menu"><a href="#about">О Соме</a><a href="#how">Как работает</a><a href="#faq">Вопросы</a></nav>
+  <a class="btn" id="order" href="#product">Заказать<span class="arr">→</span></a>
+</header>
+
+<main>
+<section id="hero" data-head="light">
+  <div class="hero-media" id="heroMedia"><video class="media" src="video/hero.mp4" poster="img/poster-hero.jpg" muted playsinline loop autoplay preload="auto"></video></div>
+  <p class="hero-desc lead" id="heroDesc">Персональный камень для работы с&nbsp;эмоциональной болью</p>
+</section>
+
+<section id="about" data-head="light">
+  <div class="cards">
+    <div class="card"><div class="ph"><img src="img/card1.webp" alt="" loading="lazy"></div><div class="t" style="left:2.7rem;top:3.3rem"><p class="h3">Впитывает боль</p><p class="lead" style="width:34.9rem">В прямом смысле впитывает вашу эмоциональную боль</p></div></div>
+    <div class="card"><div class="ph"><img src="img/card2.webp" alt="" loading="lazy"></div><div class="t" style="left:3.2rem"><p class="h3">Только для вас</p><p class="lead" style="width:25.4rem">Сома привязывается к&nbsp;той руке, которая коснулась её первой. В&nbsp;другой руке она не&nbsp;работает</p></div></div>
+    <div class="card"><div class="ph"><img src="img/card3.webp" alt="" loading="lazy"></div><div class="t" style="left:2.99rem"><p class="h3">Можно остановить</p><p class="lead" style="width:31rem">Остановиться можно в&nbsp;любой момент: достаточно разжать ладонь</p></div></div>
+  </div>
+</section>
+
+<section id="release" class="scene" data-head="light">
+  <div class="rel-g" id="relG">
+    <p class="dsp" id="relT">Отпустите</p>
+    <p class="h2" id="relA">Расставания, несказанные слова, ошибки, к&nbsp;которым вы возвращаетесь снова и&nbsp;снова</p>
+    <p class="h2" id="relB">Можно ли сохранить воспоминание, не&nbsp;сохраняя боль?</p>
+  </div>
+  <div class="rel-v" id="relV"><video class="media" src="video/macro.mp4" poster="img/poster-macro.jpg" muted playsinline loop autoplay preload="auto"></video></div>
+</section>
+
+<section id="ache" class="scene" data-head="light">
+  <p class="ache-h h1" id="acheH">Ведь иногда хочется,<br>чтобы не&nbsp;болело</p>
+  <div class="ache-p" id="acheP"><img class="media" src="img/hands.webp" alt="Сома в ладонях"></div>
+</section>
+
+<section id="how" class="scene" data-head="light">
+  <div class="how-v" id="howV"><video class="media" src="video/macro.mp4" poster="img/poster-macro.jpg" muted playsinline loop preload="metadata"></video></div>
+  <div class="how-t" id="howT">
+    <div id="s1">
+      <p class="lbl lead">Как работает</p>
+      <div class="stm h2" id="w1"><span>Сома</span><span>сама</span><span>находит</span><span class="pill"><span class="pl">самое острое переживание</span>.</span><span>На короткое</span><span>время</span><span>боль</span><span>может</span><span class="pl">усилиться</span></div>
+      <p class="s1sub lead">Не нужно вспоминать детали, объяснять, что вы чувствуете, или выбирать, с&nbsp;чего начать.</p>
+    </div>
+    <div id="s2">
+      <p class="lbl lead">Когда отпустить</p>
+      <div class="stm h2"><span>Как только</span><span>камень</span><span>станет</span><span class="pill"><span class="pl">твёрдым и мутным</span>,</span><span>разожмите</span><span>ладонь</span></div>
+      <p class="s2sub lead">Если продолжать держать его, часть воспоминания может исчезнуть навсегда.</p>
+    </div>
+  </div>
+</section>
+
+<section id="stone" class="scene" data-head="dark">
+  <div class="st-bg" data-c="0" style="opacity:0;background:linear-gradient(152.86deg,#c9ccdc 7.14%,#9da2bd 78.57%)"></div>
+  <div class="st-bg" data-c="1" style="opacity:0;background:linear-gradient(152.86deg,#a7cdf8 7.14%,#6b97ea 78.57%)"></div>
+  <div class="st-bg" data-c="2" style="background:linear-gradient(152.86deg,#788aee 7.14%,#4a66e6 78.57%)"></div>
+  <div class="st-w" id="stW"></div>
+  <p class="st-txt lead" id="stTxt">Сома меняет оттенок по мере привязки к&nbsp;вашей руке. Твёрдость и&nbsp;мутность показывают только одно: сеанс закончен</p>
+  <div class="sws" id="sws" role="radiogroup" aria-label="Цвет привязки">
+    <button class="sw" role="radio" aria-checked="false" aria-label="Бесцветная" data-c="0" style="background:#fff"></button>
+    <button class="sw" role="radio" aria-checked="false" aria-label="Голубая" data-c="1" style="background:#99c7f7"></button>
+    <button class="sw on" role="radio" aria-checked="true" aria-label="Синяя" data-c="2" style="background:#4261f4"></button>
+  </div>
+  <div class="stone" id="stoneEl"><div id="lev" style="width:100%;height:100%"><img id="stoneImg" src="img/stone.webp" alt="Сома"></div></div>
+  <div class="card cyc" id="cyc"><div class="ph"><img src="img/card3.webp" alt="" loading="lazy"></div><div class="t" style="left:1.9rem"><p class="h3">Годовой цикл</p><p class="lead" style="width:34.4rem;margin-top:4rem">В годовщину первого прикосновения Сома снова становится прозрачной, но&nbsp;сохраняет свой оттенок.</p></div></div>
+</section>
+
+<section id="app" class="scene" data-head="light">
+  <p class="app-l lead" id="appL">В приложении видно состояние камня и&nbsp;сколько дней осталось до&nbsp;годовщины первого прикосновения.</p>
+  <p class="app-r" id="appR">Только самое нужное. Приложение не&nbsp;знает ни&nbsp;ваших воспоминаний, ни&nbsp;ваших переживаний.</p>
+  <div class="phone" id="phone"><img src="img/phone.webp" alt="Приложение «Ваша Сома» в телефоне"><div class="screen" id="screen"><iframe id="appF" title="Прототип приложения «Ваша Сома»" loading="lazy"></iframe></div></div>
+  <div class="stk" id="stk1" style="left:84.6rem;top:30.4rem"><p class="cap">Состояние</p><b>Отдыхает</b></div>
+  <div class="stk" id="stk2" style="left:35.4rem;top:66.4rem"><p class="cap">До годовщины первого прикосновения</p><p style="display:flex;gap:.6rem;align-items:baseline"><b>3</b><span class="cap">дня</span></p><div class="bar"><i></i></div></div>
+</section>
+
+<section id="reviews" data-head="dark">
+  <div class="rv-bg" id="rvBg"></div>
+  <p class="rv-h h1" id="rvH">Истории покупателей</p>
+  <div class="rv-track" id="rvT" tabindex="0" aria-label="Отзывы, листаются вбок"></div>
+</section>
+
+<section id="pause" data-head="light">
+  <div class="pv" id="pv"><video class="media" src="video/touch.mp4" poster="img/poster-touch.jpg" muted playsinline loop preload="metadata"></video></div>
+</section>
+
+<section id="faq" data-head="dark">
+  <div class="faq-in">
+    <p class="dsp" id="faqT">FAQ</p>
+    <div class="qs" id="qs"></div>
+    <p class="more">Остались вопросы?</p>
+    <a href="#faq">Написать нам →</a>
+  </div>
+</section>
+
+<section id="product" data-head="light">
+  <div class="gal pa">
+    <div class="ths" id="ths">
+      <button class="th stn on" aria-label="Фото 1"><img src="img/thumb-stone.webp" alt=""></button>
+      <button class="th" aria-label="Фото 2"><img src="img/hands.webp" alt=""></button>
+      <button class="th" aria-label="Фото 3"><img src="img/closeup.webp" alt=""></button>
+      <button class="th" aria-label="Фото 4"><img src="img/touch.webp" alt=""></button>
+    </div>
+    <div class="stage" id="stage">
+      <div class="sl on"><img class="gst" src="img/stone.webp" alt="Сома"></div>
+      <div class="sl"><img src="img/hands.webp" alt="Сома в ладонях" loading="lazy"></div>
+      <div class="sl"><img src="img/closeup.webp" alt="Поверхность Сомы крупно" loading="lazy"></div>
+      <div class="sl"><img src="img/touch.webp" alt="Касание Сомы" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="pinfo">
+    <p class="ttl pa">Ваша Сома</p>
+    <p class="pr h3 pa">180 000 ₽</p>
+    <p class="d1 pa"><b>Сома</b> сама находит самое острое переживание, пока лежит в&nbsp;ладони, и&nbsp;забирает боль.</p>
+    <p class="d2 pa">Чтобы сохранить воспоминание, отпустите камень, как только он станет твёрдым и&nbsp;мутным.</p>
+    <div class="pa">
+      <div class="sizes" id="sizes" role="radiogroup" aria-label="Размер"><span class="szi" id="szi"></span><button class="sz" role="radio" data-s="S">S</button><button class="sz on" role="radio" aria-checked="true" data-s="M">M</button><button class="sz" role="radio" data-s="L">L</button></div>
+      <p class="hint cap"><span class="m" id="hint">M — ладонь 8–9,5 см</span><a href="#product">Как измерить ладонь</a></p>
+    </div>
+    <a class="btn pa" href="#product">Оформить заказ<span class="arr">→</span></a>
+  </div>
+  <div class="chars" id="chars">
+    <p class="cp">Характеристики</p>
+    <div class="cph" id="cph"><img id="cphA" alt=""><img id="cphB" alt="" style="opacity:0"></div>
+  </div>
+  <footer class="foot" id="foot">
+    <nav class="fnav cap" id="fnav"><a href="#about">О Соме</a><a href="#how">Как работает</a><a href="#how">Когда отпустить</a><a href="#faq">Вопросы</a><a href="#product">Заказ</a></nav>
+    <div class="letters" id="fLet"><video class="media" src="video/macro.mp4" poster="img/poster-macro.jpg" muted playsinline loop preload="metadata"></video></div>
+    <div class="fbot" id="fbot"><a class="dl" href="#product">Скачать инструкцию ↗</a><span class="cap">© 2026 Сома</span><a class="dl2 cap" href="#product">Скачать карту смягчения ↗</a></div>
+  </footer>
+</section>
+</main>
+
+<script>
+{
+const HD=[];
+/* данные */
+const RV=[
+ ['anna','А','«Я держала Сому, пока не ушла обида на отца. Наш последний разговор я помню весь, только больше не плачу. Камень затвердел, и я его отложила»','Анна, 27 лет','Сома M, голубая'],
+ ['mark','М','','Марк, 34 года','Сома L, бесцветная'],
+ ['ilya','И','«Боялся, что забуду её лицо. Лицо осталось, и улыбка тоже. Ушло только чувство, что я опоздал»','Илья, 41 год','Сома L, синяя'],
+ ['vera','В','«Пять лет носила в себе ошибку на работе. Хватило одного вечера с Сомой. Теперь это просто история, которую я могу рассказать»','Вера, 30 лет','Сома S, голубая'],
+ ['darya','Д','«Думала, что после расставания не смогу слушать нашу музыку. Слушаю»','Дарья, 25 лет','Сома S, бесцветная']];
+const AVA={anna:1,mark:1,ilya:1,vera:1};
+const FAQ=[
+ ['Можно ли выбрать, какую боль заберёт Сома?','Нет. Камень самостоятельно находит самое острое переживание.'],
+ ['Нужно ли специально вспоминать событие?','Нет. Сома сама находит самое острое переживание, пока лежит в ладони. Не нужно возвращаться к деталям, объяснять, что вы чувствуете, или выбирать, с чего начать.'],
+ ['Можно ли вернуть поглощённую боль?','Нет. Процесс необратим.'],
+ ['Можно ли вернуть утраченную часть воспоминания?','Нет. Утраченную часть воспоминания вернуть нельзя.'],
+ ['Что произойдёт, если держать затвердевший камень?','Вместе с болью может исчезнуть часть самого воспоминания. Восстановить её невозможно.'],
+ ['Подойдёт ли чужая Сома?','Нет. Камень привязывается к одной руке с первого прикосновения.'],
+ ['Как часто можно использовать камень?','После полного восстановления мягкости камня.'],
+ ['Нужно ли заряжать камень?','Нет. Сома восстанавливается самостоятельно.'],
+ ['Заменяет ли Сома психотерапию?','Нет. Сома не заменяет профессиональную помощь.']];
+const CH=[['Материал','Матовая оболочка<br>гелевое ядро','material'],['Размеры','S · M · L','sizes'],['Цвет','Оттенок меняется по мере привязки.<br>Твёрдость и мутность — конец сеанса','color'],['Привязка','Одна рука<br>навсегда','bind'],['В комплекте','Сома, инструкция<br>карта смягчения','kit']];
+const HINT={S:'S — ладонь до 8 см',M:'M — ладонь 8–9,5 см',L:'L — ладонь от 9,5 см'};
+const FILT=['saturate(0) brightness(1.1) contrast(.92)','hue-rotate(-14deg) saturate(.55) brightness(1.08)','saturate(1.05)'];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const touch=matchMedia('(hover:none)').matches;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* разметка из данных (тексты из макета) */
+$('#rvT').innerHTML=RV.map(([k,l,q,n,s])=>`<article class="rv">
+ <div class="ava">${AVA[k]?`<img src="img/ava-${k}.webp" alt="">`:l}</div>
+ <p class="q">${q}</p><p class="nm lead">${n}</p><p class="sb">${s}</p>
+ <div class="ph"><img src="img/rev-${k}.webp" alt="" loading="lazy"><p class="nm lead">${n}</p><p class="sb">${s}</p></div></article>`).join('');
+// у Марка в макете нет текста отзыва: показываю только имя, как в Figma
+$$('.rv')[1].querySelector('.q').remove();
+$('#qs').innerHTML=FAQ.map(([q,a],i)=>`<div class="qi"><button class="qr" aria-expanded="false" aria-controls="qa${i}"><span>${q}</span><span class="pm" aria-hidden="true"></span></button><div class="qa" id="qa${i}"><div><p>${a}</p></div></div></div>`).join('');
+$('#chars').insertAdjacentHTML('beforeend',CH.map(([n,v,k])=>`<div class="rw" data-k="${k}"><p class="n h2">${n}</p><p class="v">${v}</p></div>`).join(''));
+
+/* FAQ */
+$$('.qi').forEach(q=>q.querySelector('.qr').addEventListener('click',()=>{const o=q.classList.toggle('open');q.querySelector('.qr').setAttribute('aria-expanded',o);setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),450)}));
+
+/* касание вместо наведения */
+if(touch)$$('.card,.rv,.pl').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
+
+/* размеры */
+const szs=$$('.sz');
+function setSize(b){szs.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});$('#szi').style.transform=`translateX(${b.offsetLeft}px)`;$('#hint').textContent=HINT[b.dataset.s]}
+szs.forEach(b=>b.addEventListener('click',()=>setSize(b)));
+
+/* перетаскивание отзывов мышью */
+{const t=$('#rvT');let d=0,x0=0,s0=0,moved=0;
+ t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d=1;moved=0;x0=e.clientX;s0=t.scrollLeft;t.classList.add('drag')});
+ addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-x0;if(Math.abs(dx)>3)moved=1;t.scrollLeft=s0-dx});
+ addEventListener('pointerup',()=>{if(!d)return;d=0;t.classList.remove('drag');const w=t.querySelector('.rv').offsetWidth+parseFloat(getComputedStyle(t).columnGap);t.scrollTo({left:Math.round(t.scrollLeft/w)*w,behavior:'smooth'})});
+ t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const w=t.querySelector('.rv').offsetWidth;t.scrollBy({left:(e.key==='ArrowRight'?1:-1)*w,behavior:'smooth'})}});}
+
+/* видео: играть только на экране */
+const vids=$$('video');
+if(reduce)vids.forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px'});vids.forEach(v=>io.observe(v))}
+
+/* прототип приложения в телефоне */
+function fitApp(){const s=$('#screen'),f=$('#appF');f.style.transform=`scale(${s.offsetWidth/390},${s.offsetHeight/824})`}
+addEventListener('resize',fitApp);
+
+/* прелоадер: процент считает реальную загрузку */
+const need=[...$$('#hero video,#pre video')].map(v=>new Promise(r=>{if(v.readyState>=3)r();else{v.addEventListener('canplay',r,{once:true});v.addEventListener('error',r,{once:true})}}));
+need.push(document.fonts.ready);
+need.push(new Promise(r=>{const t=setInterval(()=>{if(window.gsap&&window.ScrollTrigger){clearInterval(t);r()}},30)}));
+let done=0,shown=0;const total=need.length,pct=$('#pct'),t0=performance.now();
+need.forEach(p=>p.then(()=>done++));
+const cap=setTimeout(()=>done=total,9000);
+(function tick(){const target=done/total*100,minT=Math.min(100,(performance.now()-t0)/16);shown+=(Math.min(target,minT)-shown)*.12;if(target>=100&&minT>=100&&shown>99.4)shown=100;pct.textContent=Math.round(shown)+'%';if(shown<100)requestAnimationFrame(tick);else{clearTimeout(cap);start()}})();
+
+function start(){
+ const g=gsap,ST=ScrollTrigger;g.registerPlugin(ST);
+ const u=()=>innerWidth/1440,E=reduce?'steps(1)':'power2.inOut';
+ scrollTo(0,0);
+ const head=$('#head'),order=$('#order'),menu=$$('.menu a');
+
+ /* --- 1 прелоадер и первый экран: одна непрерывная анимация --- */
+ const hm=$('#heroMedia'),hv=hm.querySelector('video');
+ const heroBtnY=()=>innerHeight-136*u()-28*u();
+ const intro=g.timeline({defaults:{ease:'power3.inOut'},onComplete:()=>{g.set(hm,{clearProps:'left,top,width,height,borderRadius'});document.body.classList.remove('lock');ST.refresh()}});
+ g.set([$('.logo'),$('#heroDesc'),order],{autoAlpha:0});
+ if(reduce){intro.to('#pre',{autoAlpha:0,duration:.3}).set([$('.logo'),$('#heroDesc'),order],{autoAlpha:1})}
+ else{
+  const W=innerWidth,H=innerHeight,k=u();
+  g.set(hm,{left:187*k,top:H+40*k,width:1066*k,height:600*k,borderRadius:20*k});
+  intro.to('#pre',{yPercent:-100,duration:1.1})
+   .to(hm,{top:464/984*H,duration:1,ease:'power3.out'},'-=.55')
+   .to(hm,{left:-8*k,top:-8*k,width:1453*k,height:H-167*k,borderTopLeftRadius:0,borderTopRightRadius:0,duration:1.5},'-=.15')
+   .fromTo([$('.logo'),$('#heroDesc')],{y:16*k},{autoAlpha:1,y:0,duration:.8,stagger:.08,ease:'power2.out'},'+=.05')
+   .to(order,{autoAlpha:1,duration:.8,ease:'power2.out'},'-=.6');
+ }
+ // кнопка «Заказать» едет из низа первого экрана в шапку, меню проявляется
+ g.set(menu,{autoAlpha:0});
+ g.fromTo(order,{y:heroBtnY},{y:0,ease:'none',immediateRender:true,scrollTrigger:{trigger:'#hero',start:'top top',end:()=>'+='+innerHeight*.45,scrub:reduce?true:.6,invalidateOnRefresh:true}});
+ g.to(menu,{autoAlpha:1,stagger:.15,ease:'none',scrollTrigger:{trigger:'#hero',start:()=>'top+='+innerHeight*.2+' top',end:()=>'+='+innerHeight*.3,scrub:reduce?true:.6}});
+
+ const mm=g.matchMedia();
+ /* --- 3 полноэкранное видео → «Отпустите» --- */
+ {const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#release',start:'top top',end:'+=380%',pin:true,scrub:reduce?true:.8}});
+  g.set('#relT',{y:80*u()});g.set(['#relA','#relB'],{autoAlpha:0});g.set('#relT',{autoAlpha:0});
+  tl.to({},{duration:.6})
+   .to('#relV',{autoAlpha:0,scale:1.04,duration:.8})
+   .fromTo('#relT',{autoAlpha:0,y:()=>110*u()},{autoAlpha:1,y:()=>80*u(),duration:.6},'-=.2')
+   .to('#relT',{y:0,duration:.8},'+=.2')
+   .fromTo('#relA',{autoAlpha:0,y:()=>20*u()},{autoAlpha:1,y:0,duration:.7},'<.15')
+   .to('#relA',{autoAlpha:0,y:()=>-14*u(),duration:.6},'+=.5')
+   .fromTo('#relB',{autoAlpha:0,y:()=>14*u()},{autoAlpha:1,y:0,duration:.6},'<.3')
+   .to('#relG',{y:()=>-24*u(),duration:.8},'<-.3')
+   .to({},{duration:.5});}
+
+ /* --- 4 «Ведь иногда хочется»: фото выталкивает заголовок --- */
+ {const tl=g.timeline({defaults:{ease:reduce?E:'none'},scrollTrigger:{trigger:'#ache',start:'top top',end:'+=160%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
+  tl.fromTo('#acheP',{y:()=>innerHeight-328*u()},{y:0,duration:1,ease:reduce?E:'power1.inOut'})
+   .fromTo('#acheH',{y:()=>innerHeight/2-88*u()-120*u()},{y:0,duration:.75,ease:reduce?E:'power1.inOut'},.25)
+   .to({},{duration:.25});}
+
+ /* --- 5 «Как работает»: слова, смена текста, выезд видео --- */
+ {const words=$$('#w1>span');
+  g.from([...words,'#s1 .lbl','#s1 .s1sub'],{autoAlpha:0,y:()=>14*u(),duration:reduce?0:.8,stagger:reduce?0:.06,ease:'power2.out',scrollTrigger:{trigger:'#how',start:'top 65%',toggleActions:'play none none reverse'}});
+  const hvid=$('#howV');
+  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#how',start:'top top',end:'+=420%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
+  g.set('#s2',{autoAlpha:0});
+  tl.to({},{duration:.6})
+   .to('#s1',{autoAlpha:0,y:()=>-10*u(),duration:.7})
+   .fromTo('#s2',{autoAlpha:0,y:()=>10*u()},{autoAlpha:1,y:0,duration:.7},'-=.35')
+   .fromTo(hvid,{left:()=>447*u(),top:()=>innerHeight,width:()=>546*u(),height:()=>307*u(),borderRadius:()=>20*u()},{top:()=>innerHeight-347*u(),duration:.7,ease:reduce?E:'power2.out'},'+=.3')
+   .to(hvid,{left:0,top:0,width:()=>innerWidth,height:()=>innerHeight,borderRadius:0,duration:1.1})
+   .to('#howT',{color:'#fff',duration:.5},'-=.55')
+   .to({},{duration:.6});
+  ST.create({trigger:'#how',start:'top bottom',end:'bottom top',onToggle:s=>{const v=hvid.querySelector('video');if(s.isActive&&!reduce)v.play().catch(()=>{});else v.pause()}});
+  HD.push([tl.scrollTrigger,p=>p>.8]);}
+
+ /* --- 6 цвета привязки → годовой цикл, один и тот же камень --- */
+ {const img=$('#stoneImg'),bgs=$$('.st-bg'),sws=$$('.sw');
+  const pick=c=>{sws.forEach(s=>{const on=s.dataset.c==c;s.classList.toggle('on',on);s.setAttribute('aria-checked',on)});bgs.forEach(b=>b.style.opacity=b.dataset.c==c?1:0);img.style.filter=FILT[c]};
+  sws.forEach(s=>s.addEventListener('click',()=>pick(s.dataset.c)));pick(2);
+  if(!reduce)g.to('#lev',{y:()=>-10*u(),duration:3.5,ease:'sine.inOut',yoyo:true,repeat:-1});
+  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#stone',start:'top top',end:'+=260%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
+  tl.to({},{duration:1})
+   .to(['#stTxt','#sws'],{autoAlpha:0,duration:.4})
+   .to('#stW',{opacity:1,duration:1},'<')
+   .to('#stoneEl',{x:()=>-530.5*u(),y:()=>96.5*u(),scale:1.996,duration:1.2},'<')
+   .fromTo('#cyc',{autoAlpha:0,x:()=>40*u()},{autoAlpha:1,x:0,duration:.7},'-=.6')
+   .to({},{duration:.4});
+  HD.push([tl.scrollTrigger,p=>p<.55]);}
+
+ /* --- 7 приложение «Ваша Сома» --- */
+ {const ph=$('#phone'),f=$('#appF');let loaded=0;
+  const fit=()=>{const k=u(),th=innerHeight-128*k;return Math.min(1,th/(1083.45*k))};
+  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#app',start:'top top',end:'+=340%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true,
+    onUpdate:s=>{if(!loaded&&s.progress>.3){loaded=1;f.src='app/index.html';f.addEventListener('load',fitApp,{once:true})}$('#screen').style.pointerEvents=s.progress>.85?'auto':'none'}}});
+  tl.fromTo(ph,{y:()=>innerHeight},{y:0,duration:1,ease:reduce?E:'power2.out'})
+   .fromTo(['#appL','#appR'],{autoAlpha:0,y:()=>16*u()},{autoAlpha:1,y:0,duration:.5,stagger:.15},'-=.2')
+   .fromTo('#stk1',{autoAlpha:0,y:()=>24*u(),scale:.94},{autoAlpha:1,y:0,scale:1,duration:.5},'+=.05')
+   .fromTo('#stk2',{autoAlpha:0,y:()=>24*u(),scale:.94},{autoAlpha:1,y:0,scale:1,duration:.5},'-=.2')
+   .to({},{duration:.4})
+   .to(['#stk1','#stk2','#appL','#appR'],{autoAlpha:0,duration:.4})
+   .to(ph,{scale:fit,y:()=>104*u()-161*u(),duration:1.1},'<')
+   .to('#screen',{opacity:1,duration:.4})
+   .to({},{duration:.7});
+  fitApp();}
+
+ /* --- 8 отзывы --- */
+ g.fromTo('#rvBg',{opacity:0},{opacity:1,ease:'none',scrollTrigger:{trigger:'#reviews',start:'top 90%',end:'top 35%',scrub:true}});
+ g.from(['#rvH',...$$('.rv')],{autoAlpha:0,y:()=>30*u(),duration:reduce?0:.8,stagger:reduce?0:.1,ease:'power2.out',scrollTrigger:{trigger:'#reviews',start:'top 45%',toggleActions:'play none none reverse'}});
+
+ /* --- 9 видео на всю ширину --- */
+ g.fromTo('#pv',{autoAlpha:0,scale:1.06},{autoAlpha:1,scale:1,ease:reduce?E:'none',scrollTrigger:{trigger:'#pause',start:'top bottom',end:'top 30%',scrub:true}});
+
+ /* --- 10 FAQ: карточки выталкивают заголовок --- */
+ {const tl=g.timeline({defaults:{ease:reduce?E:'power1.inOut'},scrollTrigger:{trigger:'#faq',start:'top top',end:'+=100%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
+  tl.fromTo('#faqT',{y:()=>innerHeight/2-68*u()-232*u()},{y:0,duration:1},.15)
+   .fromTo(['#qs','#faq .more','#faq .more+a'],{y:()=>innerHeight-424*u()},{y:0,duration:1.15},0);}
+
+ /* --- 11 карточка товара --- */
+ g.from('#product .pa',{autoAlpha:0,y:()=>24*u(),duration:reduce?0:.8,stagger:reduce?0:.08,ease:'power2.out',scrollTrigger:{trigger:'#product',start:'top 70%',toggleActions:'play none none reverse'}});
+ {const ths=$$('.th'),sls=$$('.sl');let cur=0;
+  ths.forEach((t,i)=>t.addEventListener('click',()=>{if(i===cur)return;const d=i>cur?1:-1,a=sls[cur],b=sls[i];ths[cur].classList.remove('on');t.classList.add('on');
+   g.killTweensOf([a,b]);g.set(sls,{zIndex:0});g.set(b,{zIndex:1});
+   g.to(a,{xPercent:-8*d,opacity:0,duration:reduce?0:.6,ease:'power2.inOut'});
+   g.fromTo(b,{xPercent:12*d,opacity:0},{xPercent:0,opacity:1,duration:reduce?0:.7,ease:'power2.out'});cur=i}));
+  g.set(sls,{opacity:0});g.set(sls[0],{opacity:1});}
+ setSize($('.sz.on'));addEventListener('resize',()=>setSize($('.sz.on')));
+
+ /* --- 11б характеристики: фото за курсором --- */
+ {const box=$('#chars'),ph=$('#cph'),A=$('#cphA'),B=$('#cphB');let front=A,row=null,shown=0;
+  const qx=g.quickTo(ph,'x',{duration:reduce?0:.6,ease:'power3.out'}),qy=g.quickTo(ph,'y',{duration:reduce?0:.45,ease:'power3.out'});
+  const pos=(e,r)=>{const b=box.getBoundingClientRect(),w=ph.offsetWidth,h=ph.offsetHeight;
+    const x=Math.max(r.offsetLeft,Math.min(e.clientX-b.left-w/2,r.offsetLeft+r.offsetWidth-w));
+    return[x,r.offsetTop+r.offsetHeight/2-h/2]};
+  $$('.rw').forEach(r=>{
+   r.addEventListener('pointerenter',e=>{row=r;$$('.rw').forEach(x=>x.classList.toggle('act',x===r));box.classList.add('hov');
+    const src=`img/ch-${r.dataset.k}.webp`,back=front===A?B:A;
+    if(!shown){front.src=src;const[x,y]=pos(e,r);g.set(ph,{x,y});g.to(ph,{opacity:1,scale:1,duration:.35,overwrite:'auto'});shown=1}
+    else if(!front.src.endsWith(src)){back.src=src;back.style.opacity=1;front.style.opacity=0;front=back}
+    const[x,y]=pos(e,r);qx(x);qy(y)});
+   r.addEventListener('pointermove',e=>{if(row!==r)return;const[x,y]=pos(e,r);qx(x);qy(y)})});
+  box.addEventListener('pointerleave',()=>{row=null;shown=0;box.classList.remove('hov');$$('.rw').forEach(x=>x.classList.remove('act'));g.to(ph,{opacity:0,scale:.96,duration:.3})});
+  g.set(ph,{scale:.96});}
+
+ /* --- 12 подвал --- */
+ g.fromTo('#foot',{y:()=>160*u()},{y:0,ease:'none',scrollTrigger:{trigger:'#foot',start:'top bottom',end:'top 45%',scrub:true}});
+ {const tl=g.timeline({defaults:{ease:'power2.out',duration:reduce?0:.8},scrollTrigger:{trigger:'#foot',start:'top 55%',toggleActions:'play none none reverse'}});
+  tl.fromTo('#fnav a',{autoAlpha:0,y:()=>10*u()},{autoAlpha:1,y:0,stagger:reduce?0:.06})
+   .fromTo('#fLet',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:reduce?0:1.2,ease:'power3.inOut'},'-=.3')
+   .fromTo('#fbot>*',{autoAlpha:0,y:()=>10*u()},{autoAlpha:1,y:0,stagger:reduce?0:.08},'-=.2');}
+
+ /* цвет шапки под фон секции */
+ const secs=$$('main section');
+ function headTheme(){let dark=null;for(const[st,fn]of HD){if(st.isActive){dark=fn(st.progress);break}}
+  if(dark===null){const y=52*u();for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y){dark=s.dataset.head==='dark';
+   if(s.id==='reviews'||s.id==='faq'){dark=getComputedStyle($('#rvBg')).opacity>.5||s.id==='faq'}break}}}
+  head.classList.toggle('dark',!!dark)}
+ ST.addEventListener('refresh',headTheme);addEventListener('scroll',()=>requestAnimationFrame(headTheme),{passive:true});
+ ST.refresh();headTheme();
+}
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</body>
+</html>
