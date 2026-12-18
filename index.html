@@ -82,7 +82,7 @@ p{margin:0}
 
 /* 4 ведь иногда */
 .ache-h{position:absolute;left:0;right:0;top:12rem;text-align:center}
-.ache-p{position:absolute;left:4.8rem;top:32.8rem;width:134.4rem;height:75.6rem;border-radius:2rem;overflow:hidden}
+.ache-p{position:absolute;left:0;right:0;margin:0 auto;top:32.8rem;width:min(134.4rem,calc((100vh - 35.2rem) * 16 / 9));aspect-ratio:16/9;border-radius:2rem;overflow:hidden}
 
 /* 5 как работает */
 .lbl{position:absolute;left:4.8rem;top:16.8rem}
@@ -300,7 +300,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <button class="sw on" role="radio" aria-checked="true" aria-label="Синяя" data-c="2" style="background:#4261f4"></button>
   </div>
   <div class="stone" id="stoneEl"><div id="lev" style="width:100%;height:100%"><img decoding="async" id="stoneImg" src="img/stone.webp" alt="Сома" loading="lazy"></div></div>
-  <div class="card cyc" id="cyc"><div class="ph"><img decoding="async" src="img/card3.webp" alt="" loading="lazy"></div><div class="t" style="left:1.9rem"><p class="h3">Годовой цикл</p><p class="lead" style="width:34.4rem;margin-top:4rem">В годовщину первого прикосновения Сома снова становится прозрачной, но&nbsp;сохраняет свой оттенок.</p></div></div>
+  <div class="card cyc" id="cyc"><div class="ph"><img decoding="async" src="img/card3.webp" alt="" loading="lazy"></div><div class="t" style="left:1.9rem"><p class="h3">Годовой цикл</p><p class="lead" style="width:34.4rem;margin-top:4rem">Каждый год, в&nbsp;день первого прикосновения, Сома обновляется. Она отпускает всё накопленное и&nbsp;снова становится прозрачной.</p></div></div>
 </section>
 
 <section id="app" class="scene" data-head="light">
@@ -358,7 +358,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <a class="btn pa" href="#product"><span class="rl">Оформить заказ</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a>
   </div>
   <div class="chars" id="chars">
-    <p class="cp">Характеристики</p>
     <div class="cph" id="cph"><img decoding="async" id="cphA" alt=""><img decoding="async" id="cphB" alt="" style="opacity:0"></div>
   </div>
   <footer class="foot" id="foot">
@@ -535,10 +534,13 @@ function start(){
 
  /* --- 6 цвета привязки → годовой цикл, один и тот же камень --- */
  {const img=$('#stoneImg'),bgs=$$('.st-bg'),sws=$$('.sw');
-  const pick=c=>{sws.forEach(s=>{const on=s.dataset.c==c;s.classList.toggle('on',on);s.setAttribute('aria-checked',on)});bgs.forEach(b=>b.style.opacity=b.dataset.c==c?1:0);img.style.filter=FILT[c]};
+  let cur=2,blue=false;const tint=()=>img.style.filter=FILT[blue?2:cur];
+  const pick=c=>{cur=c;sws.forEach(s=>{const on=s.dataset.c==c;s.classList.toggle('on',on);s.setAttribute('aria-checked',on)});bgs.forEach(b=>b.style.opacity=b.dataset.c==c?1:0);tint()};
   sws.forEach(s=>s.addEventListener('click',()=>pick(s.dataset.c)));pick(2);
   if(!reduce){const lev=g.to('#lev',{y:()=>-10*u(),duration:3.5,ease:'sine.inOut',yoyo:true,repeat:-1,paused:true});ST.create({trigger:'#stone',start:'top bottom',end:'bottom top',onToggle:s=>lev.paused(!s.isActive)})}
-  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#stone',start:'top top',end:'+=260%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
+  // в «Годовой цикл» камень переезжает строго синим, какой бы цвет ни выбрали
+  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#stone',start:'top top',end:'+=260%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true,
+    onUpdate:s=>{const b=s.progress>.33;if(b!==blue){blue=b;tint()}}}});
   tl.to({},{duration:1})
    .to(['#stTxt','#sws'],{autoAlpha:0,duration:.4})
    .to('#stW',{opacity:1,duration:1},'<')
