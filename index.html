@@ -105,6 +105,7 @@ p{margin:0}
 .sws{position:absolute;right:5rem;bottom:6rem;width:9.2rem;padding:2.4rem;display:flex;flex-direction:column;gap:2.4rem}
 .sw{width:4.4rem;height:4.4rem;border-radius:50%;outline:.1rem solid transparent;outline-offset:.3rem;transition:outline-color .4s,transform .3s}
 .sw.on{outline-color:#fff}
+#stone.lt .st-txt{color:var(--ink)}#stone.lt .sw.on{outline-color:var(--ink)}#stone.lt .sw[data-c="0"]{box-shadow:inset 0 0 0 .1rem var(--line)}
 @media(hover:hover){.sw:hover{transform:scale(1.08)}}
 .stone{position:absolute;left:70.3rem;top:calc(50% - 2.4rem);width:46.2rem;height:34.03rem;margin:-17.015rem 0 0 -23.1rem;will-change:transform}
 .stone img{width:100%;height:100%;transition:filter 1s var(--e),opacity .8s}
@@ -289,7 +290,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </section>
 
 <section id="stone" class="scene" data-head="dark">
-  <div class="st-bg" data-c="0" style="opacity:0;background:linear-gradient(152.86deg,#c9ccdc 7.14%,#9da2bd 78.57%)"></div>
+  <div class="st-bg" data-c="0" style="opacity:0;background:linear-gradient(152.86deg,#ffffff 7.14%,#cfe2fb 78.57%)"></div>
   <div class="st-bg" data-c="1" style="opacity:0;background:linear-gradient(152.86deg,#a7cdf8 7.14%,#6b97ea 78.57%)"></div>
   <div class="st-bg" data-c="2" style="background:linear-gradient(152.86deg,#788aee 7.14%,#4a66e6 78.57%)"></div>
   <div class="st-w" id="stW"></div>
@@ -538,7 +539,7 @@ function start(){
  /* --- 6 цвета привязки → годовой цикл, один и тот же камень --- */
  {const img=$('#stoneImg'),bgs=$$('.st-bg'),sws=$$('.sw');
   let cur=2,blue=false;window.SOMA3D={bind:2};const tint=()=>{img.style.filter=FILT[blue?2:cur];SOMA3D.bind=+(blue?2:cur)};
-  const pick=c=>{cur=c;sws.forEach(s=>{const on=s.dataset.c==c;s.classList.toggle('on',on);s.setAttribute('aria-checked',on)});bgs.forEach(b=>b.style.opacity=b.dataset.c==c?1:0);tint()};
+  const pick=c=>{cur=c;sws.forEach(s=>{const on=s.dataset.c==c;s.classList.toggle('on',on);s.setAttribute('aria-checked',on)});bgs.forEach(b=>b.style.opacity=b.dataset.c==c?1:0);$('#stone').classList.toggle('lt',c==0);tint();window.headTheme&&headTheme()};
   sws.forEach(s=>s.addEventListener('click',()=>pick(s.dataset.c)));pick(2);
   if(!reduce){const lev=g.to('#lev',{y:()=>-10*u(),duration:3.5,ease:'sine.inOut',yoyo:true,repeat:-1,paused:true});ST.create({trigger:'#stone',start:'top bottom',end:'bottom top',onToggle:s=>lev.paused(!s.isActive)})}
   // в «Годовой цикл» камень переезжает строго синим, какой бы цвет ни выбрали
@@ -550,7 +551,7 @@ function start(){
    .to('#stoneEl',{x:()=>-530.5*u(),y:()=>96.5*u(),scale:1.996,duration:1.2},'<')
    .fromTo('#cyc',{autoAlpha:0,x:()=>40*u()},{autoAlpha:1,x:0,duration:.7},'-=.6')
    .to({},{duration:.4});
-  HD.push([tl.scrollTrigger,p=>p<.55]);}
+  HD.push([tl.scrollTrigger,p=>p<.55&&cur!=0]);}
 
  /* --- 7 приложение «Ваша Сома» --- */
  {const ph=$('#phone'),f=$('#appF');let loaded=0;
@@ -629,6 +630,7 @@ function start(){
 
  /* цвет шапки под фон секции */
  const secs=$$('main section');
+ window.headTheme=headTheme;
  function headTheme(){let dark=null;for(const[st,fn]of HD){if(st.isActive){dark=fn(st.progress);break}}
   if(dark===null){const y=52*u();for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y){dark=s.dataset.head==='dark';
    if(s.id==='reviews'||s.id==='faq'){dark=getComputedStyle($('#rvBg')).opacity>.5||s.id==='faq'}break}}}
