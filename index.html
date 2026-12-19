@@ -539,18 +539,19 @@ function start(){
  {const img=$('#stoneImg'),bgs=$$('.st-bg'),sws=$$('.sw');
   let cur=2,blue=false;window.SOMA3D={bind:2};const tint=()=>{img.style.filter=FILT[blue?2:cur];SOMA3D.bind=+(blue?2:cur)};
   const pick=c=>{cur=c;sws.forEach(s=>{const on=s.dataset.c==c;s.classList.toggle('on',on);s.setAttribute('aria-checked',on)});bgs.forEach(b=>b.style.opacity=b.dataset.c==c?1:0);$('#stone').classList.toggle('lt',c==0);tint();window.headTheme&&headTheme()};
-  sws.forEach(s=>s.addEventListener('click',()=>pick(s.dataset.c)));pick(2);
+  sws.forEach(s=>s.addEventListener('click',()=>pick(s.dataset.c)));pick(0);let sph=0;
   if(!reduce){const lev=g.to('#lev',{y:()=>-10*u(),duration:3.5,ease:'sine.inOut',yoyo:true,repeat:-1,paused:true});ST.create({trigger:'#stone',start:'top bottom',end:'bottom top',onToggle:s=>lev.paused(!s.isActive)})}
-  // в «Годовой цикл» камень переезжает строго синим, какой бы цвет ни выбрали
-  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#stone',start:'top top',end:'+=260%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true,
-    onUpdate:s=>{const b=s.progress>.33;if(b!==blue){blue=b;tint()}}}});
-  tl.to({},{duration:1})
+  // прокрутка ведёт камень и фон: белый → голубой → синий; кружки по-прежнему переключают вручную
+  // в «Годовой цикл» камень переезжает строго синим
+  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#stone',start:'top top',end:'+=360%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true,
+    onUpdate:s=>{const p=s.progress,ph=p<.17?0:p<.34?1:2;if(ph!==sph){sph=ph;pick(ph)}const b=p>.51;if(b!==blue){blue=b;tint()}}}});
+  tl.to({},{duration:1.8})
    .to(['#stTxt','#sws'],{autoAlpha:0,duration:.4})
    .to('#stW',{opacity:1,duration:1},'<')
    .to('#stoneEl',{x:()=>-530.5*u(),y:()=>96.5*u(),scale:1.996,duration:1.2},'<')
    .fromTo('#cyc',{autoAlpha:0,x:()=>40*u()},{autoAlpha:1,x:0,duration:.7},'-=.6')
    .to({},{duration:.4});
-  HD.push([tl.scrollTrigger,p=>p<.55&&cur!=0]);}
+  HD.push([tl.scrollTrigger,p=>p<.53&&cur!=0]);}
 
  /* --- 7 приложение «Ваша Сома» --- */
  {const ph=$('#phone'),f=$('#appF');let loaded=0;
