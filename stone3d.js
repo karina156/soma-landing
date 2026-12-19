@@ -30,16 +30,16 @@ float h21(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}`;
   const U = {
     uTime: { value: 0 }, uMurk: { value: 0 }, uCore: { value: new THREE.Color() }, uCoreA: { value: .92 },
     uWob: { value: 0 }, uWdir: { value: new THREE.Vector3(1, .3, .2) }, uDent: { value: 0 }, uPoke: { value: 0 },
-    uHit: { value: new THREE.Vector3(0, 9, 0) }, uR: { value: 1 }, uGlow: { value: 0 }, uGrain: { value: 1 }, uHB: { value: new THREE.Vector3(1, .5, .5) }
+    uHit: { value: new THREE.Vector3(0, 9, 0) }, uR: { value: 1 }, uSoft: { value: .55 }, uGlow: { value: 0 }, uGrain: { value: 1 }, uHB: { value: new THREE.Vector3(1, .5, .5) }
   };
   const mat = new THREE.ShaderMaterial({
     uniforms: U, transparent: true, premultipliedAlpha: true,
-    vertexShader: `attribute vec3 aDent;uniform float uTime,uWob,uDent,uPoke,uMurk,uR;uniform vec3 uHit,uWdir,uHB;varying vec3 vN,vO,vV,vNs;varying vec2 vS;
+    vertexShader: `attribute vec3 aDent;uniform float uTime,uWob,uDent,uPoke,uMurk,uR,uSoft;uniform vec3 uHit,uWdir,uHB;varying vec3 vN,vO,vV,vNs;varying vec2 vS;
 void main(){vec3 n=normal;vec3 p=position+aDent*uDent;
  p+=n*sin(dot(p,uWdir)*2.4-uTime*8.)*uWob*.06;
  float d=distance(p,uHit);float k=exp(-d*d*6.);p-=n*uPoke*k;
  vec3 nn=normalize(n+normalize(p-uHit+1e-4)*uPoke*k*1.4);
- p*=1.+.012*sin(uTime*1.1)*(1.-uMurk);
+ p*=1.+.012*sin(uTime*1.1)*(1.-uMurk)*uSoft;
  vO=position;vec4 mv=modelViewMatrix*vec4(p,1.);vec4 c0=modelViewMatrix*vec4(0.,0.,0.,1.);vS=(mv.xy-c0.xy)/uR;vV=-mv.xyz;vN=normalize(normalMatrix*nn);vNs=normalize(normalMatrix*normalize(position/(uHB*uHB)));gl_Position=projectionMatrix*mv;}`,
     fragmentShader: NOISE + `
 uniform float uTime,uMurk,uCoreA,uGlow,uGrain;uniform vec3 uHB;uniform vec3 uCore;varying vec3 vN,vO,vV,vNs;varying vec2 vS;
@@ -113,15 +113,18 @@ void main(){vec3 V=normalize(vV);
     const r = cv.getBoundingClientRect();
     const inside = ptr.x > r.left && ptr.x < r.right && ptr.y > r.top && ptr.y < r.bottom;
     const sp = Math.min(ptr.v, 90); ptr.v = 0;
-    if (inside && !reduce) wv += sp * .0014;
-    wv *= Math.pow(.2, dt);
+    // мягкость по цвету: белая пружинит как силикон, голубая слабее, синяя твёрдая
+    const soft = bind < 1 ? .55 + (.28 - .55) * bind : .28 + (.05 - .28) * (bind - 1);
+    U.uSoft.value = soft;
+    if (inside && !reduce) wv += sp * .0014 * soft;
+    wv *= Math.pow(.03 + .17 * soft, dt);
     const visW = visH * cam.aspect, fitW = Math.min(visW, visH * 1.3) / (1 + 2 * PAD) * .98;
     const mx = inside ? (ptr.x - r.left) / r.width - .5 : 0, my = inside ? (ptr.y - r.top) / r.height - .5 : 0;
     pivot.scale.setScalar(fitW / geoW);
     pivot.rotation.set(RX + my * .35, RY + Math.sin(yaw) * .25 + mx * .5, RZ);
     pivot.updateMatrixWorld();
     let pk = 0;
-    if (inside && !reduce) { ndc.set(mx * 2, -my * 2); ray.setFromCamera(ndc, cam); const h = ray.intersectObject(mesh, false)[0]; if (h) { hit.copy(mesh.worldToLocal(h.point.clone())); pk = ptr.down ? .14 : .06; } }
+    if (inside && !reduce) { ndc.set(mx * 2, -my * 2); ray.setFromCamera(ndc, cam); const h = ray.intersectObject(mesh, false)[0]; if (h) { hit.copy(mesh.worldToLocal(h.point.clone())); pk = (ptr.down ? .14 : .06) * soft; } }
     poke += (pk - poke) * (1 - Math.pow(.004, dt));
     U.uTime.value = reduce ? 0 : time; U.uCore.value.copy(coreOf(bind)); U.uCoreA.value = .92 * Math.min(1, .2 + bind * .8); U.uWob.value = Math.min(1, wv);
     U.uR.value = fitW / 2; U.uWdir.value.set(Math.cos(time * .7), Math.sin(time * .5), .4); U.uPoke.value = poke; U.uHit.value.copy(hit);
