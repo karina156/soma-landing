@@ -66,7 +66,7 @@ void main(){vec3 N=normalize(vN),V=normalize(vV);
  col+=pow(max(dot(reflect(-L,N),V),0.),6.)*.05;
  col+=(h21(gl_FragCoord.xy+fract(uTime)*57.)-.5)*.035*uGrain;
  // полупрозрачная: сквозь середину виден фон, края плотнее
- float a=clamp(mix(.5,.88,fr)+core*uCoreA*.25+mk*.4,0.,1.);
+ float a=clamp(mix(.55,.78,smoothstep(.2,1.,fr))+core*uCoreA*.25+mk*.4,0.,1.);
  gl_FragColor=vec4(col*a,a);}`
   });
 
@@ -79,7 +79,7 @@ void main(){vec3 N=normalize(vN),V=normalize(vV);
   let mesh = null, geoW = 2, bind = S.bind;
 
   // холст больше камня, чтобы края не обрезались при покачивании
-  const PAD = .22, QS = new URLSearchParams(location.search), RX = +(QS.get('rx') || 1.2), RZ = +(QS.get('rz') || .6), RY = +(QS.get('ry') || 0);
+  const PAD = .22, QS = new URLSearchParams(location.search), RX = +(QS.get('rx') || 1.0), RZ = +(QS.get('rz') || .3), RY = +(QS.get('ry') || 2.4);
   Object.assign(cv.style, { position: 'absolute', left: -PAD * 100 + '%', top: -PAD * 100 + '%', width: (1 + 2 * PAD) * 100 + '%', height: (1 + 2 * PAD) * 100 + '%', opacity: 0, transition: 'opacity .8s' });
   box.style.position = 'relative';
   box.appendChild(cv);
@@ -116,7 +116,7 @@ void main(){vec3 N=normalize(vN),V=normalize(vV);
     const visW = visH * cam.aspect, fitW = Math.min(visW, visH * 1.3) / (1 + 2 * PAD) * .98;
     const mx = inside ? (ptr.x - r.left) / r.width - .5 : 0, my = inside ? (ptr.y - r.top) / r.height - .5 : 0;
     pivot.scale.setScalar(fitW / geoW);
-    pivot.rotation.set(RX + my * .35, RY + Math.sin(yaw) * .35 + mx * .5, RZ);
+    pivot.rotation.set(RX + my * .35, RY + Math.sin(yaw) * .25 + mx * .5, RZ);
     pivot.updateMatrixWorld();
     let pk = 0;
     if (inside && !reduce) { ndc.set(mx * 2, -my * 2); ray.setFromCamera(ndc, cam); const h = ray.intersectObject(mesh, false)[0]; if (h) { hit.copy(mesh.worldToLocal(h.point.clone())); pk = ptr.down ? .14 : .06; } }
@@ -145,7 +145,10 @@ void main(){vec3 N=normalize(vN),V=normalize(vV);
     geoW = bb.max.x - bb.min.x;
     U.uHB.value.set((bb.max.x - bb.min.x) / 2, (bb.max.y - bb.min.y) / 2, (bb.max.z - bb.min.z) / 2);
     g.computeBoundingSphere();
-    mesh = new THREE.Mesh(g, mat); pivot.add(mesh);
+    // сначала только глубина: видна лишь ближняя поверхность, внутренние складки не просвечивают
+    const pre = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: U, vertexShader: mat.vertexShader, fragmentShader: 'void main(){gl_FragColor=vec4(0.);}', colorWrite: false }));
+    pre.renderOrder = 0; pivot.add(pre);
+    mesh = new THREE.Mesh(g, mat); mesh.renderOrder = 1; pivot.add(mesh);
     if (on && !raf) raf = requestAnimationFrame(frame);
   }).catch(() => {});
 }
