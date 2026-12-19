@@ -64,8 +64,8 @@ p{margin:0}
 .hero-desc{position:absolute;left:4.8rem;bottom:7.2rem;width:45.6rem}
 
 /* 2 карточки */
-#about{position:relative;height:79.2rem}
-.cards{position:absolute;left:4rem;top:16rem;display:flex;gap:2.4rem}
+#about{position:relative;height:68rem}
+.cards{position:absolute;left:4rem;top:4.8rem;display:flex;gap:2.4rem}
 .card{position:relative;width:44rem;height:56rem;border-radius:2rem;overflow:hidden;background:var(--soft);cursor:default}
 .card .ph{position:absolute;top:0;left:-13rem;width:67.2rem;height:56rem;clip-path:inset(0 0 100% 0);transition:clip-path .52s var(--e)}
 .card .ph img{width:100%;height:100%;object-fit:cover}
@@ -82,7 +82,7 @@ p{margin:0}
 
 /* 4 ведь иногда */
 .ache-h{position:absolute;left:0;right:0;top:12rem;text-align:center}
-.ache-p{position:absolute;left:0;right:0;margin:0 auto;top:32.8rem;width:min(134.4rem,calc((100vh - 35.2rem) * 16 / 9));aspect-ratio:16/9;border-radius:2rem;overflow:hidden}
+.ache-p{position:absolute;top:32.8rem;--aw:min(134.4rem,calc((100vh - 35.2rem) * 16 / 9));left:calc(50% - var(--aw) / 2);width:var(--aw);height:calc(var(--aw) * 9 / 16);border-radius:2rem;overflow:hidden}
 
 /* 5 как работает */
 .lbl{position:absolute;left:4.8rem;top:16.8rem}
@@ -94,8 +94,7 @@ p{margin:0}
 .pl.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .how-v{position:absolute;overflow:hidden;border-radius:2rem;z-index:0}
 .how-t{position:absolute;inset:0;z-index:1;color:var(--ink)}
-.how-t .s1sub{position:absolute;left:84.6rem;top:63.2rem;width:54.6rem}
-.how-t .s2sub{position:absolute;left:50.4rem;top:31.56rem;width:54.6rem}
+.how-t .s1sub,.how-t .s2sub{position:absolute;left:50.4rem;top:35.2rem;width:54.6rem}
 
 /* 6 цвета и цикл */
 #stone{background:#fff}
@@ -109,7 +108,7 @@ p{margin:0}
 @media(hover:hover){.sw:hover{transform:scale(1.08)}}
 .stone{position:absolute;left:70.3rem;top:calc(50% - 2.4rem);width:46.2rem;height:34.03rem;margin:-17.015rem 0 0 -23.1rem;will-change:transform}
 .stone img{width:100%;height:100%;transition:filter 1s var(--e),opacity .8s}
-.cyc{position:absolute;left:95.2rem;top:calc(50% - 27.6rem)}
+.cyc{position:absolute;left:86rem;top:calc(50% - 28rem);width:52.8rem}
 
 /* 7 приложение */
 .phone{position:absolute;left:43.26rem;top:16.1rem;width:57.58rem;height:108.35rem;transform-origin:50% 0;will-change:transform}
@@ -125,7 +124,7 @@ p{margin:0}
 
 /* 8 отзывы */
 #reviews{position:relative;height:92rem;overflow:hidden}
-.rv-bg{position:absolute;inset:0;background:var(--dark);border-radius:2rem}
+.rv-bg{position:absolute;inset:0;background:var(--dark)}
 .rv-h{position:absolute;left:4.8rem;top:14rem;color:#fff}
 .rv-track{position:absolute;left:0;top:26.4rem;display:flex;gap:2.1rem;padding:0 4.8rem;will-change:transform}
 .rv{position:relative;flex:none;width:44rem;height:56rem;border-radius:2rem;overflow:hidden;background:#fff;scroll-snap-align:start;user-select:none}
@@ -210,7 +209,7 @@ p{margin:0}
 .cph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
 
 /* 12 подвал */
-.foot{position:absolute;left:0;top:174.1rem;width:144rem;height:76.9rem;background:var(--dark);border-radius:2rem;overflow:hidden;color:#fff}
+.foot{position:absolute;left:0;top:174.1rem;width:144rem;height:77.6rem;background:var(--dark);overflow:hidden;color:#fff}
 .fnav{position:absolute;left:0;right:0;top:3.6rem;display:flex;justify-content:center;gap:2.4rem}
 .fnav a{transition:color .3s}
 @media(hover:hover){.fnav a:hover{color:var(--line)}}
@@ -228,7 +227,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media(hover:hover){a:hover .roll .c i,button:hover .roll .c i{transform:translateY(calc(-1lh - .25em))}}
 .w{display:inline-block}
 .rv::before{content:"";position:absolute;inset:0;z-index:3;background:rgba(29,29,31,.55);opacity:0;transition:opacity .6s var(--e);pointer-events:none}.rv.dim::before{opacity:1}
-.rv-pr{position:absolute;right:4.8rem;top:21.2rem;width:21.2rem;height:.1rem;background:rgba(255,255,255,.25)}.rv-pr i{position:absolute;left:0;top:-.05rem;height:.2rem;background:#fff;width:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
@@ -253,9 +251,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <section id="about" data-head="light">
   <div class="cards">
-    <div class="card"><div class="ph"><img decoding="async" src="img/card1.webp" alt="" loading="lazy"></div><div class="t" style="left:2.7rem;top:3.3rem"><p class="h3">Впитывает боль</p><p class="lead" style="width:34.9rem">В прямом смысле впитывает вашу эмоциональную боль</p></div></div>
-    <div class="card"><div class="ph"><img decoding="async" src="img/card2.webp" alt="" loading="lazy"></div><div class="t" style="left:3.2rem"><p class="h3">Только для вас</p><p class="lead" style="width:25.4rem">Сома привязывается к&nbsp;той руке, которая коснулась её первой. В&nbsp;другой руке она не&nbsp;работает</p></div></div>
-    <div class="card"><div class="ph"><img decoding="async" src="img/card3.webp" alt="" loading="lazy"></div><div class="t" style="left:2.99rem"><p class="h3">Можно остановить</p><p class="lead" style="width:31rem">Остановиться можно в&nbsp;любой момент: достаточно разжать ладонь</p></div></div>
+    <div class="card"><div class="ph"><img src="img/card1.webp" alt=""></div><div class="t" style="left:2.7rem;top:3.3rem"><p class="h3">Впитывает боль</p><p class="lead" style="width:34.9rem">В прямом смысле впитывает вашу эмоциональную боль</p></div></div>
+    <div class="card"><div class="ph"><img src="img/card2.webp" alt=""></div><div class="t" style="left:3.2rem"><p class="h3">Только для вас</p><p class="lead" style="width:25.4rem">Сома привязывается к&nbsp;той руке, которая коснулась её первой. В&nbsp;другой руке она не&nbsp;работает</p></div></div>
+    <div class="card"><div class="ph"><img src="img/card3.webp" alt=""></div><div class="t" style="left:2.99rem"><p class="h3">Можно остановить</p><p class="lead" style="width:31rem">Остановиться можно в&nbsp;любой момент: достаточно разжать ладонь</p></div></div>
   </div>
 </section>
 
@@ -263,14 +261,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <div class="rel-g" id="relG">
     <p class="dsp" id="relT">Отпустите</p>
     <p class="h2" id="relA">События, которые давно остались в&nbsp;прошлом, но&nbsp;всё ещё отзываются в&nbsp;настоящем.</p>
-    <p class="h2" id="relB">Можно ли сохранить воспоминание, не&nbsp;сохраняя боль?</p>
   </div>
-  <div class="rel-v" id="relV"><video class="media" data-src="video/macro" poster="img/poster-macro.webp" muted playsinline loop preload="none"></video></div>
-</section>
-
-<section id="ache" class="scene" data-head="light">
   <p class="ache-h h1" id="acheH">Ведь иногда хочется,<br>чтобы не&nbsp;болело</p>
-  <div class="ache-p" id="acheP"><img decoding="async" class="media" src="img/hands.webp" alt="Сома в ладонях" loading="lazy"></div>
+  <div class="ache-p" id="acheP"><img decoding="async" class="media" src="img/hands.webp" alt="Сома в ладонях"></div>
+  <div class="rel-v" id="relV"><video class="media" data-src="video/macro" poster="img/poster-macro.webp" muted playsinline loop preload="none"></video></div>
 </section>
 
 <section id="how" class="scene" data-head="light">
@@ -289,7 +283,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   </div>
 </section>
 
-<section id="stone" class="scene" data-head="dark">
+<section id="stone" class="scene" data-head="light">
   <div class="st-bg" data-c="0" style="opacity:0;background:linear-gradient(152.86deg,#ffffff 7.14%,#cfe2fb 78.57%)"></div>
   <div class="st-bg" data-c="1" style="opacity:0;background:linear-gradient(152.86deg,#a7cdf8 7.14%,#6b97ea 78.57%)"></div>
   <div class="st-bg" data-c="2" style="background:linear-gradient(152.86deg,#788aee 7.14%,#4a66e6 78.57%)"></div>
@@ -301,7 +295,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <button class="sw on" role="radio" aria-checked="true" aria-label="Синяя" data-c="2" style="background:#4261f4"></button>
   </div>
   <div class="stone" id="stoneEl"><div id="lev" style="width:100%;height:100%"><img decoding="async" id="stoneImg" src="img/stone.webp" alt="Сома" loading="lazy"></div></div>
-  <div class="card cyc" id="cyc"><div class="ph"><img decoding="async" src="img/card3.webp" alt="" loading="lazy"></div><div class="t" style="left:1.9rem"><p class="h3">Годовой цикл</p><p class="lead" style="width:34.4rem;margin-top:4rem">Каждый год, в&nbsp;день первого прикосновения, Сома обновляется. Она отпускает всё накопленное и&nbsp;снова становится прозрачной.</p></div></div>
+  <div class="card cyc" id="cyc"><div class="ph"><img src="img/card3.webp" alt=""></div><div class="t" style="left:1.9rem"><p class="h3">Годовой цикл</p><p class="lead" style="width:34.4rem;margin-top:4rem">В&nbsp;годовщину первого прикосновения Сома снова становится прозрачной, но&nbsp;сохраняет свой оттенок.</p></div></div>
 </section>
 
 <section id="app" class="scene" data-head="light">
@@ -315,7 +309,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <section id="reviews" data-head="dark">
   <div class="rv-bg" id="rvBg"></div>
   <p class="rv-h h1" id="rvH">Истории покупателей</p>
-  <div class="rv-pr" aria-hidden="true"><i id="rvP"></i></div>
   <div class="rv-track" id="rvT" aria-label="Отзывы"></div>
 </section>
 
@@ -425,10 +418,19 @@ const vids=$$('video');
 const vext=document.createElement('video').canPlayType('video/webm; codecs="av01.0.05M.08"')?'.webm':'.mp4';
 const vload=v=>{if(!v.src){v.preload='auto';v.src=v.dataset.src+vext}};
 vids.filter(v=>'now' in v.dataset).forEach(vload);
-{const lio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('video').forEach(v=>{vload(v);if(!reduce&&e.target.id!=='how')v.play().catch(()=>{})});lio.unobserve(e.target)}),{rootMargin:'100% 0px'});
- new Set(vids.filter(v=>!('now' in v.dataset)).map(v=>v.closest('section'))).forEach(x=>lio.observe(x))}
+// крупный план в «Как работает» снят замедленно: показываю его в 1,5 раза быстрее
+{const hv=$('#howV video');hv.defaultPlaybackRate=hv.playbackRate=1.5}
+// играет только то видео, которое сейчас видно на экране; остальные стоят и не грузят процессор.
+// если видимое видео застряло, его подталкиваю
+function vtick(){const H=innerHeight,W=innerWidth,now=performance.now();
+ for(const v of vids){const r=v.getBoundingClientRect();
+  if(r.top<H*2.5&&r.bottom>-H*1.5)vload(v);
+  const on=!reduce&&!!v.src&&r.width>2&&r.bottom>0&&r.top<H&&r.right>0&&r.left<W&&(!v.checkVisibility||v.checkVisibility({opacityProperty:true,visibilityProperty:true}));
+  if(on){if(v.paused){v.play().catch(()=>{});v._t=-1}
+   else if(v.readyState>=2){if(v.currentTime!==v._t){v._t=v.currentTime;v._tt=now}else if(now-v._tt>1500){v._tt=now;v.currentTime=v.duration?(v.currentTime+.05)%v.duration:0;v.play().catch(()=>{})}}}
+  else if(!v.paused)v.pause()}}
 if(reduce)vids.forEach(v=>{v.removeAttribute('autoplay');v.pause()});
-else{const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.src&&v.closest('#how')===null)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px'});vids.forEach(v=>io.observe(v))}
+setInterval(vtick,250);addEventListener('scroll',()=>requestAnimationFrame(vtick),{passive:true});
 
 /* буквы-«барабан» при наведении (как в меню crz.studio) */
 function roll(el){const t=el.textContent;if(!el.closest('[aria-hidden]')&&!el.getAttribute('aria-label'))el.setAttribute('aria-label',t.trim());
@@ -439,7 +441,7 @@ $$('.btn .rl').forEach(r=>{r.setAttribute('aria-hidden','true');r.closest('.btn'
 function words(el){const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/([ \t\n]+)/);if(parts.length<2&&!c.textContent.trim())return;const f=document.createDocumentFragment();
   parts.forEach(p=>{if(!p)return;if(/^[ \t\n]+$/.test(p))f.appendChild(document.createTextNode(' '));else{const w=document.createElement('span');w.className='w';w.textContent=p;f.appendChild(w);out.push(w)}});c.replaceWith(f)}
   else if(c.nodeType===1&&c.tagName!=='BR'){if(c.classList.contains('pl')){out.push(c)}else walk(c)}})};walk(el);return out}
-['#heroDesc','#relA','#relB','#rvH','#appL','#product .ttl'].forEach(q=>words($(q)));
+['#heroDesc','#relA','#rvH','#appL','#product .ttl'].forEach(q=>words($(q)));
 $$('.rw .n').forEach(words);
 
 /* живой 3D-камень: грузится, когда экран цветов близко */
@@ -473,7 +475,7 @@ function start(){
  /* --- 1 прелоадер и первый экран: одна непрерывная анимация --- */
  const hm=$('#heroMedia'),hv=hm.querySelector('video');
  const heroBtnY=()=>innerHeight-136*u()-28*u();
- const intro=g.timeline({defaults:{ease:'power3.inOut'},onComplete:()=>{g.set(hm,{clearProps:'left,top,width,height,borderRadius'});document.body.classList.remove('lock');lenis&&lenis.start();ST.refresh()}});
+ const intro=g.timeline({defaults:{ease:'power3.inOut'},onComplete:()=>{g.set(hm,{clearProps:'left,top,width,height,borderRadius'});g.set('#pre',{autoAlpha:0});document.body.classList.remove('lock');lenis&&lenis.start();ST.refresh()}});
  g.set([$('.logo'),$('#heroDesc'),order],{autoAlpha:0});
  if(reduce){intro.to('#pre',{autoAlpha:0,duration:.3}).set([$('.logo'),$('#heroDesc'),order],{autoAlpha:1})}
  else{
@@ -494,47 +496,47 @@ function start(){
   g.fromTo(hv,{yPercent:0,scale:1},{yPercent:14,scale:1.08,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
   g.fromTo('#heroDesc .w',{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(10px)',stagger:.12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:()=>'+='+innerHeight*.5,scrub:true}});}
  const mm=g.matchMedia();
- /* --- 3 полноэкранное видео → «Отпустите» --- */
- {const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#release',start:'top top',end:'+=380%',pin:true,scrub:reduce?true:.8}});
-  g.set('#relT',{y:80*u()});g.set(['#relA','#relB'],{autoAlpha:0});g.set('#relT',{autoAlpha:0});g.set(['#relA .w','#relB .w'],{opacity:0});
+ /* --- 3 полноэкранное видео → «Отпустите» → на его месте «Ведь иногда хочется» → фото --- */
+ {const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#release',start:'top top',end:'+=560%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
+  const mid=()=>innerHeight/2-88*u()-120*u();
+  const aw=()=>Math.min(1344*u(),(innerHeight-352*u())*16/9),top=()=>328*u();
+  g.set(['#relA','#relT','#acheH'],{autoAlpha:0});g.set('#relA .w',{opacity:0});
   tl.to({},{duration:.6})
    .to('#relV',{autoAlpha:0,scale:1.04,duration:.8})
    .fromTo('#relT',{autoAlpha:0,y:()=>110*u()},{autoAlpha:1,y:()=>80*u(),duration:.6},'-=.2')
    .to('#relT',{y:0,duration:.8},'+=.2')
-   .set(['#relA','#relB'],{autoAlpha:1},'<')
+   .set('#relA',{autoAlpha:1},'<')
    .fromTo('#relA .w',{opacity:0,filter:BL,y:()=>12*u()},{opacity:1,filter:'blur(0px)',y:0,duration:.5,stagger:.04},'<.15')
-   .to('#relA .w',{opacity:0,filter:BL,duration:.4,stagger:.03},'+=.5')
-   .fromTo('#relB .w',{opacity:0,filter:BL,y:()=>12*u()},{opacity:1,filter:'blur(0px)',y:0,duration:.5,stagger:.05},'-=.2')
-   .to('#relG',{y:()=>-24*u(),duration:.8},'<-.3')
-   .to({},{duration:.5});}
-
- /* --- 4 «Ведь иногда хочется»: фото выталкивает заголовок --- */
- {const tl=g.timeline({defaults:{ease:reduce?E:'none'},scrollTrigger:{trigger:'#ache',start:'top top',end:'+=240%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
-  const mid=()=>innerHeight/2-88*u()-120*u();
-  // заголовок встаёт в середину так же, как «Отпустите», потом фото выталкивает его наверх
-  tl.fromTo('#acheH',{autoAlpha:0,y:()=>mid()+30*u()},{autoAlpha:1,y:mid,duration:.6,ease:E})
+   .to({},{duration:.6})
+   // «Отпустите» растворяется, и на том же месте встаёт следующий заголовок
+   .to(['#relT','#relA .w'],{opacity:0,filter:BL,y:()=>-12*u(),duration:.5,stagger:.02})
+   .set('#relG',{autoAlpha:0})
+   .fromTo('#acheH',{autoAlpha:0,filter:BL,y:()=>mid()+30*u()},{autoAlpha:1,filter:'blur(0px)',y:mid,duration:.6},'-=.15')
    .to({},{duration:.4})
-   .fromTo('#acheP',{y:()=>innerHeight},{y:0,duration:1,ease:reduce?E:'power1.inOut'})
+   // фото поднимается и выталкивает заголовок наверх
+   .fromTo('#acheP',{y:()=>innerHeight},{y:0,duration:1,ease:reduce?E:'power1.inOut',immediateRender:true})
    .to('#acheH',{y:0,duration:.75,ease:reduce?E:'power1.inOut'},'<.25')
-   .to({},{duration:.25});}
+   // и растёт на всю ширину, как видео первого экрана, не заходя на текст
+   .fromTo('#acheP',{left:()=>(innerWidth-aw())/2,width:aw,height:()=>aw()*9/16,borderBottomLeftRadius:()=>20*u(),borderBottomRightRadius:()=>20*u()},{left:0,width:()=>innerWidth,height:()=>innerHeight-top(),borderBottomLeftRadius:0,borderBottomRightRadius:0,duration:1,ease:reduce?E:'power1.inOut'})
+   .to({},{duration:.4});}
 
  /* --- 5 «Как работает»: слова, смена текста, выезд видео --- */
  {const words=$$('#w1>span');
   g.fromTo(['#s1 .lbl',...words,'#s1 .s1sub'],{opacity:0,filter:BL,y:()=>14*u()},{opacity:1,filter:'blur(0px)',y:0,stagger:.08,ease:'none',immediateRender:true,scrollTrigger:{trigger:'#how',start:'top 85%',end:'top 15%',scrub:reduce?true:.6,invalidateOnRefresh:true}});
   const w2=$$('#s2 .stm>span');
   const hvid=$('#howV');
-  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#how',start:'top top',end:'+=420%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
+  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#how',start:'top top',end:'+=300%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
   g.set('#s2',{autoAlpha:0});
-  tl.to({},{duration:.6})
-   .to(['#s1 .lbl',...words,'#s1 .s1sub'],{opacity:0,filter:BL,y:()=>-10*u(),duration:.5,stagger:.04})
+  // видео выходит вместе со вторым текстом и сразу раскрывается на весь экран
+  tl.to({},{duration:.4})
+   .to(['#s1 .lbl',...words,'#s1 .s1sub'],{opacity:0,filter:BL,y:()=>-10*u(),duration:.45,stagger:.03})
    .set('#s2',{autoAlpha:1})
-   .fromTo(['#s2 .lbl',...w2,'#s2 .s2sub'],{opacity:0,filter:BL,y:()=>10*u()},{opacity:1,filter:'blur(0px)',y:0,duration:.5,stagger:.05},'-=.15')
-   .fromTo(hvid,{left:()=>447*u(),top:()=>innerHeight,width:()=>546*u(),height:()=>307*u(),borderRadius:()=>20*u()},{top:()=>innerHeight-347*u(),duration:.5,ease:reduce?E:'power2.out'},'<.1')
-   .to(hvid,{left:0,top:0,width:()=>innerWidth,height:()=>innerHeight,borderRadius:0,duration:.8})
+   .fromTo(['#s2 .lbl',...w2,'#s2 .s2sub'],{opacity:0,filter:BL,y:()=>10*u()},{opacity:1,filter:'blur(0px)',y:0,duration:.5,stagger:.04},'-=.2')
+   .fromTo(hvid,{left:()=>447*u(),top:()=>innerHeight,width:()=>546*u(),height:()=>307*u(),borderRadius:()=>20*u()},{top:()=>innerHeight-347*u(),duration:.35,ease:reduce?E:'power2.out'},'<')
+   .to(hvid,{left:0,top:0,width:()=>innerWidth,height:()=>innerHeight,borderRadius:0,duration:.75})
    .to('#howT',{color:'#fff',duration:.4},'-=.45')
    .to({},{duration:.6});
-  ST.create({trigger:'#how',start:'top bottom',end:'bottom top',onToggle:s=>{const v=hvid.querySelector('video');if(s.isActive&&!reduce)v.play().catch(()=>{});else v.pause()}});
-  HD.push([tl.scrollTrigger,p=>p>.8]);}
+  HD.push([tl.scrollTrigger,p=>p>.7]);}
 
  /* --- 6 цвета привязки → годовой цикл, один и тот же камень --- */
  {const img=$('#stoneImg'),bgs=$$('.st-bg'),sws=$$('.sw');
@@ -549,7 +551,7 @@ function start(){
   tl.to({},{duration:1.8})
    .to(['#stTxt','#sws'],{autoAlpha:0,duration:.4})
    .to('#stW',{opacity:1,duration:1},'<')
-   .to('#stoneEl',{x:()=>-530.5*u(),y:()=>96.5*u(),scale:1.996,duration:1.2},'<')
+   .to('#stoneEl',{x:()=>-268*u(),y:()=>68*u(),scale:1.33,duration:1.2},'<')
    .fromTo('#cyc',{autoAlpha:0,x:()=>40*u()},{autoAlpha:1,x:0,duration:.7},'-=.6')
    .to({},{duration:.4});
   HD.push([tl.scrollTrigger,p=>p<.53&&cur!=0]);}
@@ -577,10 +579,13 @@ function start(){
  g.fromTo('#rvBg',{opacity:0},{opacity:1,ease:'none',scrollTrigger:{trigger:'#reviews',start:'top 90%',end:'top 35%',scrub:true}});
  g.fromTo('#rvH .w',{opacity:0,filter:BL,y:()=>20*u()},{opacity:1,filter:'blur(0px)',y:0,stagger:.12,ease:'none',scrollTrigger:{trigger:'#reviews',start:'top 75%',end:'top 20%',scrub:reduce?true:.6,invalidateOnRefresh:true}});
  g.fromTo($$('.rv'),{autoAlpha:0,y:()=>40*u()},{autoAlpha:1,y:0,stagger:.08,ease:'none',scrollTrigger:{trigger:'#reviews',start:'top 60%',end:'top 5%',scrub:reduce?true:.6,invalidateOnRefresh:true}});
- {const tr=$('#rvT'),cards=$$('.rv'),bar=$('#rvP'),dist=()=>Math.max(0,tr.scrollWidth-innerWidth);
+ {const tr=$('#rvT'),cards=$$('.rv'),dist=()=>Math.max(0,tr.scrollWidth-innerWidth);
   const dim=()=>cards.forEach(c=>{const r=c.getBoundingClientRect();c.classList.toggle('dim',r.left<-2||r.right>innerWidth+2)});
-  g.to(tr,{x:()=>-dist(),ease:'none',onUpdate(){bar.style.width=(this.progress()*100)+'%';dim()},scrollTrigger:{trigger:'#reviews',start:'top top',end:()=>'+='+dist()*1.4,pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true,onRefresh:dim}});
-  dim();}
+  const rvt=g.to(tr,{x:()=>-dist(),ease:'none',onUpdate:dim,scrollTrigger:{trigger:'#reviews',start:'top top',end:()=>'+='+dist()*1.4,pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true,onRefresh:dim}});
+  dim();
+  // карточки листаются и горизонтальным жестом: он двигает ту же прокрутку
+  $('#reviews').addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;const st=rvt.scrollTrigger;if(!st||!st.isActive)return;e.preventDefault();e.stopPropagation();
+   const y=Math.min(st.end,Math.max(st.start,(lenis?lenis.targetScroll:scrollY)+e.deltaX*(e.deltaMode===1?16:1)*1.4));if(lenis)lenis.scrollTo(y);else scrollTo(0,y)},{passive:false});}
 
  /* --- 9 видео на всю ширину --- */
  g.fromTo('#pv',{autoAlpha:0,scale:1.06},{autoAlpha:1,scale:1,ease:reduce?E:'none',scrollTrigger:{trigger:'#pause',start:'top bottom',end:'top 30%',scrub:true}});
@@ -635,6 +640,7 @@ function start(){
  function headTheme(){let dark=null;for(const[st,fn]of HD){if(st.isActive){dark=fn(st.progress);break}}
   if(dark===null){const y=52*u();for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y){dark=s.dataset.head==='dark';
    if(s.id==='reviews'||s.id==='faq'){dark=getComputedStyle($('#rvBg')).opacity>.5||s.id==='faq'}break}}}
+  if($('#foot').getBoundingClientRect().top<=52*u())dark=true;
   head.classList.toggle('dark',!!dark)}
  ST.addEventListener('refresh',headTheme);addEventListener('scroll',()=>requestAnimationFrame(headTheme),{passive:true});
  ST.refresh();headTheme();
