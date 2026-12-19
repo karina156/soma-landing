@@ -260,6 +260,126 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .w{display:inline-block}
 .rv::before{content:"";position:absolute;inset:0;z-index:3;background:rgba(29,29,31,.55);opacity:0;transition:opacity .6s var(--e);pointer-events:none}.rv.dim::before{opacity:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+.bur{display:none}
+
+/* ===== телефон: 1rem = 10 px макета 390 ===== */
+@media(max-width:760px){
+html{font-size:calc(100vw / 39)}
+body{font-size:1.6rem;line-height:2.4rem}
+.h1{font-size:3.6rem;line-height:4rem;letter-spacing:-.1rem}
+.dsp{font-size:6rem;line-height:6rem;letter-spacing:-.3rem}
+.h2{font-size:2.4rem;line-height:3rem;letter-spacing:-.03rem}
+.h3{font-size:2.2rem;line-height:2.8rem;letter-spacing:-.02rem}
+.lead{font-size:1.8rem;line-height:2.4rem;letter-spacing:0}
+.cap{font-size:1.3rem;line-height:1.8rem}
+.scene{height:auto;overflow:visible}
+.btn{height:4.8rem}
+/* шапка: логотип, «Заказать», бургер */
+.head{height:7.2rem;transition:background-color .4s}
+.head.sc{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.head.sc.dark{background:rgba(29,29,31,.55)}
+.logo{left:1.6rem;top:2.2rem;width:8.4rem;height:2.8rem}
+#order{left:auto;right:7.2rem;top:1.2rem;padding-left:2rem;gap:1.2rem}
+.bur{display:grid;place-content:center;gap:.6rem;position:absolute;right:1.6rem;top:1.2rem;width:4.8rem;height:4.8rem;border-radius:50%;background:var(--soft)}
+.bur i{display:block;width:1.8rem;height:.2rem;border-radius:.2rem;background:var(--ink);transition:transform .35s var(--e)}
+.head.dark .bur{background:rgba(255,255,255,.16)}.head.dark .bur i{background:#fff}
+.head.open .bur i:first-child{transform:translateY(.4rem) rotate(45deg)}.head.open .bur i:last-child{transform:translateY(-.4rem) rotate(-45deg)}
+.menu{left:1.6rem;right:1.6rem;top:7.2rem;padding:2.4rem;gap:1.6rem;background:#fff;border-radius:2rem;box-shadow:0 2rem 6rem rgba(29,29,31,.16);opacity:0;visibility:hidden;transform:translateY(-.8rem);transition:opacity .3s,visibility .3s,transform .3s var(--e)}
+.menu a{font-size:2.4rem;line-height:3.2rem;font-weight:500}
+.head.open .menu{opacity:1;visibility:visible;transform:none}
+.head.dark .menu a{color:var(--ink)}
+/* прелоадер */
+.pre .pct{top:3.2rem}
+.letters{width:35.8rem;height:12rem}
+.pre .letters{left:1.6rem;bottom:auto;top:calc(50% - 6rem)}
+/* первый экран */
+#hero{height:100svh}
+.hero-media{left:0;top:0;width:100%;height:calc(100svh - 16rem)}
+.hero-desc{left:1.6rem;width:30rem;bottom:4rem}
+/* карточки */
+#about{height:auto;padding:4rem 1.6rem}
+.cards{position:static;flex-direction:column;gap:1.6rem}
+.card{width:100%;height:44rem}
+.card .ph{left:0;width:100%;height:100%}
+.card .t{left:2.4rem!important;top:2.4rem!important;right:2.4rem;width:auto}
+.card .t .lead{width:auto!important;margin-top:1.2rem}
+/* отпустите + ведь иногда */
+#release{display:flex;flex-direction:column;padding-bottom:4rem}
+.rel-v{position:relative;inset:auto;order:-1;height:70svh}
+.rel-g{position:static;width:auto;height:auto;padding:6.4rem 1.6rem 4.8rem}
+.rel-g .dsp,.rel-g .h2{position:static}.rel-g .h2{margin-top:1.6rem}
+.ache-h{position:static;padding:2.4rem 1.6rem}
+.ache-p{position:relative;left:auto;top:auto;width:auto;height:auto;aspect-ratio:16/9;margin:0 1.6rem}
+/* как работает */
+#how{display:flex;flex-direction:column;padding:4rem 1.6rem;overflow:clip}
+.how-t{display:contents}
+#s1{order:1}.how-stone{order:2}.stg{order:3}#s2{order:4}.how-v{order:5}
+.lbl,.stm,.how-t .s1sub,.how-t .s2sub{position:static;width:auto}
+.stm{margin-top:1.6rem;gap:.4rem .6rem}
+.pl{padding:0 1rem .2rem}
+.how-t .s1sub,.how-t .s2sub{margin-top:1.6rem}
+#s2{margin-top:4.8rem}
+.how-stone{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:462/340;margin-top:2.4rem}
+.stg{position:static;flex-direction:row;flex-wrap:wrap;gap:.4rem 1.2rem;margin:1.2rem 0 0;padding:0}
+.how-v{position:relative;height:56svh;margin-top:2.4rem}
+/* цвета и цикл */
+#stone{display:flex;flex-direction:column;padding:9.6rem 0 4rem;overflow:clip}
+.stone{order:-1}
+.stone{position:relative;left:auto;top:auto;margin:0 auto;width:30rem;height:22.1rem}
+.st-txt{position:relative;left:auto;bottom:auto;width:auto;padding:3.2rem 1.6rem 0}
+.sws{position:relative;right:auto;bottom:auto;flex-direction:row;width:auto;padding:2.4rem 1.6rem 4rem}
+.cyc{position:relative;left:auto;top:auto;width:auto;height:auto;min-height:30rem;margin:0 1.6rem}
+.cyc .t{position:static;padding:2.4rem}.cyc .lead{width:auto!important;margin-top:1.6rem!important}
+/* приложение */
+#app{display:flex;flex-direction:column;padding:9.6rem 1.6rem 4rem}
+.app-l,.app-r{position:static;width:auto}
+.app-r{order:3;margin-top:2.4rem}
+.phone{position:relative;left:auto;top:auto;width:26rem;height:48.9rem;margin:3.2rem auto 0;order:2}
+.screen{opacity:1;border-radius:2.5rem}
+.stk{display:none}
+/* отзывы */
+#reviews{height:auto;padding:9.6rem 0 4.8rem}
+.rv-h{position:relative;left:auto;top:auto;padding:0 1.6rem}
+.rv-track{position:relative;left:auto;top:auto;margin-top:2.4rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 1.6rem;padding:0 1.6rem;gap:1.6rem;scrollbar-width:none}
+.rv-track::-webkit-scrollbar{display:none}
+.rv{width:31.8rem;height:42rem}
+.rv .q{left:1.8rem;right:1.8rem;top:9rem;width:auto}
+.rv .nm{top:auto;bottom:4.4rem;left:1.8rem}.rv .sb{top:auto;bottom:1.8rem;left:1.8rem}
+.rv .ava{left:1.8rem;top:1.8rem;width:4.2rem;height:4.2rem}
+/* FAQ */
+.faq-in{padding:9.6rem 1.6rem 6.4rem}
+.qs{width:100%;margin-top:3.2rem}
+.qr{padding:1.6rem 1.6rem 1.6rem 2rem}
+.qa p{width:auto;padding:.1rem 2rem 2.4rem}
+/* товар */
+#product{height:auto;padding:9.6rem 1.6rem 0}
+.gal{position:static;flex-direction:column-reverse;gap:1.2rem}
+.ths{flex-direction:row;gap:1.2rem}
+.th{width:8rem;height:8rem}
+.stage{width:100%;height:30rem}
+.sl .gst{left:4.4rem;top:5.3rem;width:27rem;height:19.9rem}
+.pinfo{position:static;width:auto;margin-top:3.2rem}
+.pinfo .ttl{font-size:3.6rem;line-height:4.4rem;letter-spacing:-.1rem}
+.pinfo .pr{margin-top:.4rem}
+.pinfo .d1,.pinfo .d2{width:auto;margin-top:2.4rem}
+.sizes{margin-top:3.2rem}
+.hint{flex-wrap:wrap;gap:.4rem 1.6rem}
+.pinfo .btn{margin-top:3.2rem}
+.chars{position:static;width:auto;margin-top:6.4rem}
+.rw{flex-direction:column;align-items:flex-start;gap:.8rem;padding:2.4rem 0}
+.rw .n{width:auto}.rw .v{padding:0}
+.cph{display:none}
+/* подвал */
+.foot{position:relative;left:auto;top:auto;width:auto;height:auto;margin:6.4rem -1.6rem 0;padding:4rem 1.6rem}
+.fnav{position:static;flex-wrap:wrap;justify-content:flex-start;gap:.8rem 1.6rem}
+.foot .letters{position:relative;left:auto;top:auto;margin-top:4.8rem}
+.fbot{position:static;width:auto;flex-direction:column;align-items:flex-start;gap:1.2rem;margin-top:4.8rem}
+/* кнопка наверх и окна */
+.updn{right:1.6rem;bottom:1.6rem}
+.dlg{padding:2.4rem}
+.szl{gap:.8rem}.szl li{padding:1.2rem}
+.dbtns{flex-wrap:wrap;gap:1.6rem}
+}
 </style>
 </head>
 <body class="lock">
@@ -271,7 +391,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <header class="head" id="head">
   <a class="logo" href="#hero" aria-label="Сома"><img decoding="async" class="lg-l" src="img/logo.svg" alt=""><img decoding="async" class="lg-d" src="img/logo-dark.svg" alt=""></a>
-  <nav class="menu"><a href="#about">О Соме</a><a href="#how">Как работает</a><a href="#faq">Вопросы</a></nav>
+  <nav class="menu" id="menu"><a href="#about">О Соме</a><a href="#how">Как работает</a><a href="#faq">Вопросы</a></nav>
+  <button class="bur" id="bur" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   <a class="btn" id="order" href="#product"><span class="rl">Заказать</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a>
 </header>
 <button class="updn" id="updn" aria-label="Наверх"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg></button>
@@ -455,6 +576,9 @@ $$('.qi').forEach(q=>q.querySelector('.qr').addEventListener('click',()=>{const 
 /* касание вместо наведения */
 if(touch)$$('.card,.rv,.pl').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
 
+/* меню на телефоне */
+{const h=$('#head'),b=$('#bur');const set=o=>{h.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+ b.addEventListener('click',()=>set(!h.classList.contains('open')));$$('.menu a').forEach(a=>a.addEventListener('click',()=>set(false)))}
 /* окна: как измерить ладонь, заказ */
 const dlgOpen=d=>{d.showModal();window.__lenis&&__lenis.stop()};
 $$('.dlg').forEach(d=>{d.addEventListener('close',()=>window.__lenis&&__lenis.start());d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})});
@@ -516,7 +640,10 @@ let seen=false;try{seen=!!localStorage.getItem('soma-seen');localStorage.setItem
 const cap=setTimeout(()=>done=total,seen?3500:9000);
 (function tick(){const target=done/total*100,minT=Math.min(100,(performance.now()-t0)/(seen?5:16));shown+=(Math.min(target,minT)-shown)*(seen?.3:.12);if(target>=100&&minT>=100&&shown>99.4)shown=100;pct.textContent=Math.round(shown)+'%';if(shown<100)requestAnimationFrame(tick);else{clearTimeout(cap);start()}})();
 
+const MOB=matchMedia('(max-width:760px)');
+MOB.addEventListener('change',()=>location.reload());
 function start(){
+ const mob=MOB.matches;
  const g=gsap,ST=ScrollTrigger;g.registerPlugin(ST);
  const u=()=>innerWidth/1440,E=reduce?'steps(1)':'power2.inOut';
  scrollTo(0,0);
@@ -534,6 +661,7 @@ function start(){
  const intro=g.timeline({defaults:{ease:'power3.inOut'},onComplete:()=>{g.set(hm,{clearProps:'left,top,width,height,borderRadius'});g.set('#pre',{autoAlpha:0});document.body.classList.remove('lock');lenis&&lenis.start();ST.refresh()}});
  g.set([$('.logo'),$('#heroDesc'),order],{autoAlpha:0});
  if(reduce){intro.to('#pre',{autoAlpha:0,duration:.3}).set([$('.logo'),$('#heroDesc'),order],{autoAlpha:1})}
+ else if(mob){if(seen)intro.timeScale(1.6);intro.to('#pre',{yPercent:-100,duration:1}).fromTo([$('.logo'),order,$('#heroDesc')],{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.7,stagger:.08,ease:'power2.out'},'-=.3')}
  else{
   const W=innerWidth,H=innerHeight,k=u();
   g.set(hm,{left:187*k,top:H+40*k,width:1066*k,height:600*k,borderRadius:20*k});
@@ -545,14 +673,15 @@ function start(){
    .to(order,{autoAlpha:1,duration:.8,ease:'power2.out'},'-=.6');
  }
  // кнопка «Заказать» едет из низа первого экрана в шапку, меню проявляется
- g.set(menu,{autoAlpha:0});
+ if(!mob){g.set(menu,{autoAlpha:0});
  g.fromTo(order,{y:heroBtnY},{y:0,ease:'none',immediateRender:true,scrollTrigger:{trigger:'#hero',start:'top top',end:()=>'+='+innerHeight*.45,scrub:reduce?true:.6,invalidateOnRefresh:true}});
- g.to(menu,{autoAlpha:1,stagger:.15,ease:'none',scrollTrigger:{trigger:'#hero',start:()=>'top+='+innerHeight*.2+' top',end:()=>'+='+innerHeight*.3,scrub:reduce?true:.6}});
+ g.to(menu,{autoAlpha:1,stagger:.15,ease:'none',scrollTrigger:{trigger:'#hero',start:()=>'top+='+innerHeight*.2+' top',end:()=>'+='+innerHeight*.3,scrub:reduce?true:.6}});}
 
  if(!reduce){
   g.fromTo(hv,{yPercent:0,scale:1},{yPercent:14,scale:1.08,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
   g.fromTo('#heroDesc .w',{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(10px)',stagger:.12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:()=>'+='+innerHeight*.5,scrub:true}});}
  const mm=g.matchMedia();
+ if(!mob){
  /* --- 3 полноэкранное видео → «Отпустите» → на его месте «Ведь иногда хочется» → фото --- */
  {const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#release',start:'top top',end:'+=560%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
   const mid=()=>innerHeight/2-88*u()-120*u();
@@ -616,6 +745,7 @@ function start(){
    .to({},{duration:.5});
   const fullAt=tl.labels.full/tl.duration();
   HD.push([tl.scrollTrigger,p=>p>fullAt]);}
+ }
 
  /* --- 6 цвета привязки → годовой цикл, один и тот же камень --- */
  {const img=$('#stoneImg'),bgs=$$('.st-bg'),sws=$$('.sw');
@@ -623,6 +753,9 @@ function start(){
   const pick=c=>{cur=c;sws.forEach(s=>{const on=s.dataset.c==c;s.classList.toggle('on',on);s.setAttribute('aria-checked',on)});bgs.forEach(b=>b.style.opacity=b.dataset.c==c?1:0);$('#stone').classList.toggle('lt',c==0);tint();window.headTheme&&headTheme()};
   sws.forEach(s=>s.addEventListener('click',()=>pick(s.dataset.c)));pick(0);let sph=0;
   if(!reduce){const lev=g.to('#lev',{y:()=>-10*u(),duration:3.5,ease:'sine.inOut',yoyo:true,repeat:-1,paused:true});ST.create({trigger:'#stone',start:'top bottom',end:'bottom top',onToggle:s=>lev.paused(!s.isActive)})}
+  if(mob){// телефон: цвет ведёт прокрутка экрана без закрепления
+   ST.create({trigger:'#stone',start:'top 60%',end:'bottom 60%',onUpdate:s=>{const p=s.progress;SOMA3D.spin=reduce?0:p*Math.PI*2;const ph=p<.33?0:p<.66?1:2;if(ph!==sph){sph=ph;pick(ph)}}});
+  }else{
   // прокрутка ведёт камень и фон: белый → голубой → синий; кружки по-прежнему переключают вручную
   // в «Годовой цикл» камень переезжает строго синим
   const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#stone',start:'top top',end:'+=360%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true,
@@ -633,7 +766,7 @@ function start(){
    .to('#stoneEl',{x:()=>-268*u(),y:()=>68*u(),scale:1.33,duration:1.2},'<')
    .fromTo('#cyc',{autoAlpha:0,x:()=>40*u()},{autoAlpha:1,x:0,duration:.7},'-=.6')
    .to({},{duration:.4});
-  HD.push([tl.scrollTrigger,p=>p<.53&&cur!=0]);}
+  HD.push([tl.scrollTrigger,p=>p<.53&&cur!=0]);}}
 
  /* --- 7 приложение «Ваша Сома» --- */
  {const ph=$('#phone'),f=$('#appF');let loaded=0;
@@ -642,6 +775,11 @@ function start(){
   const AS=['ready','rest','anniv'],asP={v:0};let asCur='';
   const sendAs=()=>{const st=AS[Math.max(0,Math.min(2,Math.round(asP.v)))];if(st!==asCur&&f.contentWindow){asCur=st;f.contentWindow.postMessage({soma:'demo',state:st},'*')}};
   f.addEventListener('load',()=>{asCur='';sendAs()});
+  if(mob){
+   ST.create({trigger:'#app',start:'top 150%',once:true,onEnter:()=>{f.src='app/index.html';f.addEventListener('load',fitApp,{once:true})}});
+   ST.create({trigger:'#phone',start:'top 70%',end:'bottom 30%',onUpdate:s=>{asP.v=s.progress*2.4;sendAs()}});
+   $('#screen').style.pointerEvents='auto';
+  }else{
   const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#app',start:'top top',end:'+=460%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true,
     onUpdate:s=>{if(!loaded&&s.progress>.3){loaded=1;f.src='app/index.html';f.addEventListener('load',fitApp,{once:true})}$('#screen').style.pointerEvents=s.progress>.85?'auto':'none'}}});
   g.set('#appL',{autoAlpha:0});
@@ -660,9 +798,11 @@ function start(){
    .to({},{duration:.6})
    .to(asP,{v:2,duration:.1,ease:'none',onUpdate:sendAs})
    .to({},{duration:.7});
+  }
   fitApp();}
 
  /* --- 8 отзывы --- */
+ if(!mob){
  g.fromTo('#rvBg',{opacity:0},{opacity:1,ease:'none',scrollTrigger:{trigger:'#reviews',start:'top 90%',end:'top 35%',scrub:true}});
  g.fromTo('#rvH .w',{opacity:0,filter:BL,y:()=>20*u()},{opacity:1,filter:'blur(0px)',y:0,stagger:.12,ease:'none',scrollTrigger:{trigger:'#reviews',start:'top 75%',end:'top 20%',scrub:reduce?true:.6,invalidateOnRefresh:true}});
  g.fromTo($$('.rv'),{autoAlpha:0,y:()=>40*u()},{autoAlpha:1,y:0,stagger:.08,ease:'none',scrollTrigger:{trigger:'#reviews',start:'top 60%',end:'top 5%',scrub:reduce?true:.6,invalidateOnRefresh:true}});
@@ -673,12 +813,23 @@ function start(){
   // карточки листаются и горизонтальным жестом: он двигает ту же прокрутку
   $('#reviews').addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;const st=rvt.scrollTrigger;if(!st||!st.isActive)return;e.preventDefault();e.stopPropagation();
    const y=Math.min(st.end,Math.max(st.start,(lenis?lenis.targetScroll:scrollY)+e.deltaX*(e.deltaMode===1?16:1)*1.4));if(lenis)lenis.scrollTo(y);else scrollTo(0,y)},{passive:false});}
+ }
+
+ /* --- телефон: блоки проявляются из размытия; камень «Как работает» меняется по ходу прокрутки --- */
+ if(mob){
+  ['#relG','#acheH','#acheP','#s1','#s2','#stTxt','#cyc','#appL','#appR','#rvH','#faqT','#qs','.card'].forEach(q=>$$(q).forEach(el=>
+   g.fromTo(el,{autoAlpha:0,y:24,filter:BL},{autoAlpha:1,y:0,filter:'blur(0px)',duration:reduce?0:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none reverse'}})));
+  const H=window.SOMA3D_HOW,lis=$$('#stg li'),cl=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
+  ST.create({trigger:'#howStone',start:'top 85%',end:'bottom 15%',onUpdate:s=>{const p=s.progress;
+   H.press=p<.2?cl(p,0,.12):Math.max(0,.4*(1-cl(p,.55,.7)));H.core=cl(p,.2,.55);const e=cl(p,.62,.85);H.murk=e;H.hard=e;H.dent=e;
+   const k=p<.2?0:p<.38?1:p<.6?2:p<.88?3:4;lis.forEach((l,i)=>l.classList.toggle('on',i===k))}});
+ }
 
  /* --- 9 видео на всю ширину --- */
  g.fromTo('#pv',{autoAlpha:0,scale:1.06},{autoAlpha:1,scale:1,ease:reduce?E:'none',scrollTrigger:{trigger:'#pause',start:'top bottom',end:'top 30%',scrub:true}});
 
  /* --- 10 FAQ: карточки выталкивают заголовок --- */
- {const tl=g.timeline({defaults:{ease:reduce?E:'power1.inOut'},scrollTrigger:{trigger:'#faq',start:'top top',end:'+=200%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
+ if(!mob){const tl=g.timeline({defaults:{ease:reduce?E:'power1.inOut'},scrollTrigger:{trigger:'#faq',start:'top top',end:'+=200%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
   const mid=()=>innerHeight/2-68*u()-232*u();
   // FAQ встаёт в середину так же, как «Отпустите», потом вопросы поднимают его наверх
   tl.fromTo('#faqT',{autoAlpha:0,y:()=>mid()+30*u()},{autoAlpha:1,y:mid,duration:.6,ease:E})
@@ -715,8 +866,8 @@ function start(){
   g.set(ph,{scale:.96});}
 
  /* --- 12 подвал --- */
- g.fromTo('#foot',{y:()=>160*u()},{y:0,ease:'none',scrollTrigger:{trigger:'#foot',start:'top bottom',end:'top 45%',scrub:true}});
- {const tl=g.timeline({defaults:{ease:'power2.out',duration:reduce?0:.8},scrollTrigger:{trigger:'#foot',start:'top 55%',toggleActions:'play none none reverse'}});
+ if(!mob)g.fromTo('#foot',{y:()=>160*u()},{y:0,ease:'none',scrollTrigger:{trigger:'#foot',start:'top bottom',end:'top 45%',scrub:true}});
+ {const tl=g.timeline({defaults:{ease:'power2.out',duration:reduce?0:.8},scrollTrigger:{trigger:'#foot',start:mob?'top 85%':'top 55%',toggleActions:'play none none reverse'}});
   tl.fromTo('#fnav a',{autoAlpha:0,y:()=>10*u()},{autoAlpha:1,y:0,stagger:reduce?0:.06})
    .fromTo('#fLet',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:reduce?0:1.2,ease:'power3.inOut'},'-=.3')
    .fromTo('#fbot>*',{autoAlpha:0,y:()=>10*u()},{autoAlpha:1,y:0,stagger:reduce?0:.08},'-=.2');}
@@ -726,7 +877,8 @@ function start(){
  window.headTheme=headTheme;
  function headTheme(){let dark=null;for(const[st,fn]of HD){if(st.isActive){dark=fn(st.progress);break}}
   if(dark===null){const y=52*u();for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y){dark=s.dataset.head==='dark';
-   if(s.id==='reviews'||s.id==='faq'){dark=getComputedStyle($('#rvBg')).opacity>.5||s.id==='faq'}break}}}
+   if(s.id==='reviews'||s.id==='faq'){dark=getComputedStyle($('#rvBg')).opacity>.5||s.id==='faq'}
+   if(s.id==='stone')dark=!s.classList.contains('lt');break}}}
   if($('#foot').getBoundingClientRect().top<=52*u())dark=true;
   head.classList.toggle('dark',!!dark)}
  ST.addEventListener('refresh',headTheme);addEventListener('scroll',()=>requestAnimationFrame(()=>{headTheme();udUpd()}),{passive:true});
@@ -738,7 +890,7 @@ function start(){
   const up=dir>0||y>=udMax()-4;
   ud.classList.toggle('on',y>innerHeight*.6&&!(stST&&stST.isActive));
   ud.classList.toggle('dn',!up);ud.setAttribute('aria-label',up?'Наверх':'Вниз');
-  ud.classList.toggle('dark',head.classList.contains('dark'))}
+  ud.classList.toggle('dark',head.classList.contains('dark'));head.classList.toggle('sc',y>40)}
  ud.addEventListener('click',()=>{const t=ud.classList.contains('dn')?udMax():0;if(lenis)lenis.scrollTo(t,{duration:2.4});else scrollTo({top:t,behavior:reduce?'auto':'smooth'})});
  ST.refresh();headTheme();
 }
