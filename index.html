@@ -50,6 +50,13 @@ p{margin:0}
 .head.dark .menu a{color:#fff}
 .head.dark #order{background:#fff;color:var(--ink)}
 .head.dark #order .arr{background:var(--blue);color:#fff}
+/* кнопка «наверх / вниз»: стрелка смотрит против направления прокрутки */
+.updn{position:fixed;right:4.8rem;bottom:3.2rem;z-index:49;width:4.8rem;height:4.8rem;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(1.2rem);transition:opacity .35s,visibility .35s,transform .35s var(--e),background-color .3s,color .3s}
+.updn.on{opacity:1;visibility:visible;transform:none}
+.updn svg{width:2rem;height:2rem;transition:transform .5s var(--e)}
+.updn.dn svg{transform:rotate(180deg)}
+.updn.dark{background:#fff;color:var(--blue)}
+@media(hover:hover){.updn:hover{scale:1.06}}
 @media(hover:hover){.head.dark #order:hover{background:#e8e8ed}}
 
 /* прелоадер и буквы с видео */
@@ -242,6 +249,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <nav class="menu"><a href="#about">О Соме</a><a href="#how">Как работает</a><a href="#faq">Вопросы</a></nav>
   <a class="btn" id="order" href="#product"><span class="rl">Заказать</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a>
 </header>
+<button class="updn" id="updn" aria-label="Наверх"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg></button>
 
 <main>
 <section id="hero" data-head="light">
@@ -642,7 +650,17 @@ function start(){
    if(s.id==='reviews'||s.id==='faq'){dark=getComputedStyle($('#rvBg')).opacity>.5||s.id==='faq'}break}}}
   if($('#foot').getBoundingClientRect().top<=52*u())dark=true;
   head.classList.toggle('dark',!!dark)}
- ST.addEventListener('refresh',headTheme);addEventListener('scroll',()=>requestAnimationFrame(headTheme),{passive:true});
+ ST.addEventListener('refresh',headTheme);addEventListener('scroll',()=>requestAnimationFrame(()=>{headTheme();udUpd()}),{passive:true});
+ /* стрелка: листаем вниз — показывает наверх, листаем вверх — показывает вниз */
+ const ud=$('#updn'),stST=ST.getAll().find(x=>x.pin&&x.trigger.id==='stone');let lastY=scrollY,dir=1,acc=0;
+ const udMax=()=>document.documentElement.scrollHeight-innerHeight;
+ function udUpd(){const y=scrollY,d=y-lastY;lastY=y;
+  if(d){if(Math.sign(d)!==Math.sign(acc))acc=0;acc+=d;if(Math.abs(acc)>40)dir=acc>0?1:-1}
+  const up=dir>0||y>=udMax()-4;
+  ud.classList.toggle('on',y>innerHeight*.6&&!(stST&&stST.isActive));
+  ud.classList.toggle('dn',!up);ud.setAttribute('aria-label',up?'Наверх':'Вниз');
+  ud.classList.toggle('dark',head.classList.contains('dark'))}
+ ud.addEventListener('click',()=>{const t=ud.classList.contains('dn')?udMax():0;if(lenis)lenis.scrollTo(t,{duration:2.4});else scrollTo({top:t,behavior:reduce?'auto':'smooth'})});
  ST.refresh();headTheme();
 }
 }
