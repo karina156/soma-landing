@@ -445,7 +445,7 @@ function words(el){const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{if(
 $$('.rw .n').forEach(words);
 
 /* живой 3D-камень: грузится, когда экран цветов близко */
-{const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const sc=document.createElement('script');sc.type='module';sc.src='stone3d.js';document.body.appendChild(sc)},{rootMargin:'150% 0px'});io.observe($('#stone'))}
+{const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const sc=document.createElement('script');sc.type='module';sc.src='stone3d.js?v=2';document.body.appendChild(sc)},{rootMargin:'150% 0px'});io.observe($('#stone'))}
 
 /* прототип приложения в телефоне */
 function fitApp(){const s=$('#screen'),f=$('#appF');f.style.transform=`scale(${s.offsetWidth/390},${s.offsetHeight/824})`}
