@@ -30,43 +30,48 @@ float h21(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}`;
   const U = {
     uTime: { value: 0 }, uMurk: { value: 0 }, uCore: { value: new THREE.Color() }, uCoreA: { value: .92 },
     uWob: { value: 0 }, uWdir: { value: new THREE.Vector3(1, .3, .2) }, uDent: { value: 0 }, uPoke: { value: 0 },
-    uHit: { value: new THREE.Vector3(0, 9, 0) }, uGlow: { value: 0 }, uGrain: { value: 1 }, uHB: { value: new THREE.Vector3(1, .5, .5) }
+    uHit: { value: new THREE.Vector3(0, 9, 0) }, uR: { value: 1 }, uGlow: { value: 0 }, uGrain: { value: 1 }, uHB: { value: new THREE.Vector3(1, .5, .5) }
   };
   const mat = new THREE.ShaderMaterial({
     uniforms: U, transparent: true, premultipliedAlpha: true,
-    vertexShader: `attribute vec3 aDent;uniform float uTime,uWob,uDent,uPoke,uMurk;uniform vec3 uHit,uWdir;varying vec3 vN,vO,vV;
+    vertexShader: `attribute vec3 aDent;uniform float uTime,uWob,uDent,uPoke,uMurk,uR;uniform vec3 uHit,uWdir;varying vec3 vN,vO,vV;varying vec2 vS;
 void main(){vec3 n=normal;vec3 p=position+aDent*uDent;
  p+=n*sin(dot(p,uWdir)*2.4-uTime*8.)*uWob*.06;
  float d=distance(p,uHit);float k=exp(-d*d*6.);p-=n*uPoke*k;
  vec3 nn=normalize(n+normalize(p-uHit+1e-4)*uPoke*k*1.4);
  p*=1.+.012*sin(uTime*1.1)*(1.-uMurk);
- vO=position;vec4 mv=modelViewMatrix*vec4(p,1.);vV=-mv.xyz;vN=normalize(normalMatrix*nn);gl_Position=projectionMatrix*mv;}`,
+ vO=position;vec4 mv=modelViewMatrix*vec4(p,1.);vec4 c0=modelViewMatrix*vec4(0.,0.,0.,1.);vS=(mv.xy-c0.xy)/uR;vV=-mv.xyz;vN=normalize(normalMatrix*nn);gl_Position=projectionMatrix*mv;}`,
     fragmentShader: NOISE + `
-uniform float uTime,uMurk,uCoreA,uGlow,uGrain;uniform vec3 uHB;uniform vec3 uCore;varying vec3 vN,vO,vV;
+uniform float uTime,uMurk,uCoreA,uGlow,uGrain;uniform vec3 uHB;uniform vec3 uCore;varying vec3 vN,vO,vV;varying vec2 vS;
 void main(){vec3 N=normalize(vN),V=normalize(vV);
- vec3 gp=vO*95.;vec3 gn=vec3(vn(gp),vn(gp+17.1),vn(gp+41.7))-.5;N=normalize(N+gn*.08*uGrain);
- float nv=clamp(dot(N,V),0.,1.);float fr=pow(1.-nv,2.);
+ // матовая «заиндевевшая» оболочка
+ vec3 gp=vO*70.;vec3 gn=vec3(vn(gp),vn(gp+17.1),vn(gp+41.7))-.5;N=normalize(N+gn*.12*uGrain);
+ float nv=clamp(dot(N,V),0.,1.);float fr=pow(1.-nv,1.6);
  vec3 L=normalize(vec3(-.45,.78,.5));float wrap=dot(N,L)*.5+.5;
- vec3 gel=vec3(.90,.915,.955)*(.6+.5*wrap);
- gel=mix(gel,vec3(.60,.64,.77),smoothstep(.15,-.85,N.y)*.42);
- gel=mix(gel,vec3(.96,.97,.995),fr*.55);
- float f=fbm(vO*1.5+vec3(0.,0.,uTime*.05));
- float c=smoothstep(.32,.82,nv+(f-.5)*.25)*smoothstep(1.,.45,abs(vO.x+.03)/uHB.x+(f-.5)*.3)*mix(.45,1.,smoothstep(.85,-.1,vO.y/uHB.y));
- vec3 core=mix(uCore*vec3(.6,.98,1.1),vec3(.42,.66,.98)*length(uCore)/1.1,.25)*(.72+.3*f)*(.82+.26*wrap)*(1.+uGlow*.6);
- vec3 col=mix(gel,core,clamp(c*uCoreA,0.,.9));
- col=mix(col,vec3(.97,.98,1.),smoothstep(.6,.9,f)*.1*(1.-uMurk));
+ vec3 frost=vec3(.86,.87,.92)*(.8+.26*wrap);
+ frost=mix(frost,vec3(.80,.82,.90),smoothstep(.1,-.9,N.y)*.35);
+ // неровное ядро, как пятно чернил в геле
+ float f=fbm(vO*1.25+vec3(.3,0.,uTime*.04));
+ float f2=fbm(vO*2.6+vec3(4.1,1.3,uTime*.03));
+ float blob=smoothstep(.8,.15,length(vS*vec2(1.,1.3)+vec2(-.12,-.05))+(f-.5)*1.1);
+ float core=blob*smoothstep(.0,.45,nv+(f2-.5)*.35);
+ vec3 cc=uCore*(.78+.32*f)*(.88+.18*wrap);
+ // белые облачка внутри ядра
+ float wisp=smoothstep(.58,.8,f2)*.55;
+ vec3 col=mix(frost,cc,clamp(core*uCoreA,0.,.92));
+ col=mix(col,vec3(.95,.96,.99),wisp*core);
  float m=fbm(vO*2.3+vec3(uTime*.03,0.,uTime*.02));
  float mk=clamp(uMurk*smoothstep(.25,.7,m+uMurk*.5),0.,1.);
  col=mix(col,vec3(.93,.94,.96)*(.72+.34*wrap),mk*.95);
- col+=pow(max(dot(reflect(-L,N),V),0.),7.)*.09*(1.-uMurk*.5);
- col+=pow(max(dot(reflect(-L,N),V),0.),40.)*.12;
- col+=(h21(gl_FragCoord.xy+fract(uTime)*57.)-.5)*.03*uGrain;
- float a=mix(mix(.84,1.,smoothstep(.0,.35,nv)),1.,mk);
+ col+=pow(max(dot(reflect(-L,N),V),0.),6.)*.05;
+ col+=(h21(gl_FragCoord.xy+fract(uTime)*57.)-.5)*.035*uGrain;
+ // полупрозрачная: сквозь середину виден фон, края плотнее
+ float a=clamp(mix(.5,.88,fr)+core*uCoreA*.25+mk*.4,0.,1.);
  gl_FragColor=vec4(col*a,a);}`
   });
 
   // бесцветная → голубая → синяя
-  const CORE = [new THREE.Color(.84, .87, .93), new THREE.Color(.50, .64, .97), new THREE.Color(.16, .36, .95)];
+  const CORE = [new THREE.Color(.86, .88, .93), new THREE.Color(.55, .68, .96), new THREE.Color(.36, .42, .88)];
   const coreOf = b => { b = Math.max(0, Math.min(2, b)); const i = Math.min(1, Math.floor(b)), t = b - i; return CORE[i].clone().lerp(CORE[i + 1], t); };
 
   const scene = new THREE.Scene(), pivot = new THREE.Group();
@@ -74,7 +79,7 @@ void main(){vec3 N=normalize(vN),V=normalize(vV);
   let mesh = null, geoW = 2, bind = S.bind;
 
   // холст больше камня, чтобы края не обрезались при покачивании
-  const PAD = .22;
+  const PAD = .22, QS = new URLSearchParams(location.search), RX = +(QS.get('rx') || 1.2), RZ = +(QS.get('rz') || .6), RY = +(QS.get('ry') || 0);
   Object.assign(cv.style, { position: 'absolute', left: -PAD * 100 + '%', top: -PAD * 100 + '%', width: (1 + 2 * PAD) * 100 + '%', height: (1 + 2 * PAD) * 100 + '%', opacity: 0, transition: 'opacity .8s' });
   box.style.position = 'relative';
   box.appendChild(cv);
@@ -111,23 +116,23 @@ void main(){vec3 N=normalize(vN),V=normalize(vV);
     const visW = visH * cam.aspect, fitW = Math.min(visW, visH * 1.3) / (1 + 2 * PAD) * .98;
     const mx = inside ? (ptr.x - r.left) / r.width - .5 : 0, my = inside ? (ptr.y - r.top) / r.height - .5 : 0;
     pivot.scale.setScalar(fitW / geoW);
-    pivot.rotation.set(.62 + my * .35, Math.sin(yaw) * .5 + mx * .5, -.12);
+    pivot.rotation.set(RX + my * .35, RY + Math.sin(yaw) * .35 + mx * .5, RZ);
     pivot.updateMatrixWorld();
     let pk = 0;
     if (inside && !reduce) { ndc.set(mx * 2, -my * 2); ray.setFromCamera(ndc, cam); const h = ray.intersectObject(mesh, false)[0]; if (h) { hit.copy(mesh.worldToLocal(h.point.clone())); pk = ptr.down ? .14 : .06; } }
     poke += (pk - poke) * (1 - Math.pow(.004, dt));
     U.uTime.value = reduce ? 0 : time; U.uCore.value.copy(coreOf(bind)); U.uCoreA.value = .92 * Math.min(1, .2 + bind * .8); U.uWob.value = Math.min(1, wv);
-    U.uWdir.value.set(Math.cos(time * .7), Math.sin(time * .5), .4); U.uPoke.value = poke; U.uHit.value.copy(hit);
+    U.uR.value = fitW / 2; U.uWdir.value.set(Math.cos(time * .7), Math.sin(time * .5), .4); U.uPoke.value = poke; U.uHit.value.copy(hit);
     R.render(scene, cam);
     if (cv.style.opacity !== '1') { cv.style.opacity = 1; box.querySelector('img').style.opacity = 0; }
   }
 
-  import('./soma-geo.js').then(({ default: G }) => {
+  import('./soma-geo-v2.js').then(({ default: G }) => {
     const bs = atob(G.b64), u8 = new Uint8Array(bs.length);
     for (let i = 0; i < bs.length; i++) u8[i] = bs.charCodeAt(i);
     const n = G.count, b = u8.buffer; let o = 0;
     const take = (T, len) => { const a = new T(b.slice(o, o + len * T.BYTES_PER_ELEMENT)); o += len * T.BYTES_PER_ELEMENT; return a; };
-    const P = take(Int16Array, n * 3), N = take(Int8Array, n * 3); o += G.pad;
+    const P = take(Int16Array, n * 3), N = take(Int8Array, n * 3); o += G.pad || 0;
     const D = take(Int16Array, n * 3), I = take(Uint16Array, G.icount);
     const f = (a, s) => Float32Array.from(a, v => v / s);
     const g = new THREE.BufferGeometry();
