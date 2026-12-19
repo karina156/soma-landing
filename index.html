@@ -236,7 +236,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <div class="pre" id="pre" aria-hidden="true">
   <p class="pct lead" id="pct">0%</p>
-  <div class="letters"><video class="media" data-src="video/macro" data-now poster="img/poster-macro.jpg" muted playsinline loop autoplay preload="auto"></video></div>
+  <div class="letters"><video class="media" data-src="video/macro" data-now poster="img/poster-macro.webp" muted playsinline loop autoplay preload="auto"></video></div>
 </div>
 
 <header class="head" id="head">
@@ -265,7 +265,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <p class="h2" id="relA">События, которые давно остались в&nbsp;прошлом, но&nbsp;всё ещё отзываются в&nbsp;настоящем.</p>
     <p class="h2" id="relB">Можно ли сохранить воспоминание, не&nbsp;сохраняя боль?</p>
   </div>
-  <div class="rel-v" id="relV"><video class="media" data-src="video/macro" poster="img/poster-macro.jpg" muted playsinline loop preload="none"></video></div>
+  <div class="rel-v" id="relV"><video class="media" data-src="video/macro" poster="img/poster-macro.webp" muted playsinline loop preload="none"></video></div>
 </section>
 
 <section id="ache" class="scene" data-head="light">
@@ -274,7 +274,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </section>
 
 <section id="how" class="scene" data-head="light">
-  <div class="how-v" id="howV"><video class="media" data-src="video/macro" poster="img/poster-macro.jpg" muted playsinline loop preload="none"></video></div>
+  <div class="how-v" id="howV"><video class="media" data-src="video/macro" poster="img/poster-macro.webp" muted playsinline loop preload="none"></video></div>
   <div class="how-t" id="howT">
     <div id="s1">
       <p class="lbl lead">Как работает</p>
@@ -320,7 +320,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </section>
 
 <section id="pause" data-head="light">
-  <div class="pv" id="pv"><video class="media" data-src="video/touch" poster="img/poster-touch.jpg" muted playsinline loop preload="none"></video></div>
+  <div class="pv" id="pv"><video class="media" data-src="video/touch" poster="img/poster-touch.webp" muted playsinline loop preload="none"></video></div>
 </section>
 
 <section id="faq" data-head="dark">
@@ -363,7 +363,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   </div>
   <footer class="foot" id="foot">
     <nav class="fnav cap" id="fnav"><a href="#about">О Соме</a><a href="#how">Как работает</a><a href="#how">Когда отпустить</a><a href="#faq">Вопросы</a><a href="#product">Заказ</a></nav>
-    <div class="letters" id="fLet"><video class="media" data-src="video/macro" poster="img/poster-macro.jpg" muted playsinline loop preload="none"></video></div>
+    <div class="letters" id="fLet"><video class="media" data-src="video/macro" poster="img/poster-macro.webp" muted playsinline loop preload="none"></video></div>
     <div class="fbot" id="fbot"><a class="dl" href="#product">Скачать инструкцию ↗</a><span class="cap">© 2026 Сома</span><a class="dl2 cap" href="#product">Скачать карту смягчения ↗</a></div>
   </footer>
 </section>
@@ -419,10 +419,11 @@ const szs=$$('.sz');
 function setSize(b){szs.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});$('#szi').style.transform=`translateX(${b.offsetLeft}px)`;$('#hint').textContent=HINT[b.dataset.s]}
 szs.forEach(b=>b.addEventListener('click',()=>setSize(b)));
 
-/* видео: 1920 на больших и плотных экранах, 1280 на остальных; грузятся по мере приближения */
+/* видео в родном разрешении 1344: AV1 (webm) или H.264 (mp4); грузятся по мере приближения */
 const vids=$$('video');
-const vsfx=innerWidth*Math.min(devicePixelRatio||1,2)>1400?'':'-1280';
-const vload=v=>{if(!v.src){v.preload='auto';v.src=v.dataset.src+vsfx+'.mp4'}};
+// AV1 (webm) там, где браузер его умеет: в 6–8 раз легче при том же качестве; иначе H.264
+const vext=document.createElement('video').canPlayType('video/webm; codecs="av01.0.05M.08"')?'.webm':'.mp4';
+const vload=v=>{if(!v.src){v.preload='auto';v.src=v.dataset.src+vext}};
 vids.filter(v=>'now' in v.dataset).forEach(vload);
 {const lio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('video').forEach(v=>{vload(v);if(!reduce&&e.target.id!=='how')v.play().catch(()=>{})});lio.unobserve(e.target)}),{rootMargin:'100% 0px'});
  new Set(vids.filter(v=>!('now' in v.dataset)).map(v=>v.closest('section'))).forEach(x=>lio.observe(x))}
