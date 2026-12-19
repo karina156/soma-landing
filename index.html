@@ -424,7 +424,6 @@ const vids=$$('video');
 const vsfx=innerWidth*Math.min(devicePixelRatio||1,2)>1400?'':'-1280';
 const vload=v=>{if(!v.src){v.preload='auto';v.src=v.dataset.src+vsfx+'.mp4'}};
 vids.filter(v=>'now' in v.dataset).forEach(vload);
-{const hv0=$('#heroMedia video');const slow=()=>{hv0.defaultPlaybackRate=.7;hv0.playbackRate=.7};slow();hv0.addEventListener('loadedmetadata',slow);hv0.addEventListener('play',slow)}
 {const lio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('video').forEach(v=>{vload(v);if(!reduce&&e.target.id!=='how')v.play().catch(()=>{})});lio.unobserve(e.target)}),{rootMargin:'100% 0px'});
  new Set(vids.filter(v=>!('now' in v.dataset)).map(v=>v.closest('section'))).forEach(x=>lio.observe(x))}
 if(reduce)vids.forEach(v=>{v.removeAttribute('autoplay');v.pause()});
