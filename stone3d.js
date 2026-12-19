@@ -102,6 +102,7 @@ void main(){vec3 V=normalize(vV);
 
   let on = false, raf = 0, t0 = performance.now(), last = t0, yaw = 0, wv = 0, poke = 0, tx = 0, ty = 0;
   const hitT = new THREE.Vector3(0, 9, 0);
+  let spin = 0; const qS = new THREE.Quaternion(), AY = new THREE.Vector3(0, 1, 0);
   new IntersectionObserver(es => { on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: '10% 0px' }).observe(document.getElementById('stone'));
 
   function frame(now) {
@@ -125,6 +126,9 @@ void main(){vec3 V=normalize(vV);
     // наклон к курсору плавный, без рывков при входе и выходе
     const k = 1 - Math.pow(.05, dt); tx += (mx - tx) * k; ty += (my - ty) * k;
     pivot.rotation.set(RX + ty * .2, RY + Math.sin(yaw) * .25 + tx * .3, RZ);
+    // при прокрутке камень поворачивается вокруг своей вертикальной оси (угол задаёт страница, здесь он догоняется плавно)
+    spin += ((S.spin || 0) - spin) * (1 - Math.pow(.004, dt));
+    pivot.quaternion.premultiply(qS.setFromAxisAngle(AY, spin));
     pivot.updateMatrixWorld();
     let pk = 0;
     if (inside && !reduce) { ndc.set(mx * 2, -my * 2); ray.setFromCamera(ndc, cam); const h = ray.intersectObject(mesh, false)[0]; if (h) { if (hit.y > 8) hit.copy(mesh.worldToLocal(h.point.clone())); hitT.copy(mesh.worldToLocal(h.point.clone())); pk = (ptr.down ? .55 : .35) * soft; } }
