@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Сома — анимированный лендинг</title>
+<title>Сома — персональный камень для работы с эмоциональной болью</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="Учебный рекламный лендинг вымышленного камня Сома для работы с эмоциональной болью. Страница с прелоадером, видео внутри букв, закреплёнными сценами при прокрутке, карточками с раскрытием фото, приложением в мокапе телефона, отзывами, FAQ и карточкой товара. Белый фон, синий акцент, гротеск Golos Text.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,7 +80,10 @@ p{margin:0}
 .card .ph img{width:100%;height:100%;object-fit:cover}
 .card .t{position:absolute;left:3rem;top:3.4rem;width:36rem}
 .card .t .lead{margin-top:2.2rem}
-@media(hover:hover){.card:hover .ph{clip-path:inset(0 0 0 0)}}
+.card .t,.card .ph img{transition:transform .6s var(--e)}
+.card{transition:opacity .5s var(--e),filter .5s var(--e)}
+@media(hover:hover){.card:hover .ph{clip-path:inset(0 0 0 0)}.card:hover .ph img{transform:scale(1.04)}.card:hover .t{transform:translateY(-1rem)}
+ .cards:has(.card:hover) .card:not(:hover){opacity:.6;filter:saturate(.6)}}
 .card.on .ph{clip-path:inset(0 0 0 0)}
 
 /* 3 отпустите */
@@ -100,6 +105,10 @@ p{margin:0}
 @media(hover:hover){.pl:hover{background:var(--ink);color:#fff;border-color:var(--ink)}}
 .pl.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .how-v{position:absolute;overflow:hidden;border-radius:2rem;z-index:0}
+.how-stone{position:absolute;left:calc(72rem - 23.1rem);top:calc(100vh - 37rem);width:46.2rem;height:34.03rem;z-index:0}
+.how-stone img{width:100%;height:100%;object-fit:contain;transition:opacity .8s}
+.stg{position:absolute;left:4.8rem;bottom:4.8rem;list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.stg li{opacity:.3;transition:opacity .4s}.stg li.on{opacity:1}
 .how-t{position:absolute;inset:0;z-index:1;color:var(--ink)}
 .how-t .s1sub,.how-t .s2sub{position:absolute;left:50.4rem;top:35.2rem;width:54.6rem}
 
@@ -194,13 +203,13 @@ p{margin:0}
 .pinfo .pr{margin-top:-.85rem}
 .pinfo .d1{margin-top:4.8rem;width:31.1rem}
 .pinfo .d2{margin-top:3.2rem;width:31.1rem}
-.sizes{position:relative;display:flex;gap:1.6rem;margin-top:15.2rem}
+.sizes{position:relative;display:flex;gap:1.6rem;margin-top:6.4rem}
 .sz{position:relative;z-index:1;width:5.6rem;height:5.6rem;border-radius:50%;border:.1rem solid var(--line);font-weight:700;transition:color .35s,border-color .35s,transform .2s}
 .sz.on{color:#fff;border-color:transparent}
 .sz:active{transform:scale(.95)}
 @media(hover:hover){.sz:not(.on):hover{border-color:var(--ink)}}
 .szi{position:absolute;left:0;top:0;width:5.6rem;height:5.6rem;border-radius:50%;background:var(--blue);transition:transform .35s var(--e)}
-.hint{display:flex;gap:1.6rem;margin-top:1.2rem;height:1.6rem}
+.hint{display:flex;gap:1.6rem;margin-top:1.2rem;font-size:1.5rem;line-height:2rem}
 .hint .m{color:var(--mute)}
 .hint a{color:var(--blue);text-decoration:underline}
 .pinfo .btn{display:flex;margin-top:4.4rem;width:22.5rem;justify-content:space-between}
@@ -214,6 +223,22 @@ p{margin:0}
 .chars.hov .rw.act{border-color:var(--mute)}
 .cph{position:absolute;left:0;top:0;width:28.8rem;height:21.6rem;border-radius:1.2rem;overflow:hidden;pointer-events:none;opacity:0;z-index:2}
 .cph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+
+/* окна */
+.dlg{margin:auto;border:0;border-radius:2rem;padding:4rem;width:52.8rem;max-width:calc(100vw - 3.2rem);color:var(--ink);background:#fff;box-shadow:0 3rem 8rem rgba(29,29,31,.18)}
+.dlg::backdrop{background:rgba(29,29,31,.35);backdrop-filter:blur(6px)}
+.dlg[open]{animation:dlgIn .45s var(--e)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(2rem) scale(.98)}}
+.dlg .lead{margin-top:1.6rem}
+.dlg .dn{margin-top:1.6rem;color:var(--mute)}
+.dlg .btn{margin-top:3.2rem}
+.dlg .btn:not(:has(.arr)){padding:0 2.8rem}
+.szl{list-style:none;padding:0;margin-top:2.4rem;display:flex;gap:1.2rem}
+.szl li{flex:1;background:var(--soft);border-radius:1.2rem;padding:1.6rem;display:flex;flex-direction:column;gap:.4rem}
+.szl b{font-size:2.4rem;line-height:3.2rem}
+.dbtns{display:flex;align-items:center;gap:2.4rem}
+.lnk{color:var(--blue);text-decoration:underline;font:inherit;background:none;border:0;padding:0;cursor:pointer}
+.dbtns .lnk{margin-top:3.2rem}
 
 /* 12 подвал */
 .foot{position:absolute;left:0;top:174.1rem;width:144rem;height:77.6rem;background:var(--dark);overflow:hidden;color:#fff}
@@ -259,7 +284,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <section id="about" data-head="light">
   <div class="cards">
-    <div class="card"><div class="ph"><img src="img/card1.webp" alt=""></div><div class="t" style="left:2.7rem;top:3.3rem"><p class="h3">Впитывает боль</p><p class="lead" style="width:34.9rem">В прямом смысле впитывает вашу эмоциональную боль</p></div></div>
+    <div class="card"><div class="ph"><img src="img/card1.webp" alt=""></div><div class="t" style="left:2.7rem;top:3.3rem"><p class="h3">Впитывает боль</p><p class="lead" style="width:34.9rem">Сома сама находит самое острое переживание и&nbsp;забирает боль</p></div></div>
     <div class="card"><div class="ph"><img src="img/card2.webp" alt=""></div><div class="t" style="left:3.2rem"><p class="h3">Только для вас</p><p class="lead" style="width:25.4rem">Сома привязывается к&nbsp;той руке, которая коснулась её первой. В&nbsp;другой руке она не&nbsp;работает</p></div></div>
     <div class="card"><div class="ph"><img src="img/card3.webp" alt=""></div><div class="t" style="left:2.99rem"><p class="h3">Можно остановить</p><p class="lead" style="width:31rem">Остановиться можно в&nbsp;любой момент: достаточно разжать ладонь</p></div></div>
   </div>
@@ -276,6 +301,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </section>
 
 <section id="how" class="scene" data-head="light">
+  <div class="how-stone" id="howStone"><div id="howLev" style="width:100%;height:100%"><img decoding="async" src="img/stone.webp" alt="" loading="lazy" style="filter:saturate(.25) brightness(1.08)"></div></div>
   <div class="how-v" id="howV"><video class="media" data-src="video/macro" poster="img/poster-macro.webp" muted playsinline loop preload="none"></video></div>
   <div class="how-t" id="howT">
     <div id="s1">
@@ -288,6 +314,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
       <div class="stm h2"><span>Как только</span><span>камень</span><span>станет</span><span class="pill"><span class="pl">твёрдым и мутным</span>,</span><span>разожмите</span><span>ладонь</span></div>
       <p class="s2sub lead">Если продолжать держать его, часть воспоминания может исчезнуть навсегда.</p>
     </div>
+    <ol class="stg cap" id="stg" aria-label="Что происходит с камнем"><li>01 Прикосновение</li><li>02 Поглощение</li><li>03 Наполнение</li><li>04 Завершение</li><li>05 Освобождение</li></ol>
   </div>
 </section>
 
@@ -355,9 +382,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <p class="d2 pa">Чтобы сохранить воспоминание, отпустите камень, как только он станет твёрдым и&nbsp;мутным.</p>
     <div class="pa">
       <div class="sizes" id="sizes" role="radiogroup" aria-label="Размер"><span class="szi" id="szi"></span><button class="sz" role="radio" data-s="S">S</button><button class="sz on" role="radio" aria-checked="true" data-s="M">M</button><button class="sz" role="radio" data-s="L">L</button></div>
-      <p class="hint cap"><span class="m" id="hint">M — ладонь 8–9,5 см</span><a href="#product">Как измерить ладонь</a></p>
+      <p class="hint"><span class="m" id="hint">M — ладонь 8–9,5 см</span><button class="lnk" type="button" data-dlg="dlgMeasure">Как измерить ладонь</button></p>
     </div>
-    <a class="btn pa" href="#product"><span class="rl">Оформить заказ</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a>
+    <a class="btn pa" href="#order-done" id="buy"><span class="rl">Оформить заказ</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a>
   </div>
   <div class="chars" id="chars">
     <div class="cph" id="cph"><img decoding="async" id="cphA" alt=""><img decoding="async" id="cphB" alt="" style="opacity:0"></div>
@@ -365,10 +392,23 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <footer class="foot" id="foot">
     <nav class="fnav cap" id="fnav"><a href="#about">О Соме</a><a href="#how">Как работает</a><a href="#how">Когда отпустить</a><a href="#faq">Вопросы</a><a href="#product">Заказ</a></nav>
     <div class="letters" id="fLet"><video class="media" data-src="video/macro" poster="img/poster-macro.webp" muted playsinline loop preload="none"></video></div>
-    <div class="fbot" id="fbot"><a class="dl" href="#product">Скачать инструкцию ↗</a><span class="cap">© 2026 Сома</span><a class="dl2 cap" href="#product">Скачать карту смягчения ↗</a></div>
+    <div class="fbot" id="fbot"><a class="dl" href="docs/soma-instrukciya.pdf" download>Скачать инструкцию ↗</a><span class="cap">© 2026 Сома</span><a class="dl2 cap" href="docs/soma-karta-smyagcheniya.pdf" download>Скачать карту смягчения ↗</a></div>
   </footer>
 </section>
 </main>
+
+<dialog class="dlg" id="dlgMeasure" aria-labelledby="dmT">
+  <p class="h3" id="dmT">Как измерить ладонь</p>
+  <p class="lead">Положите ладонь на&nbsp;стол и&nbsp;измерьте линейкой её ширину по&nbsp;костяшкам, без большого пальца</p>
+  <ul class="szl"><li><b>S</b><span>до 8 см</span></li><li><b>M</b><span>8–9,5 см</span></li><li><b>L</b><span>от 9,5 см</span></li></ul>
+  <button class="btn" type="button" data-close><span>Понятно</span></button>
+</dialog>
+<dialog class="dlg" id="dlgOrder" aria-labelledby="doT">
+  <p class="h3" id="doT">Спасибо!</p>
+  <p class="lead" id="ordTxt">Ваша Сома, размер M, 180&nbsp;000&nbsp;₽</p>
+  <p class="cap dn">Это учебный проект: оплаты и&nbsp;доставки нет. Сомы и&nbsp;описанной технологии не&nbsp;существует</p>
+  <div class="dbtns"><a class="btn" href="docs/soma-instrukciya.pdf" download><span>Скачать инструкцию</span><span class="arr" aria-hidden="true">↓</span></a><button class="lnk" type="button" data-close>Закрыть</button></div>
+</dialog>
 
 <script>
 {
@@ -415,6 +455,12 @@ $$('.qi').forEach(q=>q.querySelector('.qr').addEventListener('click',()=>{const 
 /* касание вместо наведения */
 if(touch)$$('.card,.rv,.pl').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
 
+/* окна: как измерить ладонь, заказ */
+const dlgOpen=d=>{d.showModal();window.__lenis&&__lenis.stop()};
+$$('.dlg').forEach(d=>{d.addEventListener('close',()=>window.__lenis&&__lenis.start());d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})});
+$$('[data-dlg]').forEach(b=>b.addEventListener('click',()=>dlgOpen($('#'+b.dataset.dlg))));
+$('#buy').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();$('#ordTxt').textContent='Ваша Сома, размер '+$('.sz.on').dataset.s+', 180\u00a0000\u00a0₽';dlgOpen($('#dlgOrder'))});
+
 /* размеры */
 const szs=$$('.sz');
 function setSize(b){szs.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});$('#szi').style.transform=`translateX(${b.offsetLeft}px)`;$('#hint').textContent=HINT[b.dataset.s]}
@@ -449,11 +495,12 @@ $$('.btn .rl').forEach(r=>{r.setAttribute('aria-hidden','true');r.closest('.btn'
 function words(el){const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/([ \t\n]+)/);if(parts.length<2&&!c.textContent.trim())return;const f=document.createDocumentFragment();
   parts.forEach(p=>{if(!p)return;if(/^[ \t\n]+$/.test(p))f.appendChild(document.createTextNode(' '));else{const w=document.createElement('span');w.className='w';w.textContent=p;f.appendChild(w);out.push(w)}});c.replaceWith(f)}
   else if(c.nodeType===1&&c.tagName!=='BR'){if(c.classList.contains('pl')){out.push(c)}else walk(c)}})};walk(el);return out}
-['#heroDesc','#relA','#rvH','#appL','#product .ttl'].forEach(q=>words($(q)));
+['#heroDesc','#relA','#rvH','#appL','#product .ttl','#s2 .s2sub'].forEach(q=>words($(q)));
 $$('.rw .n').forEach(words);
 
+window.SOMA3D_HOW={bind:2,core:0,murk:0,dent:0,hard:0,press:0};
 /* живой 3D-камень: грузится, когда экран цветов близко */
-{const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const sc=document.createElement('script');sc.type='module';sc.src='stone3d.js?v=2';document.body.appendChild(sc)},{rootMargin:'150% 0px'});io.observe($('#stone'))}
+{const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const sc=document.createElement('script');sc.type='module';sc.src='stone3d.js?v=3';document.body.appendChild(sc)},{rootMargin:'150% 0px'});io.observe($('#stone'));io.observe($('#how'))}
 
 /* прототип приложения в телефоне */
 function fitApp(){const s=$('#screen'),f=$('#appF');f.style.transform=`scale(${s.offsetWidth/390},${s.offsetHeight/824})`}
@@ -465,8 +512,9 @@ need.push(document.fonts.ready);
 need.push(new Promise(r=>{const t=setInterval(()=>{if(window.gsap&&window.ScrollTrigger){clearInterval(t);r()}},30)}));
 let done=0,shown=0;const total=need.length,pct=$('#pct'),t0=performance.now();
 need.forEach(p=>p.then(()=>done++));
-const cap=setTimeout(()=>done=total,9000);
-(function tick(){const target=done/total*100,minT=Math.min(100,(performance.now()-t0)/16);shown+=(Math.min(target,minT)-shown)*.12;if(target>=100&&minT>=100&&shown>99.4)shown=100;pct.textContent=Math.round(shown)+'%';if(shown<100)requestAnimationFrame(tick);else{clearTimeout(cap);start()}})();
+let seen=false;try{seen=!!localStorage.getItem('soma-seen');localStorage.setItem('soma-seen','1')}catch(e){}
+const cap=setTimeout(()=>done=total,seen?3500:9000);
+(function tick(){const target=done/total*100,minT=Math.min(100,(performance.now()-t0)/(seen?5:16));shown+=(Math.min(target,minT)-shown)*(seen?.3:.12);if(target>=100&&minT>=100&&shown>99.4)shown=100;pct.textContent=Math.round(shown)+'%';if(shown<100)requestAnimationFrame(tick);else{clearTimeout(cap);start()}})();
 
 function start(){
  const g=gsap,ST=ScrollTrigger;g.registerPlugin(ST);
@@ -489,6 +537,7 @@ function start(){
  else{
   const W=innerWidth,H=innerHeight,k=u();
   g.set(hm,{left:187*k,top:H+40*k,width:1066*k,height:600*k,borderRadius:20*k});
+  if(seen)intro.timeScale(1.6);
   intro.to('#pre',{yPercent:-100,duration:1.1})
    .to(hm,{top:464/984*H,duration:1,ease:'power3.out'},'-=.55')
    .to(hm,{left:-8*k,top:-8*k,width:1453*k,height:H-167*k,borderTopLeftRadius:0,borderTopRightRadius:0,duration:1.5},'-=.15')
@@ -533,18 +582,40 @@ function start(){
   g.fromTo(['#s1 .lbl',...words,'#s1 .s1sub'],{opacity:0,filter:BL,y:()=>14*u()},{opacity:1,filter:'blur(0px)',y:0,stagger:.08,ease:'none',immediateRender:true,scrollTrigger:{trigger:'#how',start:'top 85%',end:'top 15%',scrub:reduce?true:.6,invalidateOnRefresh:true}});
   const w2=$$('#s2 .stm>span');
   const hvid=$('#howV');
-  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#how',start:'top top',end:'+=300%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
+  // камень в центре проходит пять этапов; подпись этапа подсвечивается
+  const H=window.SOMA3D_HOW,lis=$$('#stg li'),stP={v:-1};
+  const paint=()=>{const k=Math.round(stP.v);lis.forEach((l,i)=>l.classList.toggle('on',i===k))};paint();
+  const stage=(n,pos)=>tl.to(stP,{v:n,duration:.05,ease:'none',onUpdate:paint},pos);
+  // слова, которые «стираются из памяти»
+  const gone=$$('#s2 .s2sub .w').filter(w=>/воспоминания|исчезнуть|навсегда/.test(w.textContent));
+  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#how',start:'top top',end:'+=640%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
   g.set('#s2',{autoAlpha:0});
-  // видео выходит вместе со вторым текстом и сразу раскрывается на весь экран
-  tl.to({},{duration:.4})
+  tl.to({},{duration:.2});
+  stage(0);                                                   // 01 прикосновение: палец вдавливается
+  tl.to(H,{press:1,duration:.6,ease:'power1.inOut'}).to(H,{press:.4,duration:.3});
+  stage(1);                                                   // 02 поглощение: внутри маленькое синее пятно
+  tl.to(H,{core:.3,duration:.7});
+  stage(2);                                                   // 03 наполнение: ядро растёт
+  tl.to(H,{core:1,duration:.8})
    .to(['#s1 .lbl',...words,'#s1 .s1sub'],{opacity:0,filter:BL,y:()=>-10*u(),duration:.45,stagger:.03})
    .set('#s2',{autoAlpha:1})
-   .fromTo(['#s2 .lbl',...w2,'#s2 .s2sub'],{opacity:0,filter:BL,y:()=>10*u()},{opacity:1,filter:'blur(0px)',y:0,duration:.5,stagger:.04},'-=.2')
-   .fromTo(hvid,{left:()=>447*u(),top:()=>innerHeight,width:()=>546*u(),height:()=>307*u(),borderRadius:()=>20*u()},{top:()=>innerHeight-347*u(),duration:.35,ease:reduce?E:'power2.out'},'<')
+   .fromTo(['#s2 .lbl',...w2,'#s2 .s2sub'],{opacity:0,filter:BL,y:()=>10*u()},{opacity:1,filter:'blur(0px)',y:0,duration:.5,stagger:.04},'-=.2');
+  stage(3,'<');                                               // 04 завершение: мутнеет, твердеет, остаются отпечатки
+  tl.to(H,{murk:1,hard:1,dent:1,press:0,duration:.9},'<');
+  stage(4);                                                   // 05 освобождение: ладонь разжата, камень приподнимается
+  tl.to('#howStone',{y:()=>-14*u(),duration:.5,ease:'power1.inOut'})
+   .to({},{duration:.2})
+   // видео выходит и раскрывается на весь экран
+   .fromTo(hvid,{left:()=>447*u(),top:()=>innerHeight,width:()=>546*u(),height:()=>307*u(),borderRadius:()=>20*u()},{top:()=>innerHeight-347*u(),duration:.35,ease:reduce?E:'power2.out'})
    .to(hvid,{left:0,top:0,width:()=>innerWidth,height:()=>innerHeight,borderRadius:0,duration:.75})
    .to('#howT',{color:'#fff',duration:.4},'-=.45')
-   .to({},{duration:.6});
-  HD.push([tl.scrollTrigger,p=>p>.7]);}
+   .addLabel('full','-=.2')
+   .to({},{duration:.3})
+   // часть воспоминания исчезает: слова растворяются по одному
+   .to(gone,{opacity:.06,filter:reduce?'blur(0px)':'blur(8px)',y:()=>-4*u(),duration:.6,stagger:.35,ease:'power1.in'})
+   .to({},{duration:.5});
+  const fullAt=tl.labels.full/tl.duration();
+  HD.push([tl.scrollTrigger,p=>p>fullAt]);}
 
  /* --- 6 цвета привязки → годовой цикл, один и тот же камень --- */
  {const img=$('#stoneImg'),bgs=$$('.st-bg'),sws=$$('.sw');
@@ -567,7 +638,11 @@ function start(){
  /* --- 7 приложение «Ваша Сома» --- */
  {const ph=$('#phone'),f=$('#appF');let loaded=0;
   const fit=()=>{const k=u(),th=innerHeight-128*k;return Math.min(1,th/(1083.45*k))};
-  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#app',start:'top top',end:'+=340%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true,
+  // при прокрутке приложение по очереди показывает «Готова», «Отдыхает», «Годовщина»
+  const AS=['ready','rest','anniv'],asP={v:0};let asCur='';
+  const sendAs=()=>{const st=AS[Math.max(0,Math.min(2,Math.round(asP.v)))];if(st!==asCur&&f.contentWindow){asCur=st;f.contentWindow.postMessage({soma:'demo',state:st},'*')}};
+  f.addEventListener('load',()=>{asCur='';sendAs()});
+  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#app',start:'top top',end:'+=460%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true,
     onUpdate:s=>{if(!loaded&&s.progress>.3){loaded=1;f.src='app/index.html';f.addEventListener('load',fitApp,{once:true})}$('#screen').style.pointerEvents=s.progress>.85?'auto':'none'}}});
   g.set('#appL',{autoAlpha:0});
   tl.fromTo(ph,{y:()=>innerHeight},{y:0,duration:1,ease:reduce?E:'power2.out'})
@@ -580,6 +655,10 @@ function start(){
    .to(['#stk1','#stk2','#appL','#appR'],{autoAlpha:0,duration:.4})
    .to(ph,{scale:fit,y:()=>104*u()-161*u(),duration:1.1},'<')
    .to('#screen',{opacity:1,duration:.4})
+   .to({},{duration:.8})
+   .to(asP,{v:1,duration:.1,ease:'none',onUpdate:sendAs})
+   .to({},{duration:.6})
+   .to(asP,{v:2,duration:.1,ease:'none',onUpdate:sendAs})
    .to({},{duration:.7});
   fitApp();}
 

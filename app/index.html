@@ -334,6 +334,13 @@ app.addEventListener('input',e=>{
     document.getElementById('ob-err').textContent=obDate>todayISO()?'Дата не может быть позже сегодняшней':''}
 });
 addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+// демонстрация на лендинге: страница присылает состояние, данные человека не сохраняются
+addEventListener('message',e=>{const d=e.data;if(!d||d.soma!=='demo'||e.origin!==location.origin)return;
+  const t=new Date(),y=t.getFullYear()-1,iso=(Y,m,dd)=>Y+'-'+pad(m)+'-'+pad(dd);
+  const past=new Date(t.getTime()-200*864e5);
+  S={...fresh(),onboarded:true,firstTouch:d.state==='anniv'?iso(y,t.getMonth()+1,t.getDate()):iso(past.getFullYear(),past.getMonth()+1,past.getDate()),
+    phase:d.state==='rest'?'rest':'ready',restStart:d.state==='rest'?Date.now():null};
+  go(d.state==='anniv'?'anniversary':'now')});
 addEventListener('storage',e=>{if(e.key===KEY){S=load();render()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(S.phase==='session')resumed=true}else render()});
 render();
