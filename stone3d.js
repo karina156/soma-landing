@@ -34,18 +34,18 @@ float h21(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}`;
   };
   const mat = new THREE.ShaderMaterial({
     uniforms: U, transparent: true, premultipliedAlpha: true,
-    vertexShader: `attribute vec3 aDent;uniform float uTime,uWob,uDent,uPoke,uMurk,uR,uSoft;uniform vec3 uHit,uWdir,uHB;varying vec3 vN,vO,vV,vNs;varying vec2 vS;
+    vertexShader: `attribute vec3 aDent;uniform float uTime,uWob,uDent,uPoke,uMurk,uR,uSoft;uniform vec3 uHit,uWdir,uHB;varying vec3 vN,vO,vV,vNs;varying vec2 vS;varying float vK;
 void main(){vec3 n=normal;vec3 p=position+aDent*uDent;
- p+=n*sin(dot(p,uWdir)*2.4-uTime*8.)*uWob*.06;
- float d=distance(p,uHit);float k=exp(-d*d*6.);p-=n*uPoke*k;
- vec3 nn=normalize(n+normalize(p-uHit+1e-4)*uPoke*k*1.4);
+ p+=n*sin(dot(p,uWdir)*2.2-uTime*3.)*uWob*.035;
+ float d=distance(p,uHit);float k=exp(-d*d*2.2);p-=n*uPoke*k;
+ vec3 nn=normalize(n+normalize(p-uHit+1e-4)*uPoke*k*1.0);vK=clamp(k*uPoke*6.,0.,1.);
  p*=1.+.012*sin(uTime*1.1)*(1.-uMurk)*uSoft;
  vO=position;vec4 mv=modelViewMatrix*vec4(p,1.);vec4 c0=modelViewMatrix*vec4(0.,0.,0.,1.);vS=(mv.xy-c0.xy)/uR;vV=-mv.xyz;vN=normalize(normalMatrix*nn);vNs=normalize(normalMatrix*normalize(position/(uHB*uHB)));gl_Position=projectionMatrix*mv;}`,
     fragmentShader: NOISE + `
-uniform float uTime,uMurk,uCoreA,uGlow,uGrain;uniform vec3 uHB;uniform vec3 uCore;varying vec3 vN,vO,vV,vNs;varying vec2 vS;
+uniform float uTime,uMurk,uCoreA,uGlow,uGrain;uniform vec3 uHB;uniform vec3 uCore;varying vec3 vN,vO,vV,vNs;varying vec2 vS;varying float vK;
 void main(){vec3 V=normalize(vV);
  // свет считается по сглаженной форме: складки не дают полос
- vec3 N=normalize(mix(normalize(vN),normalize(vNs),.85));
+ vec3 N=normalize(mix(normalize(vN),normalize(vNs),.85*(1.-vK)));
  // матовая «заиндевевшая» оболочка
  vec3 gp=vO*70.;vec3 gn=vec3(vn(gp),vn(gp+17.1),vn(gp+41.7))-.5;N=normalize(N+gn*.12*uGrain);
  float nv=clamp(dot(N,V),0.,1.);float fr=pow(1.-nv,1.6);
@@ -100,7 +100,8 @@ void main(){vec3 V=normalize(vV);
   addEventListener('pointerdown', () => ptr.down = true);
   addEventListener('pointerup', () => ptr.down = false);
 
-  let on = false, raf = 0, t0 = performance.now(), last = t0, yaw = 0, wv = 0, poke = 0;
+  let on = false, raf = 0, t0 = performance.now(), last = t0, yaw = 0, wv = 0, poke = 0, tx = 0, ty = 0;
+  const hitT = new THREE.Vector3(0, 9, 0);
   new IntersectionObserver(es => { on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: '10% 0px' }).observe(document.getElementById('stone'));
 
   function frame(now) {
@@ -116,16 +117,20 @@ void main(){vec3 V=normalize(vV);
     // мягкость по цвету: белая пружинит как силикон, голубая слабее, синяя твёрдая
     const soft = bind < 1 ? .55 + (.28 - .55) * bind : .28 + (.05 - .28) * (bind - 1);
     U.uSoft.value = soft;
-    if (inside && !reduce) wv += sp * .0014 * soft;
-    wv *= Math.pow(.03 + .17 * soft, dt);
+    if (inside && !reduce) wv = Math.min(1, wv + sp * .004 * soft);
+    wv *= Math.pow(.05 + .2 * soft, dt);
     const visW = visH * cam.aspect, fitW = Math.min(visW, visH * 1.3) / (1 + 2 * PAD) * .98;
     const mx = inside ? (ptr.x - r.left) / r.width - .5 : 0, my = inside ? (ptr.y - r.top) / r.height - .5 : 0;
     pivot.scale.setScalar(fitW / geoW);
-    pivot.rotation.set(RX + my * .35, RY + Math.sin(yaw) * .25 + mx * .5, RZ);
+    // наклон к курсору плавный, без рывков при входе и выходе
+    const k = 1 - Math.pow(.05, dt); tx += (mx - tx) * k; ty += (my - ty) * k;
+    pivot.rotation.set(RX + ty * .2, RY + Math.sin(yaw) * .25 + tx * .3, RZ);
     pivot.updateMatrixWorld();
     let pk = 0;
-    if (inside && !reduce) { ndc.set(mx * 2, -my * 2); ray.setFromCamera(ndc, cam); const h = ray.intersectObject(mesh, false)[0]; if (h) { hit.copy(mesh.worldToLocal(h.point.clone())); pk = (ptr.down ? .14 : .06) * soft; } }
-    poke += (pk - poke) * (1 - Math.pow(.004, dt));
+    if (inside && !reduce) { ndc.set(mx * 2, -my * 2); ray.setFromCamera(ndc, cam); const h = ray.intersectObject(mesh, false)[0]; if (h) { if (hit.y > 8) hit.copy(mesh.worldToLocal(h.point.clone())); hitT.copy(mesh.worldToLocal(h.point.clone())); pk = (ptr.down ? .55 : .35) * soft; } }
+    // точка нажатия догоняет курсор плавно, глубина прогиба зависит от мягкости
+    hit.lerp(hitT, 1 - Math.pow(.002, dt));
+    poke += (pk - poke) * (1 - Math.pow(.03, dt));
     U.uTime.value = reduce ? 0 : time; U.uCore.value.copy(coreOf(bind)); U.uCoreA.value = .92 * Math.min(1, .2 + bind * .8); U.uWob.value = Math.min(1, wv);
     U.uR.value = fitW / 2; U.uWdir.value.set(Math.cos(time * .7), Math.sin(time * .5), .4); U.uPoke.value = poke; U.uHit.value.copy(hit);
     R.render(scene, cam);
