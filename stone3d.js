@@ -34,16 +34,18 @@ float h21(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}`;
   };
   const mat = new THREE.ShaderMaterial({
     uniforms: U, transparent: true, premultipliedAlpha: true,
-    vertexShader: `attribute vec3 aDent;uniform float uTime,uWob,uDent,uPoke,uMurk,uR;uniform vec3 uHit,uWdir;varying vec3 vN,vO,vV;varying vec2 vS;
+    vertexShader: `attribute vec3 aDent;uniform float uTime,uWob,uDent,uPoke,uMurk,uR;uniform vec3 uHit,uWdir,uHB;varying vec3 vN,vO,vV,vNs;varying vec2 vS;
 void main(){vec3 n=normal;vec3 p=position+aDent*uDent;
  p+=n*sin(dot(p,uWdir)*2.4-uTime*8.)*uWob*.06;
  float d=distance(p,uHit);float k=exp(-d*d*6.);p-=n*uPoke*k;
  vec3 nn=normalize(n+normalize(p-uHit+1e-4)*uPoke*k*1.4);
  p*=1.+.012*sin(uTime*1.1)*(1.-uMurk);
- vO=position;vec4 mv=modelViewMatrix*vec4(p,1.);vec4 c0=modelViewMatrix*vec4(0.,0.,0.,1.);vS=(mv.xy-c0.xy)/uR;vV=-mv.xyz;vN=normalize(normalMatrix*nn);gl_Position=projectionMatrix*mv;}`,
+ vO=position;vec4 mv=modelViewMatrix*vec4(p,1.);vec4 c0=modelViewMatrix*vec4(0.,0.,0.,1.);vS=(mv.xy-c0.xy)/uR;vV=-mv.xyz;vN=normalize(normalMatrix*nn);vNs=normalize(normalMatrix*normalize(position/(uHB*uHB)));gl_Position=projectionMatrix*mv;}`,
     fragmentShader: NOISE + `
-uniform float uTime,uMurk,uCoreA,uGlow,uGrain;uniform vec3 uHB;uniform vec3 uCore;varying vec3 vN,vO,vV;varying vec2 vS;
-void main(){vec3 N=normalize(vN),V=normalize(vV);
+uniform float uTime,uMurk,uCoreA,uGlow,uGrain;uniform vec3 uHB;uniform vec3 uCore;varying vec3 vN,vO,vV,vNs;varying vec2 vS;
+void main(){vec3 V=normalize(vV);
+ // свет считается по сглаженной форме: складки не дают полос
+ vec3 N=normalize(mix(normalize(vN),normalize(vNs),.85));
  // матовая «заиндевевшая» оболочка
  vec3 gp=vO*70.;vec3 gn=vec3(vn(gp),vn(gp+17.1),vn(gp+41.7))-.5;N=normalize(N+gn*.12*uGrain);
  float nv=clamp(dot(N,V),0.,1.);float fr=pow(1.-nv,1.6);
@@ -79,7 +81,7 @@ void main(){vec3 N=normalize(vN),V=normalize(vV);
   let mesh = null, geoW = 2, bind = S.bind;
 
   // холст больше камня, чтобы края не обрезались при покачивании
-  const PAD = .22, QS = new URLSearchParams(location.search), RX = +(QS.get('rx') || 1.0), RZ = +(QS.get('rz') || .3), RY = +(QS.get('ry') || 2.4);
+  const PAD = .22, QS = new URLSearchParams(location.search), RX = +(QS.get('rx') || 1.2), RZ = +(QS.get('rz') || .6), RY = +(QS.get('ry') || 0);
   Object.assign(cv.style, { position: 'absolute', left: -PAD * 100 + '%', top: -PAD * 100 + '%', width: (1 + 2 * PAD) * 100 + '%', height: (1 + 2 * PAD) * 100 + '%', opacity: 0, transition: 'opacity .8s' });
   box.style.position = 'relative';
   box.appendChild(cv);
