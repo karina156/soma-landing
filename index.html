@@ -108,12 +108,10 @@ p{margin:0}
 
 /* 5 как работает */
 .lbl{position:absolute;left:4.8rem;top:16.8rem}
-.stm{position:absolute;left:50.4rem;top:16.8rem;width:88.8rem;display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;align-items:flex-start}
+.stm{position:absolute;left:50.4rem;top:16.8rem;width:88.8rem;display:flex;flex-wrap:wrap;gap:.2rem 1.05rem;align-items:flex-start}
 .stm>span{white-space:nowrap;display:inline-block}
 .pill{display:inline-flex;align-items:center;gap:.2rem}
-.pl{display:inline-block;border:.1rem solid currentColor;border-radius:98rem;padding:0 1.6rem .2rem;transition:background-color .3s,color .3s,border-color .3s}
-@media(hover:hover){.pl:hover{background:var(--ink);color:#fff;border-color:var(--ink)}}
-.pl.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pl{display:inline}
 .how-v{position:absolute;overflow:hidden;border-radius:2rem;z-index:0}
 .how-t{position:absolute;inset:0;z-index:1;color:var(--ink)}
 .how-t .s1sub,.how-t .s2sub{position:absolute;left:50.4rem;top:35.2rem;width:54.6rem}
@@ -322,7 +320,7 @@ body{font-size:1.6rem;line-height:2.4rem}
 #s1{order:1}#s2{order:4}.how-v{order:5}
 .lbl,.stm,.how-t .s1sub,.how-t .s2sub{position:static;width:auto}
 .stm{margin-top:1.6rem;gap:.4rem .6rem}
-.pl{padding:0 1rem .2rem}
+
 .how-t .s1sub,.how-t .s2sub{margin-top:1.6rem}
 #s2{margin-top:4.8rem}
 .how-v{position:relative;height:56svh;margin-top:2.4rem}
@@ -576,7 +574,7 @@ $('#chars').insertAdjacentHTML('beforeend',CH.map(([n,v,k])=>`<div class="rw" da
 $$('.qi').forEach(q=>q.querySelector('.qr').addEventListener('click',()=>{const o=q.classList.toggle('open');q.querySelector('.qr').setAttribute('aria-expanded',o);setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),450)}));
 
 /* касание вместо наведения */
-if(touch)$$('.card,.rv,.pl').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
+if(touch)$$('.card,.rv').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
 
 /* меню на телефоне */
 {const h=$('#head'),b=$('#bur');const set=o=>{h.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
