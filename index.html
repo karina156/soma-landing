@@ -265,8 +265,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 .bur{display:none}
 
-/* ===== телефон: 1rem = 10 px макета 390 ===== */
-@media(max-width:760px){
+/* ===== телефон и планшет: сцены без закреплений; 1rem = 10 px макета 390 ===== */
+@media(max-width:1100px){
 html{font-size:calc(100vw / 39)}
 body{font-size:1.6rem;line-height:2.4rem}
 .h1{font-size:3.6rem;line-height:4rem;letter-spacing:-.1rem}
@@ -294,7 +294,7 @@ body{font-size:1.6rem;line-height:2.4rem}
 /* прелоадер */
 .pre .pct{top:3.2rem}
 .letters{width:35.8rem;height:12rem}
-.pre .letters{left:1.6rem;bottom:auto;top:calc(50% - 6rem)}
+.pre .letters{left:1.6rem;bottom:5.2rem;width:35.8rem}
 /* первый экран */
 #hero{height:100svh}
 .hero-media{left:0;top:0;width:100%;height:calc(100svh - 16rem)}
@@ -380,6 +380,106 @@ body{font-size:1.6rem;line-height:2.4rem}
 .dlg{padding:2.4rem}
 .szl{gap:.8rem}.szl li{padding:1.2rem}
 .dbtns{flex-wrap:wrap;gap:1.6rem}
+}
+
+/* ===== планшет 761–1100: 1rem = 10 px макета 834 ===== */
+@media(min-width:761px) and (max-width:1100px){
+html{font-size:calc(100vw / 83.4)}
+body{font-size:1.7rem;line-height:2.4rem}
+.h1{font-size:5.6rem;line-height:6.4rem;letter-spacing:-.168rem}
+.dsp{font-size:9.6rem;line-height:9.6rem;letter-spacing:-.48rem}
+.h2{font-size:3.2rem;line-height:4rem;letter-spacing:-.048rem}
+.h3{font-size:2.4rem;line-height:3.2rem;letter-spacing:-.024rem}
+.lead{font-size:2rem;line-height:2.8rem}
+/* шапка: логотип, меню столбиком, «Заказать» — без бургера */
+.head{height:9.6rem}
+.head.sc,.head.sc.dark{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.logo{left:3.2rem;top:3.4rem;width:8.47rem;height:2.826rem}
+.bur{display:none}
+.menu{left:30.4rem;right:auto;top:2.4rem;padding:0;gap:.2rem;background:none;border-radius:0;box-shadow:none;opacity:1;visibility:visible;transform:none}
+.menu a{font-size:1.7rem;line-height:2.4rem;font-weight:400}
+#order{right:3.2rem;top:2.4rem;padding-left:2.4rem;gap:1.6rem}
+/* прелоадер */
+.pre .pct{top:6.4rem}
+.letters{width:77rem;height:25.8rem}
+.pre .letters{left:3.2rem;bottom:7.8rem;width:77rem}
+/* первый экран */
+.hero-media{height:calc(100svh - 20.4rem)}
+.hero-desc{left:3.2rem;width:43.2rem;bottom:8rem}
+/* карточки: широкая «Можно остановить» и две рядом */
+#about{padding:4rem 3.2rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
+.cards .card:last-child{grid-column:1/-1;order:-1}
+.card{height:56rem}
+.card .t{left:3.2rem!important;top:3.2rem!important;right:3.2rem}
+.cards .card:last-child .t{right:auto;width:33rem}
+.cards .card:last-child .ph{left:50%;width:50%;clip-path:inset(0 0 0 0)}
+.card .t .lead{margin-top:2.4rem}
+/* отпустите + ведь иногда */
+#release{padding-bottom:6.4rem}
+.rel-g{padding:12rem 9.6rem 9.6rem}
+.rel-g .h2{margin-top:2.4rem}
+.ache-h{padding:4rem 3.2rem 6.4rem}
+.ache-p{margin:0 3.2rem}
+/* как работает */
+#how{padding:13.6rem 3.2rem 6.4rem}
+.stm{margin-top:3.2rem;gap:1.2rem 1.6rem}
+.how-t .s1sub,.how-t .s2sub{margin:4.8rem 0 0 22.4rem}
+#s2{margin-top:9.6rem}
+.how-v{height:64svh;margin-top:4.8rem}
+/* цвета и цикл */
+#stone{padding:13.6rem 0 6.4rem}
+.stone{width:50rem;height:36.8rem}
+.st-txt{padding:4.8rem 3.2rem 0;width:61rem}
+.sws{padding:3.2rem 3.2rem 6.4rem;gap:2.4rem}
+.cyc{width:44rem;min-height:56rem;margin:0 3.2rem 0 auto}
+.cyc .t{padding:3.2rem}.cyc .lead{margin-top:2.4rem!important}
+/* приложение: стикеры возле телефона */
+#app{position:relative;padding:13.6rem 3.2rem 6.4rem}
+.app-l{width:52rem}
+.app-r{width:36rem;margin-top:4rem}
+.phone{width:42rem;height:79rem;margin-top:4rem}
+.screen{border-radius:4rem}
+.stk{display:flex;width:19.6rem;padding:1.6rem;gap:.8rem}
+.stk b{font-size:2.4rem;line-height:3.2rem}
+#stk1{left:auto!important;right:3.2rem;top:42rem!important}
+#stk2{left:3.2rem!important;top:86rem!important}
+/* отзывы */
+#reviews{padding:13.6rem 0 6.4rem}
+.rv-h{padding:0 3.2rem}
+.rv-track{margin-top:4.8rem;scroll-padding:0 3.2rem;padding:0 3.2rem;gap:2rem}
+.rv{width:44rem;height:56rem}
+.rv .q{left:2.4rem;right:2.4rem;top:12rem}
+.rv .nm{bottom:4.9rem;left:2.4rem}.rv .sb{bottom:2.4rem;left:2.4rem}
+.rv .ava{left:2.4rem;top:2.4rem;width:5.6rem;height:5.6rem}
+/* FAQ */
+.faq-in{padding:13.6rem 3.2rem 9.6rem}
+.qs{margin-top:5.6rem}
+.qr{padding:1.6rem 1.6rem 1.6rem 2.4rem}
+.qa p{padding:.1rem 2.4rem 2.4rem}
+/* товар: галерея и покупка в две колонки */
+#product{display:grid;grid-template-columns:1fr 1fr;column-gap:2.4rem;align-items:start;padding:13.6rem 3.2rem 0}
+.gal{gap:1.2rem}
+.ths{gap:1.2rem}
+.th{width:auto;flex:1;height:8.4rem}
+.stage{height:44rem}
+.sl .gst{left:3.7rem;top:11.2rem;width:30rem;height:21.6rem}
+.pinfo{margin-top:0}
+.pinfo .ttl{font-size:4.8rem;line-height:6.4rem;letter-spacing:-.144rem}
+.pinfo .d1,.pinfo .d2{margin-top:2.4rem}
+.sizes{margin-top:2.4rem}
+.pinfo .btn{margin-top:2.4rem}
+.chars,.foot{grid-column:1/-1}
+.chars{margin-top:7.2rem}
+.rw{flex-direction:row;align-items:center;gap:0;padding:3.2rem 0}
+.rw .n{width:55rem}.rw .v{flex:1}
+/* подвал как на компьютере, в ширину планшета */
+.foot{margin:9.6rem -3.2rem 0;padding:3.6rem 3.2rem 4rem;border-radius:2rem 2rem 0 0}
+.fnav{justify-content:center;gap:2.4rem}
+.foot .letters{width:77rem;height:25.8rem;margin-top:4.8rem}
+.fbot{flex-direction:row;justify-content:space-between;align-items:flex-end;margin-top:4.8rem}
+.updn{right:3.2rem;bottom:3.2rem}
+.dlg{padding:3.2rem}
 }
 </style>
 </head>
@@ -638,7 +738,7 @@ let seen=false;try{seen=!!localStorage.getItem('soma-seen');localStorage.setItem
 const cap=setTimeout(()=>done=total,seen?3500:9000);
 (function tick(){const target=done/total*100,minT=Math.min(100,(performance.now()-t0)/(seen?5:16));shown+=(Math.min(target,minT)-shown)*(seen?.3:.12);if(target>=100&&minT>=100&&shown>99.4)shown=100;pct.textContent=Math.round(shown)+'%';if(shown<100)requestAnimationFrame(tick);else{clearTimeout(cap);start()}})();
 
-const MOB=matchMedia('(max-width:760px)');
+const MOB=matchMedia('(max-width:1100px)');
 MOB.addEventListener('change',()=>location.reload());
 function start(){
  const mob=MOB.matches;
