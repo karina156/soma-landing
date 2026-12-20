@@ -821,7 +821,7 @@ function start(){
    g.fromTo(b,{xPercent:12*d,opacity:0},{xPercent:0,opacity:1,duration:reduce?0:.7,ease:'power2.out'});cur=i}));
   g.set(sls,{opacity:0});g.set(sls[0],{opacity:1});}
  g.fromTo('#product .ttl .w',{opacity:0,filter:BL},{opacity:1,filter:'blur(0px)',duration:reduce?0:.7,stagger:reduce?0:.1,ease:'power2.out',scrollTrigger:{trigger:'#product',start:'top 70%',toggleActions:'play none none reverse'}});
- $$('.rw').forEach(r=>g.fromTo(r.querySelectorAll('.n .w'),{opacity:0,filter:BL,y:()=>16*u()},{opacity:1,filter:'blur(0px)',y:0,stagger:.1,ease:'none',scrollTrigger:{trigger:r,start:'top 95%',end:'top 65%',scrub:reduce?true:.6,invalidateOnRefresh:true}}));
+ $$('.rw').forEach(r=>g.fromTo(r.querySelectorAll('.n .w'),{opacity:0,y:()=>16*u()},{opacity:1,y:0,stagger:.1,ease:'none',scrollTrigger:{trigger:r,start:'top 95%',end:'top 65%',scrub:reduce?true:.6,invalidateOnRefresh:true}}));
  setSize($('.sz.on'));addEventListener('resize',()=>setSize($('.sz.on')));
 
  /* --- 11б характеристики: фото за курсором --- */
