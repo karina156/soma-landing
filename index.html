@@ -264,6 +264,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .rv::before{content:"";position:absolute;inset:0;z-index:3;background:rgba(29,29,31,.55);opacity:0;transition:opacity .6s var(--e);pointer-events:none}.rv.dim::before{opacity:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 .bur{display:none}
+.hero-btn,.note,.rwph{display:none}
 
 /* ===== телефон и планшет: сцены без закреплений; 1rem = 10 px макета 390 ===== */
 @media(max-width:1100px){
@@ -370,6 +371,10 @@ body{font-size:1.6rem;line-height:2.4rem}
 .rw{flex-direction:column;align-items:flex-start;gap:.8rem;padding:2.4rem 0}
 .rw .n{width:auto}.rw .v{padding:0}
 .cph{display:none}
+.chars{counter-reset:rw}
+.rw{counter-increment:rw}
+.rw::after{content:"0" counter(rw);position:absolute;right:0;top:2.6rem;font-size:1.5rem;color:var(--mute)}
+.note{display:block;margin-top:1.2rem;color:var(--mute)}
 /* подвал */
 .foot{position:relative;left:auto;top:auto;width:auto;height:auto;margin:6.4rem -1.6rem 0;padding:4rem 1.6rem}
 .fnav{position:static;flex-wrap:wrap;justify-content:flex-start;gap:.8rem 1.6rem}
@@ -474,12 +479,52 @@ body{font-size:1.7rem;line-height:2.4rem}
 .rw{flex-direction:row;align-items:center;gap:0;padding:3.2rem 0}
 .rw .n{width:55rem}.rw .v{flex:1}
 /* подвал как на компьютере, в ширину планшета */
-.foot{margin:9.6rem -3.2rem 0;padding:3.6rem 3.2rem 4rem;border-radius:2rem 2rem 0 0}
+.foot{margin:9.6rem -3.2rem 0;padding:3.6rem 3.2rem 4rem}
+.rw{padding-right:4rem}.rw::after{top:50%;margin-top:-1.2rem}
 .fnav{justify-content:center;gap:2.4rem}
 .foot .letters{width:77rem;height:25.8rem;margin-top:4.8rem}
 .fbot{flex-direction:row;justify-content:space-between;align-items:flex-end;margin-top:4.8rem}
 .updn{right:3.2rem;bottom:3.2rem}
 .dlg{padding:3.2rem}
+}
+
+/* ===== телефон ≤760 точно по кадрам 308:491 ===== */
+@media(max-width:760px){
+/* шапка: бургер — круг с тонкой обводкой */
+.bur{background:none;border:.1rem solid var(--ink)}
+.head.dark .bur{background:none;border-color:#fff}
+/* первый экран: фото до 704 из 848, текст и «Заказать» поверх фото */
+.hero-media{height:calc(100svh - 14.4rem);border-radius:0}
+.hero-desc{top:calc(100svh - 42.8rem);bottom:auto;width:35.8rem}
+.hero-btn{display:inline-flex;position:absolute;left:1.6rem;top:calc(100svh - 35.6rem);z-index:2}
+/* «Когда отпустить»: текст белым поверх видео на весь экран */
+#how{padding-bottom:0}
+#s2{position:relative;z-index:2;color:#fff;height:100svh;margin:4.8rem -1.6rem -100svh;padding:10.4rem 1.6rem 5.2rem;display:flex;flex-direction:column}
+#s2 .stm{margin-top:2.4rem}
+#s2 .s2sub{margin-top:auto}
+.how-v{height:100svh;margin:0 -1.6rem;border-radius:0}
+/* приложение: стикеры у телефона */
+#app{position:relative}
+.app-l{font-size:2rem;line-height:2.8rem}
+.stk{display:flex;width:17.5rem;padding:1.6rem;gap:.8rem;z-index:2}
+.stk b{font-size:2.2rem;line-height:2.8rem}
+.app-r{margin-top:8rem}
+#stk2{left:auto!important;right:.85rem;top:22.8rem!important}
+#stk1{left:2rem!important;top:68.8rem!important}
+/* товар: название → галерея → цена → описание → размер → условие → кнопка → пометка */
+#product{display:flex;flex-direction:column}
+.pinfo{display:contents}
+.pinfo .ttl{order:-2;margin-bottom:2.4rem}
+.gal{order:-1}
+.pinfo .pr{order:0;margin-top:2.4rem}
+.pinfo .d1{order:1}
+.pinfo>div{order:2}
+.pinfo .d2{order:3}
+.pinfo .btn{order:4;align-self:flex-start}
+.note{order:5}
+.chars{order:6}.foot{order:7}
+/* характеристики: фото внутри строки «Цвет» */
+.rwph{display:block;width:100%;height:20rem;object-fit:cover;border-radius:1.2rem;margin-top:.8rem}
 }
 </style>
 </head>
@@ -502,6 +547,7 @@ body{font-size:1.7rem;line-height:2.4rem}
 <section id="hero" data-head="light">
   <div class="hero-media" id="heroMedia"><video class="media" data-src="video/hero" data-now poster="img/poster-hero.jpg" muted playsinline loop autoplay preload="auto"></video></div>
   <p class="hero-desc lead" id="heroDesc">Персональное устройство для работы с&nbsp;эмоциональной болью</p>
+  <a class="btn hero-btn" href="#product"><span class="rl">Заказать</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a>
 </section>
 
 <section id="about" data-head="light">
@@ -605,6 +651,7 @@ body{font-size:1.7rem;line-height:2.4rem}
       <p class="hint"><span class="m" id="hint">M — ладонь 8–9,5 см</span><button class="lnk" type="button" data-dlg="dlgMeasure">Как измерить ладонь</button></p>
     </div>
     <a class="btn pa" href="#order-done" id="buy"><span class="rl">Оформить заказ</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a>
+    <p class="note cap">Учебный проект. Без оплаты и&nbsp;доставки</p>
   </div>
   <div class="chars" id="chars">
     <div class="cph" id="cph"><img decoding="async" id="cphA" alt=""><img decoding="async" id="cphB" alt="" style="opacity:0"></div>
@@ -667,7 +714,7 @@ $('#rvT').innerHTML=RV.map(([k,l,q,n,s])=>`<article class="rv">
 // у Марка в макете нет текста отзыва: показываю только имя, как в Figma
 $$('.rv')[1].querySelector('.q').remove();
 $('#qs').innerHTML=FAQ.map(([q,a],i)=>`<div class="qi"><button class="qr" aria-expanded="false" aria-controls="qa${i}"><span>${q}</span><span class="pm" aria-hidden="true"></span></button><div class="qa" id="qa${i}"><div><p>${a}</p></div></div></div>`).join('');
-$('#chars').insertAdjacentHTML('beforeend',CH.map(([n,v,k])=>`<div class="rw" data-k="${k}"><p class="n h2">${n}</p><p class="v">${v}</p></div>`).join(''));
+$('#chars').insertAdjacentHTML('beforeend',CH.map(([n,v,k])=>`<div class="rw" data-k="${k}"><p class="n h2">${n}</p><p class="v">${v}</p>${k==='color'?'<img class="rwph" src="img/ch-color.webp" alt="" loading="lazy">':''}</div>`).join(''));
 
 /* FAQ */
 $$('.qi').forEach(q=>q.querySelector('.qr').addEventListener('click',()=>{const o=q.classList.toggle('open');q.querySelector('.qr').setAttribute('aria-expanded',o);setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),450)}));
