@@ -50,8 +50,18 @@ p{margin:0}
 #order{position:absolute;left:122.9rem;top:2.8rem}
 .head.dark .lg-l{opacity:0}.head.dark .lg-d{opacity:1}
 .head.dark .menu a{color:#fff}
-.head.dark #order{background:#fff;color:var(--ink)}
-.head.dark #order .arr{background:var(--blue);color:#fff}
+.head2.dark #order{background:#fff;color:var(--ink)}
+.head2.dark #order .arr{background:var(--blue);color:#fff}
+/* компьютер: логотип и меню белые с mix-blend-mode:difference — над светлым они чёрные, над видео и фото меняют цвет вместе с картинкой; у подвала шапка уезжает вверх */
+@media(min-width:761px){
+ #head{mix-blend-mode:difference}
+ #head .lg-l{opacity:0}#head .lg-d{opacity:1}
+ #head .menu a,#head.dark .menu a{color:#fff}
+ @media(hover:hover){#head .menu a:hover,#head.dark .menu a:hover{color:#fff;opacity:.55}}
+ .head,.head2{transition:opacity .35s cubic-bezier(.23,1,.32,1),translate .6s cubic-bezier(.23,1,.32,1)}
+ .head.away{opacity:0;translate:0 -100%;pointer-events:none}.head.away>*{pointer-events:none}
+}
+.head2{z-index:51}
 /* кнопка «наверх / вниз»: стрелка смотрит против направления прокрутки */
 .updn{position:fixed;right:4.8rem;bottom:3.2rem;z-index:49;width:4.8rem;height:4.8rem;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(1.2rem);transition:opacity .35s,visibility .35s,transform .35s var(--e),background-color .3s,color .3s}
 .updn.on{opacity:1;visibility:visible;transform:none}
@@ -59,7 +69,7 @@ p{margin:0}
 .updn.dn svg{transform:rotate(180deg)}
 .updn.dark{background:#fff;color:var(--blue)}
 @media(hover:hover){.updn:hover{scale:1.06}}
-@media(hover:hover){.head.dark #order:hover{background:#e8e8ed}}
+@media(hover:hover){.head2.dark #order:hover{background:#e8e8ed}}
 
 /* прелоадер и буквы с видео */
 .pre{position:fixed;inset:0;z-index:100;background:#fff;overflow:hidden}
@@ -387,8 +397,8 @@ body{font-size:1.6rem;line-height:2.4rem}
   <a class="logo" href="#hero" aria-label="Сома"><img decoding="async" class="lg-l" src="img/logo.svg" alt=""><img decoding="async" class="lg-d" src="img/logo-dark.svg" alt=""></a>
   <nav class="menu" id="menu"><a href="#about">О Соме</a><a href="#how">Как работает</a><a href="#faq">Вопросы</a></nav>
   <button class="bur" id="bur" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
-  <a class="btn" id="order" href="#product"><span class="rl">Заказать</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a>
 </header>
+<div class="head head2" id="head2"><a class="btn" id="order" href="#product"><span class="rl">Заказать</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a></div>
 <button class="updn" id="updn" aria-label="Наверх"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg></button>
 
 <main>
@@ -638,7 +648,7 @@ function start(){
  const g=gsap,ST=ScrollTrigger;g.registerPlugin(ST);
  const u=()=>innerWidth/1440,E=reduce?'steps(1)':'power2.inOut';
  scrollTo(0,0);
- const head=$('#head'),order=$('#order'),menu=$$('.menu a');
+ const head=$('#head'),head2=$('#head2'),order=$('#order'),menu=$$('.menu a');
  const BL=reduce?'blur(0px)':'blur(12px)';
  /* плавная прокрутка Lenis, синхронно со ScrollTrigger */
  let lenis=null;
@@ -853,7 +863,8 @@ function start(){
    if(s.id==='reviews'||s.id==='faq'){dark=getComputedStyle($('#rvBg')).opacity>.5||s.id==='faq'}
    if(s.id==='stone')dark=!s.classList.contains('lt');break}}}
   if($('#foot').getBoundingClientRect().top<=52*u())dark=true;
-  head.classList.toggle('dark',!!dark)}
+  head.classList.toggle('dark',!!dark);head2.classList.toggle('dark',!!dark);
+  const away=!mob&&$('#foot').getBoundingClientRect().top<innerHeight*.72;head.classList.toggle('away',away);head2.classList.toggle('away',away)}
  ST.addEventListener('refresh',headTheme);addEventListener('scroll',()=>requestAnimationFrame(()=>{headTheme();udUpd()}),{passive:true});
  /* стрелка: листаем вниз — показывает наверх, листаем вверх — показывает вниз */
  const ud=$('#updn'),stST=ST.getAll().find(x=>x.pin&&x.trigger.id==='stone');let lastY=scrollY,dir=1,acc=0;
