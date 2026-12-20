@@ -712,9 +712,7 @@ function start(){
   g.fromTo(['#s1 .lbl',...words,'#s1 .s1sub'],{opacity:0,filter:BL,y:()=>14*u()},{opacity:1,filter:'blur(0px)',y:0,stagger:.08,ease:'none',immediateRender:true,scrollTrigger:{trigger:'#how',start:'top 85%',end:'top 15%',scrub:reduce?true:.6,invalidateOnRefresh:true}});
   const w2=$$('#s2 .stm>span');
   const hvid=$('#howV');
-  // слова, которые «стираются из памяти»
-  const gone=$$('#s2 .s2sub .w').filter(w=>/воспоминания|исчезнуть|навсегда/.test(w.textContent));
-  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#how',start:'top top',end:'+=380%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
+  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#how',start:'top top',end:'+=320%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
   g.set('#s2',{autoAlpha:0});
   tl.to({},{duration:.6})
    .to(['#s1 .lbl',...words,'#s1 .s1sub'],{opacity:0,filter:BL,y:()=>-10*u(),duration:.45,stagger:.03})
@@ -726,10 +724,7 @@ function start(){
    .to(hvid,{left:0,top:0,width:()=>innerWidth,height:()=>innerHeight,borderRadius:0,duration:.75})
    .to('#howT',{color:'#fff',duration:.4},'-=.45')
    .addLabel('full','-=.2')
-   .to({},{duration:.3})
-   // часть воспоминания исчезает: слова растворяются по одному
-   .to(gone,{opacity:.06,filter:reduce?'blur(0px)':'blur(8px)',y:()=>-4*u(),duration:.6,stagger:.35,ease:'power1.in'})
-   .to({},{duration:.5});
+   .to({},{duration:.6});
   const fullAt=tl.labels.full/tl.duration();
   HD.push([tl.scrollTrigger,p=>p>fullAt]);}
  }
