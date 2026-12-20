@@ -81,6 +81,9 @@ p{margin:0}
 #hero{height:100vh;position:relative;overflow:hidden}
 .hero-media{position:absolute;left:-.8rem;top:-.8rem;width:145.3rem;height:calc(100vh - 16.7rem);border-radius:0 0 2rem 2rem;overflow:hidden;background:#e7e6ea}
 .hero-desc{position:absolute;left:4.8rem;bottom:7.2rem;width:45.6rem}
+.hero-q{position:absolute;left:4.8rem;bottom:22.3rem;width:88.8rem;z-index:1}
+.hero-q .q{font-weight:500;font-size:4.8rem;line-height:5.6rem;letter-spacing:-.096rem}
+.hero-q .cap{margin-top:1.6rem;color:var(--mute)}
 
 /* 2 карточки */
 #about{position:relative;height:68rem}
@@ -264,7 +267,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .rv::before{content:"";position:absolute;inset:0;z-index:3;background:rgba(29,29,31,.55);opacity:0;transition:opacity .6s var(--e);pointer-events:none}.rv.dim::before{opacity:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 .bur{display:none}
-.hero-btn,.note,.rwph{display:none}
+.hero-btn,.rwph{display:none}
+.ins{display:block;width:max-content;margin-top:1.6rem;color:var(--blue);text-decoration:underline}
 
 /* ===== телефон и планшет: сцены без закреплений; 1rem = 10 px макета 390 ===== */
 @media(max-width:1100px){
@@ -374,7 +378,6 @@ body{font-size:1.6rem;line-height:2.4rem}
 .chars{counter-reset:rw}
 .rw{counter-increment:rw}
 .rw::after{content:"0" counter(rw);position:absolute;right:0;top:2.6rem;font-size:1.5rem;color:var(--mute)}
-.note{display:block;margin-top:1.2rem;color:var(--mute)}
 /* подвал */
 .foot{position:relative;left:auto;top:auto;width:auto;height:auto;margin:6.4rem -1.6rem 0;padding:4rem 1.6rem}
 .fnav{position:static;flex-wrap:wrap;justify-content:flex-start;gap:.8rem 1.6rem}
@@ -411,6 +414,8 @@ body{font-size:1.7rem;line-height:2.4rem}
 /* первый экран */
 .hero-media{height:calc(100svh - 20.4rem)}
 .hero-desc{left:3.2rem;width:43.2rem;bottom:8rem}
+.hero-q{left:3.2rem;bottom:24.4rem;width:64rem}
+.hero-q .q{font-size:4rem;line-height:4.8rem}
 /* карточки: широкая «Можно остановить» и две рядом */
 #about{padding:4rem 3.2rem}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
@@ -496,6 +501,9 @@ body{font-size:1.7rem;line-height:2.4rem}
 /* первый экран: фото до 704 из 848, текст и «Заказать» поверх фото */
 .hero-media{height:calc(100svh - 14.4rem);border-radius:0}
 .hero-desc{top:calc(100svh - 42.8rem);bottom:auto;width:35.8rem}
+.hero-q{left:1.6rem;top:10.4rem;bottom:auto;width:35.8rem}
+.hero-q .q{font-size:2.6rem;line-height:3.2rem;letter-spacing:-.04rem}
+.hero-q .cap{margin-top:1.2rem}
 .hero-btn{display:inline-flex;position:absolute;left:1.6rem;top:calc(100svh - 35.6rem);z-index:2}
 /* «Когда отпустить»: текст белым поверх видео на весь экран */
 #how{padding-bottom:0}
@@ -521,7 +529,7 @@ body{font-size:1.7rem;line-height:2.4rem}
 .pinfo>div{order:2}
 .pinfo .d2{order:3}
 .pinfo .btn{order:4;align-self:flex-start}
-.note{order:5}
+.ins{order:5}
 .chars{order:6}.foot{order:7}
 /* характеристики: фото внутри строки «Цвет» */
 .rwph{display:block;width:100%;height:20rem;object-fit:cover;border-radius:1.2rem;margin-top:.8rem}
@@ -546,14 +554,15 @@ body{font-size:1.7rem;line-height:2.4rem}
 <main>
 <section id="hero" data-head="light">
   <div class="hero-media" id="heroMedia"><video class="media" data-src="video/hero" data-now poster="img/poster-hero.jpg" muted playsinline loop autoplay preload="auto"></video></div>
-  <p class="hero-desc lead" id="heroDesc">Персональное устройство для работы с&nbsp;эмоциональной болью</p>
+  <div class="hero-q" id="heroQ"><p class="q">«Думала, что после расставания не&nbsp;смогу слушать нашу музыку. Слушаю»</p><p class="cap">Дарья, 25&nbsp;лет · персонаж учебного проекта, история вымышлена</p></div>
+  <p class="hero-desc lead" id="heroDesc">Отпустите боль. Сохраните память.</p>
   <a class="btn hero-btn" href="#product"><span class="rl">Заказать</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a>
 </section>
 
 <section id="about" data-head="light">
   <div class="cards">
     <div class="card"><div class="ph"><img src="img/card1.webp" alt=""></div><div class="t" style="left:2.7rem;top:3.3rem"><p class="h3">Впитывает боль</p><p class="lead" style="width:34.9rem">Сома сама находит самое острое переживание и&nbsp;забирает боль</p></div></div>
-    <div class="card"><div class="ph"><img src="img/card2.webp" alt=""></div><div class="t" style="left:3.2rem"><p class="h3">Только для вас</p><p class="lead" style="width:25.4rem">Сома привязывается к&nbsp;той руке, которая коснулась её первой. В&nbsp;другой руке она не&nbsp;работает</p></div></div>
+    <div class="card"><div class="ph"><img src="img/card2.webp" alt=""></div><div class="t" style="left:3.2rem"><p class="h3">Только для вас</p><p class="lead" style="width:25.4rem">Сома запоминает обе руки того, кто коснулся её первым. В&nbsp;чужих руках она не&nbsp;работает</p></div></div>
     <div class="card"><div class="ph"><img src="img/card3.webp" alt=""></div><div class="t" style="left:2.99rem"><p class="h3">Можно остановить</p><p class="lead" style="width:31rem">Остановиться можно в&nbsp;любой момент: достаточно разжать ладонь</p></div></div>
   </div>
 </section>
@@ -589,7 +598,7 @@ body{font-size:1.7rem;line-height:2.4rem}
   <div class="st-bg" data-c="1" style="opacity:0;background:linear-gradient(152.86deg,#a7cdf8 7.14%,#6b97ea 78.57%)"></div>
   <div class="st-bg" data-c="2" style="background:linear-gradient(152.86deg,#788aee 7.14%,#4a66e6 78.57%)"></div>
   <div class="st-w" id="stW"></div>
-  <p class="st-txt lead" id="stTxt">Сома меняет оттенок по мере привязки к&nbsp;вашей руке. Твёрдость и&nbsp;мутность показывают только одно: сеанс закончен</p>
+  <p class="st-txt lead" id="stTxt">Сома меняет оттенок по мере привязки к&nbsp;вашим рукам. Твёрдость и&nbsp;мутность показывают только одно: сеанс закончен</p>
   <div class="sws" id="sws" role="radiogroup" aria-label="Цвет привязки">
     <button class="sw" role="radio" aria-checked="false" aria-label="Бесцветная" data-c="0" style="background:#fff"></button>
     <button class="sw" role="radio" aria-checked="false" aria-label="Голубая" data-c="1" style="background:#99c7f7"></button>
@@ -651,7 +660,7 @@ body{font-size:1.7rem;line-height:2.4rem}
       <p class="hint"><span class="m" id="hint">M — ладонь 8–9,5 см</span><button class="lnk" type="button" data-dlg="dlgMeasure">Как измерить ладонь</button></p>
     </div>
     <a class="btn pa" href="#order-done" id="buy"><span class="rl">Оформить заказ</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a>
-    <p class="note cap">Учебный проект. Без оплаты и&nbsp;доставки</p>
+    <a class="lnk ins pa" href="docs/soma-instrukciya.pdf" target="_blank" rel="noopener">Прочитать инструкцию до заказа ↗</a>
   </div>
   <div class="chars" id="chars">
     <div class="cph" id="cph"><img decoding="async" id="cphA" alt=""><img decoding="async" id="cphB" alt="" style="opacity:0"></div>
@@ -673,7 +682,6 @@ body{font-size:1.7rem;line-height:2.4rem}
 <dialog class="dlg" id="dlgOrder" aria-labelledby="doT">
   <p class="h3" id="doT">Спасибо!</p>
   <p class="lead" id="ordTxt">Ваша Сома, размер M, 180&nbsp;000&nbsp;₽</p>
-  <p class="cap dn">Это учебный проект: оплаты и&nbsp;доставки нет. Сомы и&nbsp;описанной технологии не&nbsp;существует</p>
   <div class="dbtns"><a class="btn" href="docs/soma-instrukciya.pdf" download><span>Скачать инструкцию</span><span class="arr" aria-hidden="true">↓</span></a><button class="lnk" type="button" data-close>Закрыть</button></div>
 </dialog>
 
@@ -694,11 +702,11 @@ const FAQ=[
  ['Можно ли вернуть поглощённую боль?','Нет. Процесс необратим.'],
  ['Можно ли вернуть утраченную часть воспоминания?','Нет. Утраченную часть воспоминания вернуть нельзя.'],
  ['Что произойдёт, если держать затвердевший камень?','Вместе с болью может исчезнуть часть самого воспоминания. Восстановить её невозможно.'],
- ['Подойдёт ли чужая Сома?','Нет. Камень привязывается к одной руке с первого прикосновения.'],
+ ['Подойдёт ли чужая Сома?','Нет. Сома запоминает обе руки того, кто коснулся её первым.'],
  ['Как часто можно использовать камень?','После полного восстановления мягкости камня.'],
  ['Нужно ли заряжать камень?','Нет. Сома восстанавливается самостоятельно.'],
  ['Заменяет ли Сома психотерапию?','Нет. Сома не заменяет профессиональную помощь.']];
-const CH=[['Материал','Матовая оболочка<br>гелевое ядро','material'],['Размеры','S · M · L','sizes'],['Цвет','Оттенок меняется по мере привязки.<br>Твёрдость и мутность — конец сеанса','color'],['Привязка','Одна рука<br>навсегда','bind'],['В комплекте','Сома, инструкция<br>карта смягчения','kit']];
+const CH=[['Материал','Матовая оболочка<br>гелевое ядро','material'],['Размеры','S · M · L','sizes'],['Цвет','Оттенок меняется по мере привязки.<br>Твёрдость и мутность — конец сеанса','color'],['Привязка','Обе ваши руки<br>навсегда','bind'],['В комплекте','Сома, инструкция<br>карта смягчения','kit']];
 const HINT={S:'S — ладонь до 8 см',M:'M — ладонь 8–9,5 см',L:'L — ладонь от 9,5 см'};
 const FILT=['saturate(0) brightness(1.1) contrast(.92)','hue-rotate(-14deg) saturate(.55) brightness(1.08)','saturate(1.05)'];
 
@@ -804,9 +812,9 @@ function start(){
  const hm=$('#heroMedia'),hv=hm.querySelector('video');
  const heroBtnY=()=>innerHeight-136*u()-28*u();
  const intro=g.timeline({defaults:{ease:'power3.inOut'},onComplete:()=>{g.set(hm,{clearProps:'left,top,width,height,borderRadius'});g.set('#pre',{autoAlpha:0});document.body.classList.remove('lock');lenis&&lenis.start();ST.refresh()}});
- g.set([$('.logo'),$('#heroDesc'),order],{autoAlpha:0});
- if(reduce){intro.to('#pre',{autoAlpha:0,duration:.3}).set([$('.logo'),$('#heroDesc'),order],{autoAlpha:1})}
- else if(mob){if(seen)intro.timeScale(1.6);intro.to('#pre',{yPercent:-100,duration:1}).fromTo([$('.logo'),order,$('#heroDesc')],{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.7,stagger:.08,ease:'power2.out'},'-=.3')}
+ g.set([$('.logo'),$('#heroQ'),$('#heroDesc'),order],{autoAlpha:0});
+ if(reduce){intro.to('#pre',{autoAlpha:0,duration:.3}).set([$('.logo'),$('#heroQ'),$('#heroDesc'),order],{autoAlpha:1})}
+ else if(mob){if(seen)intro.timeScale(1.6);intro.to('#pre',{yPercent:-100,duration:1}).fromTo([$('.logo'),order,$('#heroQ'),$('#heroDesc')],{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.7,stagger:.08,ease:'power2.out'},'-=.3')}
  else{
   const W=innerWidth,H=innerHeight,k=u();
   g.set(hm,{left:187*k,top:H+40*k,width:1066*k,height:600*k,borderRadius:20*k});
@@ -814,7 +822,7 @@ function start(){
   intro.to('#pre',{yPercent:-100,duration:1.1})
    .to(hm,{top:464/984*H,duration:1,ease:'power3.out'},'-=.55')
    .to(hm,{left:-8*k,top:-8*k,width:1453*k,height:H-167*k,borderTopLeftRadius:0,borderTopRightRadius:0,duration:1.5},'-=.15')
-   .fromTo([$('.logo'),$('#heroDesc')],{y:16*k},{autoAlpha:1,y:0,duration:.8,stagger:.08,ease:'power2.out'},'+=.05')
+   .fromTo([$('.logo'),$('#heroQ'),$('#heroDesc')],{y:16*k},{autoAlpha:1,y:0,duration:.8,stagger:.08,ease:'power2.out'},'+=.05')
    .to(order,{autoAlpha:1,duration:.8,ease:'power2.out'},'-=.6');
  }
  // кнопка «Заказать» едет из низа первого экрана в шапку, меню проявляется
