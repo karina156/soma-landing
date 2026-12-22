@@ -870,7 +870,8 @@ function start(){
   const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#how',start:'top top',end:'+=320%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
   g.set('#s2',{autoAlpha:0});
   tl.to({},{duration:.6})
-   .to(['#s1 .lbl',...words,'#s1 .s1sub'],{opacity:0,filter:BL,y:()=>-10*u(),duration:.45,stagger:.03})
+   // уход первой фразы — блоком целиком: у его частей своё появление, два твина на одних элементах спорили, и подпись оставалась поверх второй
+   .to('#s1',{autoAlpha:0,filter:BL,y:()=>-10*u(),duration:.45})
    .set('#s2',{autoAlpha:1})
    .fromTo(['#s2 .lbl',...w2,'#s2 .s2sub'],{opacity:0,filter:BL,y:()=>10*u()},{opacity:1,filter:'blur(0px)',y:0,duration:.5,stagger:.04},'-=.2')
    .to({},{duration:.4})
