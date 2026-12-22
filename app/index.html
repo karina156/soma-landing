@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ваша Сома</title>
-<meta name="claude:search" content="Мобильное веб-приложение-компаньон для вымышленного камня Сома. Показывает, готов ли камень, идёт ли сеанс или камень отдыхает, и когда годовое обновление. Светлый лавандовый фон, белые плашки с матовым камнем, чёрные кнопки-капсулы, круглая нижняя навигация.">
+<title>Ваша Soma</title>
+<meta name="claude:search" content="Мобильное веб-приложение-компаньон для вымышленного камня Soma. Показывает, готов ли камень, идёт ли сеанс или камень отдыхает, и когда годовое обновление. Светлый лавандовый фон, белые плашки с матовым камнем, чёрные кнопки-капсулы, круглая нижняя навигация.">
 <meta name="theme-color" content="#F3F2FA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,7 +188,7 @@ const cap=(id,big,small)=>`<button class="cap" id="${id}">${'<span class="t">'+(
 const stone=(cls,phase,alt)=>`<div class="plate ${cls}"><img src="${IMG}" alt="${alt}" style="filter:${stoneF(phase)}"></div>`;
 
 // ---------- маршруты ----------
-const TABS=[['now','Сейчас',I.now],['anniversary','Годовщина',I.clock],['soma','Ваша Сома',I.soma]];
+const TABS=[['now','Сейчас',I.now],['anniversary','Годовщина',I.clock],['soma','Ваша Soma',I.soma]];
 let obStep=0,obDate='';
 const route=()=>{const h=location.hash.slice(1);return ['now','anniversary','soma','color','rules'].includes(h)?h:'now'};
 const go=h=>{if(location.hash.slice(1)!==h)location.hash=h;else render()};
@@ -202,7 +202,7 @@ function vNow(){
       <h1>Стала твёрдой и мутной — разожмите ладонь</h1>
       <p class="lead">Пока она мягкая, держите. Остановиться можно в любой момент: просто разожмите ладонь и отложите камень</p>
     </div>
-    <div class="stack">${stone('mid','session','Сома в ладони, сеанс идёт')}
+    <div class="stack">${stone('mid','session','Soma в ладони, сеанс идёт')}
     ${cap('done','Камень отложен','Когда разожмёте ладонь')}</div>`;
   }
   if(S.phase==='rest'){
@@ -212,29 +212,29 @@ function vNow(){
       <h1>${known?'Снова готова '+when(S.restUntil):'Проверьте, стала ли она мягкой'}</h1>
       <p class="lead">${known?'Отдыхает после сеанса':'Сколько она отдыхает, зависит от того, что забрала: от часа до нескольких недель. Приложение этого не видит, проверьте камень на ощупь'}</p>
     </div>
-    <div class="stack">${stone('mid','rest','Сома отдыхает')}
+    <div class="stack">${stone('mid','rest','Soma отдыхает')}
     ${cap('soft','Камень снова мягкий','Если она мягкая на ощупь')}</div>`;
   }
   return `<div class="top"><h1>Готова</h1><p class="lead">Мягкая, можно взять в ладонь</p></div>
-  <div class="stack">${stone('big','ready','Сома, мягкая и готовая')}
+  <div class="stack">${stone('big','ready','Soma, мягкая и готовая')}
   ${cap('start','Начать сеанс')}</div>`;
 }
 function vAnniv(){
   const a=anniversary();
   if(!a)return `<div class="top"><h1>Дата не указана</h1><p class="lead">Укажите день первого прикосновения — с него считается год до обновления</p></div>
-    <div class="stack">${stone('big','ready','Сома')}${cap('setdate','Указать дату')}</div>`;
-  if(a.isToday)return `<div class="top"><h1>Сома обновилась сегодня</h1><p class="lead">Мутность ушла, оттенок привязки остался</p></div>
-    <div class="stack">${stone('big','ready','Сома после обновления')}
+    <div class="stack">${stone('big','ready','Soma')}${cap('setdate','Указать дату')}</div>`;
+  if(a.isToday)return `<div class="top"><h1>Soma обновилась сегодня</h1><p class="lead">Мутность ушла, оттенок привязки остался</p></div>
+    <div class="stack">${stone('big','ready','Soma после обновления')}
     <div class="info"><small>Следующее обновление</small><b>${fmtShort(a.next)}</b></div></div>`;
   return `<div class="top"><h1>Обновление ${fmtLong(a.next)}</h1><p class="lead">${a.days===1?'Завтра':'Через '+a.days+' '+plural(a.days,'день','дня','дней')}. Мутность уйдёт, оттенок привязки останется</p></div>
-    <div class="stack">${stone('big','ready','Сома')}
+    <div class="stack">${stone('big','ready','Soma')}
     <div class="info"><small>Первое прикосновение</small><b>${fmtShort(a.first)}</b></div>
     <p class="note">Годовщина — отдельный цикл. Она не связана с отдыхом после сеанса</p></div>`;
 }
 function vSoma(){
   const h=hueKey();
-  return `<div class="top"><h1>Ваша Сома</h1></div>
-  <div class="stack">${stone('small','ready','Сома')}
+  return `<div class="top"><h1>Ваша Soma</h1></div>
+  <div class="stack">${stone('small','ready','Soma')}
   <div class="list">
     <button class="row" id="editdate"><span class="l">Первое прикосновение</span><em>${S.firstTouch?fmtShort(parseISO(S.firstTouch)):'Указать'}</em><span class="chev" aria-hidden="true">›</span></button>
     <button class="row" data-go="color"><span class="l">Цвет привязки</span><em>${h?HUES[h].name:'—'}</em><span class="chev" aria-hidden="true">›</span></button>
@@ -248,7 +248,7 @@ function vColor(){
   const lv=Object.entries(HUES).map(([k,v])=>`<div class="lvl${k===h?' cur':''}"><img src="${IMG}" alt="" style="filter:${v.f||'none'}"><div><b>${v.name}</b><small>${v.when}</small></div>${k===h?'<i>Сейчас</i>':''}</div>`).join('');
   return `<div class="top"><button class="back" data-go="soma" aria-label="Назад">${I.back}</button><h1>Цвет привязки</h1>
     <p class="lead">Оттенок — знак долгой привязки, а не силы боли. Мутность уходит, оттенок остаётся</p></div>
-  <div class="stack">${h?`<div class="plate small" style="padding:16px 0 0"><img src="${IMG}" alt="Сома, оттенок: ${HUES[h].name}" style="filter:${HUES[h].f||'none'}"><p class="hue-name">${HUES[h].name}</p><p class="hue-sub">По дате первого прикосновения</p></div>`
+  <div class="stack">${h?`<div class="plate small" style="padding:16px 0 0"><img src="${IMG}" alt="Soma, оттенок: ${HUES[h].name}" style="filter:${HUES[h].f||'none'}"><p class="hue-name">${HUES[h].name}</p><p class="hue-sub">По дате первого прикосновения</p></div>`
     :`<div class="info"><small>Оттенок</small><b>Нужна дата первого прикосновения</b></div>${cap('setdate','Указать дату')}`}
   <p class="note" style="margin-top:8px">Бесцветная → голубая → синяя</p>
   <div class="scale" role="list">${lv}</div></div>`;
@@ -262,12 +262,12 @@ function vRules(){
 function vOnboard(){
   if(obStep===0)return `<div class="ob"><div class="cloud"><div class="ring"><div class="dotc"><img src="${IMG}" alt=""></div></div></div>
     <div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>
-    <div class="obc"><h1>Ваша Сома</h1><p class="lead">Приложение помнит, что с камнем сейчас: идёт сеанс, отдыхает он или готов. И подскажет, когда годовое обновление</p></div>
+    <div class="obc"><h1>Ваша Soma</h1><p class="lead">Приложение помнит, что с камнем сейчас: идёт сеанс, отдыхает он или готов. И подскажет, когда годовое обновление</p></div>
     <div class="obb"><button class="cap" id="ob-next"><span class="arr">${I.right}</span><b>Начать</b></button></div></div>`;
   const max=todayISO();
   return `<div class="ob"><div class="cloud"><div class="ring"><div class="dotc">${obDate?I.check:'<img src="'+IMG+'" alt="">'}</div></div></div>
     <div class="steps" aria-hidden="true"><i></i><i class="on"></i></div>
-    <div class="obc"><h1>Когда вы впервые взяли Сому в руки?</h1>
+    <div class="obc"><h1>Когда вы впервые взяли Soma в руки?</h1>
     <p class="lead">С этого дня считается год до обновления. Дату можно изменить позже</p>
     <div class="field"><label for="ob-date">Дата первого прикосновения</label><input type="date" id="ob-date" max="${max}" value="${esc(obDate)}"></div>
     <p class="err" id="ob-err"></p></div>
@@ -279,7 +279,7 @@ function vOnboard(){
 // ---------- отрисовка ----------
 const app=document.getElementById('app'),layer=document.getElementById('layer');
 function render(){
-  if(!S.onboarded){app.innerHTML=vOnboard();nbsp(app);document.title='Ваша Сома';return}
+  if(!S.onboarded){app.innerHTML=vOnboard();nbsp(app);document.title='Ваша Soma';return}
   const r=route(),t=tabOf(r);
   const body={now:vNow,anniversary:vAnniv,soma:vSoma,color:vColor,rules:vRules}[r]();
   const nav=TABS.map(([k,l,ic])=>`<button data-go="${k}"${k===t?' aria-current="page"':''}><span class="ic">${ic}</span>${l}</button>`).join('');

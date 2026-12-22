@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Сома — персональный камень для работы с эмоциональной болью</title>
+<title>Soma — персональный камень для работы с эмоциональной болью</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="Учебный рекламный лендинг вымышленного камня Сома для работы с эмоциональной болью. Страница с прелоадером, видео внутри букв, закреплёнными сценами при прокрутке, карточками с раскрытием фото, приложением в мокапе телефона, отзывами, FAQ и карточкой товара. Белый фон, синий акцент, гротеск Golos Text.">
+<meta name="claude:search" content="Учебный рекламный лендинг вымышленного камня Soma для работы с эмоциональной болью. Страница с прелоадером, видео внутри букв, закреплёнными сценами при прокрутке, карточками с раскрытием фото, приложением в мокапе телефона, отзывами, FAQ и карточкой товара. Белый фон, синий акцент, гротеск Golos Text.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
@@ -36,9 +36,9 @@ p{margin:0}
 .btn{display:inline-flex;align-items:center;gap:1.6rem;height:4.8rem;padding:.4rem .4rem .4rem 2.4rem;border-radius:98rem;background:var(--blue);color:#fff;font-weight:700;white-space:nowrap;transition:background-color .3s,color .3s,scale .2s}
 .btn .arr{width:4rem;height:4rem;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:400;transition:background-color .3s,color .3s,transform .3s var(--e)}
 .btn:active{scale:.97}
-/* «Оформить заказ» мягкая, как Сома: при нажатии под пальцем ямка, после отпускания поверхность пружинит. Текст не искажается — мнётся только подложка */
+/* «Оформить заказ» мягкая, как Soma: при нажатии под пальцем ямка, после отпускания поверхность пружинит. Текст не искажается — мнётся только подложка */
 #buy{position:relative;isolation:isolate;background:none!important;box-shadow:none}
-#buy::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.6) 50%,transparent 80%) -100% 0/50% 100% no-repeat,linear-gradient(90deg,#869dff 0%,#c6d1fb 100%);transition:scale 1s cubic-bezier(.3,2.1,.45,1),border-radius .6s}
+#buy::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.6) 50%,transparent 80%) -100% 0/50% 100% no-repeat,linear-gradient(90deg,#869dff 0%,#869dff 55%,#c6d1fb 100%);transition:scale 1s cubic-bezier(.3,2.1,.45,1),border-radius .6s}
 #buy::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 5.6rem 3.4rem at var(--px,50%) var(--py,50%),rgba(6,12,70,.5),rgba(6,12,70,.18) 55%,transparent 100%);opacity:0;transition:opacity .8s var(--e),scale 1s cubic-bezier(.3,2.1,.45,1)}
 #buy:active{scale:1}
 #buy.press::before{scale:1.025 .9;transition:scale .16s ease-out}
@@ -76,12 +76,12 @@ p{margin:0}
 .updn.dn svg{transform:rotate(180deg)}
 .updn.dark{background:#fff;color:var(--blue)}
 /* кнопки (22 дек, по просьбе Карины): liquid glass убран, заливка — градиент #869DFF → #C6D1FB; при наведении по кнопке один раз пробегает блик */
-.btn,.updn{background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.6) 50%,transparent 80%) -100% 0/50% 100% no-repeat,linear-gradient(90deg,#869dff 0%,#c6d1fb 100%);color:#fff}
+.btn,.updn{background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.6) 50%,transparent 80%) -100% 0/50% 100% no-repeat,linear-gradient(90deg,#869dff 0%,#869dff 55%,#c6d1fb 100%);color:#fff}
 .btn .arr,.head2.dark #order .arr{background:#fff;color:#6d88e9}
 @keyframes sheen{from{background-position:-100% 0,0 0}to{background-position:200% 0,0 0}}
 @media(hover:hover){.btn:not(#buy):hover,.updn:hover,#buy:hover::before{animation:sheen .9s cubic-bezier(.4,0,.2,1)}}
 @media(prefers-reduced-motion:reduce){.btn,.updn,#buy::before{animation:none!important}}
-.head2.dark #order,.updn.dark{background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.6) 50%,transparent 80%) -100% 0/50% 100% no-repeat,linear-gradient(90deg,#869dff 0%,#c6d1fb 100%);color:#fff}
+.head2.dark #order,.updn.dark{background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.6) 50%,transparent 80%) -100% 0/50% 100% no-repeat,linear-gradient(90deg,#869dff 0%,#869dff 55%,#c6d1fb 100%);color:#fff}
 @media(hover:hover){.updn:hover{scale:1.06}}
 @media(hover:hover){.head2.dark #order:hover{background:#e8e8ed}}
 
@@ -550,8 +550,8 @@ body{font-size:1.7rem;line-height:2.4rem}
 </div>
 
 <header class="head" id="head">
-  <a class="logo" href="#hero" aria-label="Сома"><img decoding="async" class="lg-l" src="img/logo.svg" alt=""><img decoding="async" class="lg-d" src="img/logo-dark.svg" alt=""></a>
-  <nav class="menu" id="menu"><a href="#about">О Соме</a><a href="#how">Как работает</a><a href="#faq">Вопросы</a></nav>
+  <a class="logo" href="#hero" aria-label="Soma"><img decoding="async" class="lg-l" src="img/logo.svg" alt=""><img decoding="async" class="lg-d" src="img/logo-dark.svg" alt=""></a>
+  <nav class="menu" id="menu"><a href="#about">О Soma</a><a href="#how">Как работает</a><a href="#faq">Вопросы</a></nav>
   <button class="bur" id="bur" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
 <div class="head head2" id="head2"><a class="btn" id="order" href="#product"><span class="rl">Заказать</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a></div>
@@ -566,8 +566,8 @@ body{font-size:1.7rem;line-height:2.4rem}
 
 <section id="about" data-head="light">
   <div class="cards">
-    <div class="card"><div class="ph"><img src="img/card1.webp" alt=""></div><div class="t" style="left:2.7rem;top:3.3rem"><p class="h3">Впитывает боль</p><p class="lead" style="width:34.9rem">Сома сама находит самое острое переживание и&nbsp;забирает боль</p></div></div>
-    <div class="card"><div class="ph"><img src="img/card2.webp" alt=""></div><div class="t" style="left:3.2rem"><p class="h3">Только для вас</p><p class="lead" style="width:25.4rem">Сома запоминает обе руки того, кто коснулся её первым. В&nbsp;чужих руках она не&nbsp;работает</p></div></div>
+    <div class="card"><div class="ph"><img src="img/card1.webp" alt=""></div><div class="t" style="left:2.7rem;top:3.3rem"><p class="h3">Впитывает боль</p><p class="lead" style="width:34.9rem">Soma сама находит самое острое переживание и&nbsp;забирает боль</p></div></div>
+    <div class="card"><div class="ph"><img src="img/card2.webp" alt=""></div><div class="t" style="left:3.2rem"><p class="h3">Только для вас</p><p class="lead" style="width:25.4rem">Soma запоминает обе руки того, кто коснулся её первым. В&nbsp;чужих руках она не&nbsp;работает</p></div></div>
     <div class="card"><div class="ph"><img src="img/card3.webp" alt=""></div><div class="t" style="left:2.99rem"><p class="h3">Можно остановить</p><p class="lead" style="width:31rem">Остановиться можно в&nbsp;любой момент: достаточно разжать ладонь</p></div></div>
   </div>
 </section>
@@ -578,7 +578,7 @@ body{font-size:1.7rem;line-height:2.4rem}
     <p class="h2" id="relA">События, которые давно остались в&nbsp;прошлом, но&nbsp;всё ещё отзываются в&nbsp;настоящем.</p>
   </div>
   <p class="ache-h h1" id="acheH">Ведь иногда хочется,<br>чтобы не&nbsp;болело</p>
-  <div class="ache-p" id="acheP"><img decoding="async" class="media" src="img/hands.webp" alt="Сома в ладонях"></div>
+  <div class="ache-p" id="acheP"><img decoding="async" class="media" src="img/hands.webp" alt="Soma в ладонях"></div>
   <div class="rel-v" id="relV"><video class="media" data-src="video/macro" poster="img/poster-macro.webp" muted playsinline loop preload="none"></video></div>
 </section>
 
@@ -587,7 +587,7 @@ body{font-size:1.7rem;line-height:2.4rem}
   <div class="how-t" id="howT">
     <div id="s1">
       <p class="lbl lead">Как работает</p>
-      <div class="stm h2" id="w1"><span>Сома</span><span>сама</span><span>находит</span><span class="pill"><span class="pl">самое острое переживание</span>.</span><span>На короткое</span><span>время</span><span>боль</span><span>может</span><span class="pl">усилиться</span></div>
+      <div class="stm h2" id="w1"><span>Soma</span><span>сама</span><span>находит</span><span class="pill"><span class="pl">самое острое переживание</span>.</span><span>На короткое</span><span>время</span><span>боль</span><span>может</span><span class="pl">усилиться</span></div>
       <p class="s1sub lead">Не нужно вспоминать детали, объяснять, что вы чувствуете, или выбирать, с&nbsp;чего начать.</p>
     </div>
     <div id="s2">
@@ -603,20 +603,20 @@ body{font-size:1.7rem;line-height:2.4rem}
   <div class="st-bg" data-c="1" style="opacity:0;background:linear-gradient(152.86deg,#a7cdf8 7.14%,#6b97ea 78.57%)"></div>
   <div class="st-bg" data-c="2" style="background:linear-gradient(152.86deg,#788aee 7.14%,#4a66e6 78.57%)"></div>
   <div class="st-w" id="stW"></div>
-  <p class="st-txt lead" id="stTxt">Сома меняет оттенок по мере привязки к&nbsp;вашим рукам. Твёрдость и&nbsp;мутность показывают только одно: сеанс закончен</p>
+  <p class="st-txt lead" id="stTxt">Soma меняет оттенок по мере привязки к&nbsp;вашим рукам. Твёрдость и&nbsp;мутность показывают только одно: сеанс закончен</p>
   <div class="sws" id="sws" role="radiogroup" aria-label="Цвет привязки">
     <button class="sw" role="radio" aria-checked="false" aria-label="Бесцветная" data-c="0" style="background:#fff"></button>
     <button class="sw" role="radio" aria-checked="false" aria-label="Голубая" data-c="1" style="background:#99c7f7"></button>
     <button class="sw on" role="radio" aria-checked="true" aria-label="Синяя" data-c="2" style="background:#4261f4"></button>
   </div>
-  <div class="stone" id="stoneEl"><div id="lev" style="width:100%;height:100%"><img decoding="async" id="stoneImg" src="img/stone.webp" alt="Сома" loading="lazy"></div></div>
-  <div class="card cyc" id="cyc"><div class="ph"><img src="img/card3.webp" alt=""></div><div class="t" style="left:1.9rem"><p class="h3">Годовой цикл</p><p class="lead" style="width:34.4rem;margin-top:4rem">В&nbsp;годовщину первого прикосновения Сома снова становится прозрачной, но&nbsp;сохраняет свой оттенок.</p></div></div>
+  <div class="stone" id="stoneEl"><div id="lev" style="width:100%;height:100%"><img decoding="async" id="stoneImg" src="img/stone.webp" alt="Soma" loading="lazy"></div></div>
+  <div class="card cyc" id="cyc"><div class="ph"><img src="img/card3.webp" alt=""></div><div class="t" style="left:1.9rem"><p class="h3">Годовой цикл</p><p class="lead" style="width:34.4rem;margin-top:4rem">В&nbsp;годовщину первого прикосновения Soma снова становится прозрачной, но&nbsp;сохраняет свой оттенок.</p></div></div>
 </section>
 
 <section id="app" class="scene" data-head="light">
   <p class="app-l lead" id="appL">В приложении видно состояние камня и&nbsp;сколько дней осталось до&nbsp;годовщины первого прикосновения.</p>
   <p class="app-r" id="appR">Только самое нужное. Приложение не&nbsp;знает ни&nbsp;ваших воспоминаний, ни&nbsp;ваших переживаний.</p>
-  <div class="phone" id="phone"><img decoding="async" src="img/phone.webp" loading="lazy" alt="Приложение «Ваша Сома» в телефоне"><div class="screen" id="screen"><iframe id="appF" title="Прототип приложения «Ваша Сома»" loading="lazy"></iframe></div></div>
+  <div class="phone" id="phone"><img decoding="async" src="img/phone.webp" loading="lazy" alt="Приложение «Ваша Soma» в телефоне"><div class="screen" id="screen"><iframe id="appF" title="Прототип приложения «Ваша Soma»" loading="lazy"></iframe></div></div>
   <div class="stk" id="stk1" style="left:84.6rem;top:30.4rem"><p class="cap">Состояние</p><b>Отдыхает</b></div>
   <div class="stk" id="stk2" style="left:35.4rem;top:66.4rem"><p class="cap">До годовщины первого прикосновения</p><p style="display:flex;gap:.6rem;align-items:baseline"><b>3</b><span class="cap">дня</span></p><div class="bar"><i></i></div></div>
 </section>
@@ -649,16 +649,16 @@ body{font-size:1.7rem;line-height:2.4rem}
       <button class="th" aria-label="Фото 4"><img decoding="async" loading="lazy" src="img/th-touch.webp" alt=""></button>
     </div>
     <div class="stage" id="stage">
-      <div class="sl on"><img decoding="async" class="gst" src="img/stone.webp" alt="Сома" loading="lazy"></div>
-      <div class="sl"><img decoding="async" src="img/hands.webp" alt="Сома в ладонях" loading="lazy"></div>
-      <div class="sl"><img decoding="async" src="img/closeup.webp" alt="Поверхность Сомы крупно" loading="lazy"></div>
-      <div class="sl"><img decoding="async" src="img/touch.webp" alt="Касание Сомы" loading="lazy"></div>
+      <div class="sl on"><img decoding="async" class="gst" src="img/stone.webp" alt="Soma" loading="lazy"></div>
+      <div class="sl"><img decoding="async" src="img/hands.webp" alt="Soma в ладонях" loading="lazy"></div>
+      <div class="sl"><img decoding="async" src="img/closeup.webp" alt="Поверхность Soma крупно" loading="lazy"></div>
+      <div class="sl"><img decoding="async" src="img/touch.webp" alt="Касание Soma" loading="lazy"></div>
     </div>
   </div>
   <div class="pinfo">
-    <p class="ttl pa">Ваша Сома</p>
+    <p class="ttl pa">Ваша Soma</p>
     <p class="pr h3 pa">180 000 ₽</p>
-    <p class="d1 pa"><b>Сома</b> сама находит самое острое переживание, пока лежит в&nbsp;ладони, и&nbsp;забирает боль.</p>
+    <p class="d1 pa"><b>Soma</b> сама находит самое острое переживание, пока лежит в&nbsp;ладони, и&nbsp;забирает боль.</p>
     <p class="d2 pa">Чтобы сохранить воспоминание, отпустите камень, как только он станет твёрдым и&nbsp;мутным.</p>
     <div class="pa">
       <div class="sizes" id="sizes" role="radiogroup" aria-label="Размер"><span class="szi" id="szi"></span><button class="sz" role="radio" data-s="S">S</button><button class="sz on" role="radio" aria-checked="true" data-s="M">M</button><button class="sz" role="radio" data-s="L">L</button></div>
@@ -671,9 +671,9 @@ body{font-size:1.7rem;line-height:2.4rem}
     <div class="cph" id="cph"><img decoding="async" id="cphA" alt=""><img decoding="async" id="cphB" alt="" style="opacity:0"></div>
   </div>
   <footer class="foot" id="foot">
-    <nav class="fnav cap" id="fnav"><a href="#about">О Соме</a><a href="#how">Как работает</a><a href="#how">Когда отпустить</a><a href="#faq">Вопросы</a><a href="#product">Заказ</a></nav>
+    <nav class="fnav cap" id="fnav"><a href="#about">О Soma</a><a href="#how">Как работает</a><a href="#how">Когда отпустить</a><a href="#faq">Вопросы</a><a href="#product">Заказ</a></nav>
     <div class="letters" id="fLet"><video class="media" data-src="video/macro" poster="img/poster-macro.webp" muted playsinline loop preload="none"></video></div>
-    <div class="fbot" id="fbot"><a class="dl" href="docs/soma-instrukciya.pdf" download>Скачать инструкцию ↗</a><span class="cap">© 2026 Сома</span><a class="dl2 cap" href="docs/soma-karta-smyagcheniya.pdf" download>Скачать карту смягчения ↗</a></div>
+    <div class="fbot" id="fbot"><a class="dl" href="docs/soma-instrukciya.pdf" download>Скачать инструкцию ↗</a><span class="cap">© 2026 Soma</span><a class="dl2 cap" href="docs/soma-karta-smyagcheniya.pdf" download>Скачать карту смягчения ↗</a></div>
   </footer>
 </section>
 </main>
@@ -686,7 +686,7 @@ body{font-size:1.7rem;line-height:2.4rem}
 </dialog>
 <dialog class="dlg" id="dlgOrder" aria-labelledby="doT">
   <p class="h3" id="doT">Спасибо!</p>
-  <p class="lead" id="ordTxt">Ваша Сома, размер M, 180&nbsp;000&nbsp;₽</p>
+  <p class="lead" id="ordTxt">Ваша Soma, размер M, 180&nbsp;000&nbsp;₽</p>
   <div class="dbtns"><a class="btn" href="docs/soma-instrukciya.pdf" download><span>Скачать инструкцию</span><span class="arr" aria-hidden="true">↓</span></a><button class="lnk" type="button" data-close>Закрыть</button></div>
 </dialog>
 
@@ -695,23 +695,23 @@ body{font-size:1.7rem;line-height:2.4rem}
 const HD=[];
 /* данные */
 const RV=[
- ['anna','А','«Я держала Сому, пока не ушла обида на отца. Наш последний разговор я помню весь, только больше не плачу. Камень затвердел, и я его отложила»','Анна, 27 лет','Сома M, голубая'],
- ['mark','М','','Марк, 34 года','Сома L, бесцветная'],
- ['ilya','И','«Боялся, что забуду её лицо. Лицо осталось, и улыбка тоже. Ушло только чувство, что я опоздал»','Илья, 41 год','Сома L, синяя'],
- ['vera','В','«Пять лет носила в себе ошибку на работе. Хватило одного вечера с Сомой. Теперь это просто история, которую я могу рассказать»','Вера, 30 лет','Сома S, голубая'],
- ['darya','Д','«Думала, что после расставания не смогу слушать нашу музыку. Слушаю»','Дарья, 25 лет','Сома S, бесцветная']];
+ ['anna','А','«Я держала Soma, пока не ушла обида на отца. Наш последний разговор я помню весь, только больше не плачу. Камень затвердел, и я его отложила»','Анна, 27 лет','Soma M, голубая'],
+ ['mark','М','','Марк, 34 года','Soma L, бесцветная'],
+ ['ilya','И','«Боялся, что забуду её лицо. Лицо осталось, и улыбка тоже. Ушло только чувство, что я опоздал»','Илья, 41 год','Soma L, синяя'],
+ ['vera','В','«Пять лет носила в себе ошибку на работе. Хватило одного вечера с Soma. Теперь это просто история, которую я могу рассказать»','Вера, 30 лет','Soma S, голубая'],
+ ['darya','Д','«Думала, что после расставания не смогу слушать нашу музыку. Слушаю»','Дарья, 25 лет','Soma S, бесцветная']];
 const AVA={anna:1,mark:1,ilya:1,vera:1};
 const FAQ=[
- ['Можно ли выбрать, какую боль заберёт Сома?','Нет. Камень самостоятельно находит самое острое переживание.'],
- ['Нужно ли специально вспоминать событие?','Нет. Сома сама находит самое острое переживание, пока лежит в ладони. Не нужно возвращаться к деталям, объяснять, что вы чувствуете, или выбирать, с чего начать.'],
+ ['Можно ли выбрать, какую боль заберёт Soma?','Нет. Камень самостоятельно находит самое острое переживание.'],
+ ['Нужно ли специально вспоминать событие?','Нет. Soma сама находит самое острое переживание, пока лежит в ладони. Не нужно возвращаться к деталям, объяснять, что вы чувствуете, или выбирать, с чего начать.'],
  ['Можно ли вернуть поглощённую боль?','Нет. Процесс необратим.'],
  ['Можно ли вернуть утраченную часть воспоминания?','Нет. Утраченную часть воспоминания вернуть нельзя.'],
  ['Что произойдёт, если держать затвердевший камень?','Вместе с болью может исчезнуть часть самого воспоминания. Восстановить её невозможно.'],
- ['Подойдёт ли чужая Сома?','Нет. Сома запоминает обе руки того, кто коснулся её первым.'],
+ ['Подойдёт ли чужая Soma?','Нет. Soma запоминает обе руки того, кто коснулся её первым.'],
  ['Как часто можно использовать камень?','После полного восстановления мягкости камня.'],
- ['Нужно ли заряжать камень?','Нет. Сома восстанавливается самостоятельно.'],
- ['Заменяет ли Сома психотерапию?','Нет. Сома не заменяет профессиональную помощь.']];
-const CH=[['Материал','Матовая оболочка<br>гелевое ядро','material'],['Размеры','S · M · L','sizes'],['Цвет','Оттенок меняется по мере привязки.<br>Твёрдость и мутность — конец сеанса','color'],['Привязка','Обе ваши руки<br>навсегда','bind'],['В комплекте','Сома, инструкция<br>карта смягчения','kit']];
+ ['Нужно ли заряжать камень?','Нет. Soma восстанавливается самостоятельно.'],
+ ['Заменяет ли Soma психотерапию?','Нет. Soma не заменяет профессиональную помощь.']];
+const CH=[['Материал','Матовая оболочка<br>гелевое ядро','material'],['Размеры','S · M · L','sizes'],['Цвет','Оттенок меняется по мере привязки.<br>Твёрдость и мутность — конец сеанса','color'],['Привязка','Обе ваши руки<br>навсегда','bind'],['В комплекте','Soma, инструкция<br>карта смягчения','kit']];
 const HINT={S:'S — ладонь до 8 см',M:'M — ладонь 8–9,5 см',L:'L — ладонь от 9,5 см'};
 const FILT=['saturate(0) brightness(1.1) contrast(.92)','hue-rotate(-14deg) saturate(.55) brightness(1.08)','saturate(1.05)'];
 
@@ -746,7 +746,7 @@ $$('[data-dlg]').forEach(b=>b.addEventListener('click',()=>dlgOpen($('#'+b.datas
  const at=e=>{const r=bb.getBoundingClientRect();bb.style.setProperty('--px',(e.clientX-r.left)/r.width*100+'%');bb.style.setProperty('--py',(e.clientY-r.top)/r.height*100+'%')};
  bb.addEventListener('pointermove',at);bb.addEventListener('pointerdown',e=>{at(e);bb.classList.add('press')});
  ['pointerup','pointerleave','pointercancel'].forEach(t=>bb.addEventListener(t,up))}
-$('#buy').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();$('#ordTxt').textContent='Ваша Сома, размер '+$('.sz.on').dataset.s+', 180\u00a0000\u00a0₽';dlgOpen($('#dlgOrder'))});
+$('#buy').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();$('#ordTxt').textContent='Ваша Soma, размер '+$('.sz.on').dataset.s+', 180\u00a0000\u00a0₽';dlgOpen($('#dlgOrder'))});
 
 /* размеры */
 const szs=$$('.sz');
@@ -776,7 +776,7 @@ setInterval(vtick,250);addEventListener('scroll',()=>requestAnimationFrame(vtick
 /* буквы-«барабан» при наведении (как в меню crz.studio) */
 function roll(el){const t=el.textContent;if(!el.closest('[aria-hidden]')&&!el.getAttribute('aria-label'))el.setAttribute('aria-label',t.trim());
  el.innerHTML='<span class="roll" aria-hidden="true">'+[...t].map((ch,i)=>{const c=ch===' '?'\u00a0':ch;return`<span class="c"><i style="--i:${i}" data-l="${c}">${c}</i></span>`}).join('')+'</span>'}
-// буквы-барабан при наведении убраны 22 дек (фидбэк: «что он рассказывает про Сому?»)
+// буквы-барабан при наведении убраны 22 дек (фидбэк: «что он рассказывает про Soma?»)
 /* разбивка текста на слова для проявления из размытия */
 function words(el){const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/([ \t\n]+)/);if(parts.length<2&&!c.textContent.trim())return;const f=document.createDocumentFragment();
   parts.forEach(p=>{if(!p)return;if(/^[ \t\n]+$/.test(p))f.appendChild(document.createTextNode(' '));else{const w=document.createElement('span');w.className='w';w.textContent=p;f.appendChild(w);out.push(w)}});c.replaceWith(f)}
@@ -911,7 +911,7 @@ function start(){
    .to({},{duration:.4});
   HD.push([tl.scrollTrigger,p=>p<.53&&cur!=0]);}}
 
- /* --- 7 приложение «Ваша Сома» --- */
+ /* --- 7 приложение «Ваша Soma» --- */
  {const ph=$('#phone'),f=$('#appF');let loaded=0;
   const fit=()=>{const k=u(),th=innerHeight-128*k;return Math.min(1,th/(1083.45*k))};
   // при прокрутке приложение по очереди показывает «Готова», «Отдыхает», «Годовщина»
