@@ -54,6 +54,7 @@ p{margin:0}
 .logo .lg-d{opacity:0}
 .menu{position:absolute;left:50.4rem;top:2.6rem;display:flex;flex-direction:column;gap:.2rem}
 .menu a{line-height:2.4rem;transition:color .4s}
+.menu{transition:opacity .35s var(--e)}.menu.hide{opacity:0;pointer-events:none}
 @media(hover:hover){.menu a:hover{color:var(--mute)}.head.dark .menu a:hover{color:var(--line)}}
 #order{position:absolute;left:122.9rem;top:2.8rem}
 .head.dark .lg-l{opacity:0}.head.dark .lg-d{opacity:1}
@@ -1022,6 +1023,12 @@ function start(){
   if($('#foot').getBoundingClientRect().top<=52*u())dark=true;
   head.classList.toggle('dark',!!dark);head2.classList.toggle('dark',!!dark);
   const away=!mob&&$('#foot').getBoundingClientRect().top<innerHeight*.72;head.classList.toggle('away',away);head2.classList.toggle('away',away)}
+ /* пункты меню прячутся, пока под ними проходит крупный заголовок (22 дек, Карина: «попробуй, но если не понравится — верни») */
+ {const mn=$('#menu'),big=$$('.dsp,.h1,.stm');let hid=false;
+  const vis=e=>{for(let n=e;n&&n!==document.body;n=n.parentElement){const c=getComputedStyle(n);if(c.visibility==='hidden'||+c.opacity<.05||c.display==='none')return false}return true};
+  g.ticker.add(()=>{if(innerWidth<761)return;const m=mn.getBoundingClientRect();
+   const hit=big.some(e=>{const r=e.getBoundingClientRect();return r.bottom>m.top-8&&r.top<m.bottom+8&&r.right>m.left&&r.left<m.right&&vis(e)});
+   if(hit!==hid){hid=hit;mn.classList.toggle('hide',hit)}})}
  ST.addEventListener('refresh',headTheme);addEventListener('scroll',()=>requestAnimationFrame(()=>{headTheme();udUpd()}),{passive:true});
  /* стрелка: листаем вниз — показывает наверх, листаем вверх — показывает вниз */
  const ud=$('#updn'),stST=ST.getAll().find(x=>x.pin&&x.trigger.id==='stone');let lastY=scrollY,dir=1,acc=0;
