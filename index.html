@@ -36,6 +36,7 @@ p{margin:0}
 .btn{display:inline-flex;align-items:center;gap:1.6rem;height:4.8rem;padding:.4rem .4rem .4rem 2.4rem;border-radius:98rem;background:var(--blue);color:#fff;font-weight:700;white-space:nowrap;transition:background-color .3s,color .3s,scale .2s}
 .btn .arr{width:4rem;height:4rem;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:400;transition:background-color .3s,color .3s,transform .3s var(--e)}
 .btn:active{scale:.97}
+/* у всех фото и видео скруглены все четыре угла (22 дек, Карина) */
 /* «Оформить заказ» мягкая, как Soma: при нажатии под пальцем ямка, после отпускания поверхность пружинит. Текст не искажается — мнётся только подложка */
 #buy{position:relative;isolation:isolate;background:none!important;box-shadow:none}
 #buy::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.6) 50%,transparent 80%) -100% 0/50% 100% no-repeat,linear-gradient(90deg,#869dff 0%,#869dff 55%,#c6d1fb 100%);transition:scale 1s cubic-bezier(.3,2.1,.45,1),border-radius .6s}
@@ -93,7 +94,7 @@ p{margin:0}
 
 /* 1 первый экран */
 #hero{height:100vh;position:relative;overflow:hidden}
-.hero-media{position:absolute;left:-.8rem;top:-.8rem;width:145.3rem;height:calc(100vh - 16.7rem);border-radius:0 0 2rem 2rem;overflow:hidden;background:#e7e6ea}
+.hero-media{position:absolute;left:0;top:0;width:144rem;height:calc(100vh - 16.7rem);border-radius:2rem;overflow:hidden;background:#e7e6ea}
 .hero-desc{position:absolute;left:4.8rem;bottom:7.2rem;width:45.6rem}
 
 /* 2 карточки */
@@ -111,7 +112,7 @@ p{margin:0}
 .card.on .ph{clip-path:inset(0 0 0 0)}
 
 /* 3 отпустите */
-.rel-v{position:absolute;inset:0;overflow:hidden}
+.rel-v{position:absolute;inset:0;overflow:hidden;border-radius:2rem}
 .rel-g{position:absolute;left:27.6rem;width:88.8rem;top:calc(50% - 14.4rem);height:28.8rem;text-align:center}
 .rel-g .dsp{position:absolute;left:0;right:0;top:0}
 .rel-g .h2{position:absolute;left:0;right:0;top:19.2rem}
@@ -176,7 +177,7 @@ p{margin:0}
 
 /* 9 пауза */
 #pause{position:relative;overflow:hidden}
-#pause .pv{width:100%;aspect-ratio:1344/768;overflow:hidden}
+#pause .pv{width:100%;aspect-ratio:1344/768;overflow:hidden;border-radius:2rem}
 
 /* 10 FAQ */
 #faq{position:relative;background:var(--dark);color:#fff}
@@ -508,7 +509,7 @@ body{font-size:1.7rem;line-height:2.4rem}
 .bur{background:none;border:.1rem solid var(--ink)}
 .head.dark .bur{background:none;border-color:#fff}
 /* первый экран: фото до 704 из 848, текст и «Заказать» поверх фото */
-.hero-media{height:calc(100svh - 14.4rem);border-radius:0}
+.hero-media{height:calc(100svh - 14.4rem)}
 .hero-desc{top:calc(100svh - 42.8rem);bottom:auto;width:35.8rem}
 .hero-btn{display:inline-flex;position:absolute;left:1.6rem;top:calc(100svh - 35.6rem);z-index:2}
 /* «Когда отпустить»: текст белым поверх видео на весь экран */
@@ -516,7 +517,7 @@ body{font-size:1.7rem;line-height:2.4rem}
 #s2{position:relative;z-index:2;color:#fff;height:100svh;margin:4.8rem -1.6rem -100svh;padding:10.4rem 1.6rem 5.2rem;display:flex;flex-direction:column}
 #s2 .stm{margin-top:2.4rem}
 #s2 .s2sub{margin-top:auto}
-.how-v{height:100svh;margin:0 -1.6rem;border-radius:0}
+.how-v{height:100svh;margin:0 -1.6rem}
 /* приложение: стикеры у телефона */
 #app{position:relative}
 .app-l{font-size:2rem;line-height:2.8rem}
@@ -829,7 +830,7 @@ function start(){
   if(seen)intro.timeScale(1.6);
   intro.to('#pre',{yPercent:-100,duration:1.1})
    .to(hm,{top:464/984*H,duration:1,ease:'power3.out'},'-=.55')
-   .to(hm,{left:-8*k,top:-8*k,width:1453*k,height:H-167*k,borderTopLeftRadius:0,borderTopRightRadius:0,duration:1.5},'-=.15')
+   .to(hm,{left:0,top:0,width:1440*k,height:H-167*k,duration:1.5},'-=.15')
    .fromTo([$('.logo'),$('#heroDesc')],{y:16*k},{autoAlpha:1,y:0,duration:.8,stagger:.08,ease:'power2.out'},'+=.05')
    .to(order,{autoAlpha:1,duration:.8,ease:'power2.out'},'-=.6');
  }
@@ -864,7 +865,7 @@ function start(){
    .fromTo('#acheP',{y:()=>innerHeight},{y:0,duration:1,ease:reduce?E:'power1.inOut',immediateRender:true})
    .to('#acheH',{y:0,duration:.75,ease:reduce?E:'power1.inOut'},'<.25')
    // и растёт на всю ширину, как видео первого экрана, не заходя на текст
-   .fromTo('#acheP',{left:()=>(innerWidth-aw())/2,width:aw,height:()=>aw()*9/16,borderBottomLeftRadius:()=>20*u(),borderBottomRightRadius:()=>20*u()},{left:0,width:()=>innerWidth,height:()=>innerHeight-top(),borderBottomLeftRadius:0,borderBottomRightRadius:0,duration:1,ease:reduce?E:'power1.inOut'})
+   .fromTo('#acheP',{left:()=>(innerWidth-aw())/2,width:aw,height:()=>aw()*9/16,borderBottomLeftRadius:()=>20*u(),borderBottomRightRadius:()=>20*u()},{left:0,width:()=>innerWidth,height:()=>innerHeight-top(),duration:1,ease:reduce?E:'power1.inOut'})
    .to({},{duration:.4});}
 
  /* --- 5 «Как работает»: слова, смена текста, выезд видео --- */
@@ -882,7 +883,7 @@ function start(){
    .to({},{duration:.4})
    // видео выходит и раскрывается на весь экран
    .fromTo(hvid,{left:()=>447*u(),top:()=>innerHeight,width:()=>546*u(),height:()=>307*u(),borderRadius:()=>20*u()},{top:()=>innerHeight-347*u(),duration:.35,ease:reduce?E:'power2.out'})
-   .to(hvid,{left:0,top:0,width:()=>innerWidth,height:()=>innerHeight,borderRadius:0,duration:.75})
+   .to(hvid,{left:0,top:0,width:()=>innerWidth,height:()=>innerHeight,duration:.75})
    .to('#howT',{color:'#fff',duration:.4},'-=.45')
    .addLabel('full','-=.2')
    .to({},{duration:.6});
