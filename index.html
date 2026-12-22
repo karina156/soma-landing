@@ -706,15 +706,15 @@ const RV=[
  ['darya','Д','«Думала, что после расставания не смогу слушать нашу музыку. Слушаю»','Дарья, 25 лет','Soma S, бесцветная']];
 const AVA={anna:1,mark:1,ilya:1,vera:1};
 const FAQ=[
- ['Можно ли <em class="kw">выбрать</em>, какую <em class="kw">боль</em> заберёт Soma?','Нет. Камень самостоятельно находит самое острое переживание.'],
+ ['Можно ли выбрать, какую <em class="kw">боль</em> заберёт Soma?','Нет. Камень самостоятельно находит самое острое переживание.'],
  ['Нужно ли специально <em class="kw">вспоминать</em> событие?','Нет. Soma сама находит самое острое переживание, пока лежит в ладони. Не нужно возвращаться к деталям, объяснять, что вы чувствуете, или выбирать, с чего начать.'],
- ['Можно ли <em class="kw">вернуть</em> <em class="kw">поглощённую боль</em>?','Нет. Процесс необратим.'],
- ['Можно ли <em class="kw">вернуть</em> <em class="kw">утраченную часть воспоминания</em>?','Нет. Утраченную часть воспоминания вернуть нельзя.'],
+ ['Можно ли вернуть поглощённую <em class="kw">боль</em>?','Нет. Процесс необратим.'],
+ ['Можно ли вернуть утраченную часть <em class="kw">воспоминания</em>?','Нет. Утраченную часть воспоминания вернуть нельзя.'],
  ['Что произойдёт, если держать <em class="kw">затвердевший</em> камень?','Вместе с болью может исчезнуть часть самого воспоминания. Восстановить её невозможно.'],
  ['Подойдёт ли <em class="kw">чужая</em> Soma?','Нет. Soma запоминает обе руки того, кто коснулся её первым.'],
- ['<em class="kw">Как часто</em> можно использовать камень?','После полного восстановления мягкости камня.'],
+ ['Как <em class="kw">часто</em> можно использовать камень?','После полного восстановления мягкости камня.'],
  ['Нужно ли <em class="kw">заряжать</em> камень?','Нет. Soma восстанавливается самостоятельно.'],
- ['<em class="kw">Заменяет</em> ли Soma <em class="kw">психотерапию</em>?','Нет. Soma не заменяет профессиональную помощь.']];
+ ['Заменяет ли Soma <em class="kw">психотерапию</em>?','Нет. Soma не заменяет профессиональную помощь.']];
 const CH=[['Материал','Матовая оболочка<br>гелевое ядро','material'],['Размеры','S · M · L','sizes'],['Цвет','Оттенок меняется по мере привязки.<br>Твёрдость и мутность — конец сеанса','color'],['Привязка','Обе ваши руки<br>навсегда','bind'],['В комплекте','Soma, инструкция<br>карта смягчения','kit']];
 const HINT={S:'S — ладонь до 8 см',M:'M — ладонь 8–9,5 см',L:'L — ладонь от 9,5 см'};
 const FILT=['saturate(0) brightness(1.1) contrast(.92)','hue-rotate(-14deg) saturate(.55) brightness(1.08)','saturate(1.05)'];
@@ -785,6 +785,12 @@ function roll(el){const t=el.textContent;if(!el.closest('[aria-hidden]')&&!el.ge
 function words(el){const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/([ \t\n]+)/);if(parts.length<2&&!c.textContent.trim())return;const f=document.createDocumentFragment();
   parts.forEach(p=>{if(!p)return;if(/^[ \t\n]+$/.test(p))f.appendChild(document.createTextNode(' '));else{const w=document.createElement('span');w.className='w';w.textContent=p;f.appendChild(w);out.push(w)}});c.replaceWith(f)}
   else if(c.nodeType===1&&c.tagName!=='BR'){if(c.classList.contains('pl')){out.push(c)}else walk(c)}})};walk(el);return out}
+/* без висячих предлогов (22 дек, Карина): короткие предлоги, союзы и частицы приклеиваются неразрывным пробелом к следующему слову, «ли/же/бы» и тире — к предыдущему */
+{const SH='а|в|во|и|к|ко|с|со|у|о|об|от|до|из|за|на|по|не|ни|но|да|без|для|под|над|при|про|что|как|или|это|его|её|их|все|всё|вы|мы|я|он|она|они|ей|ему|чем|где|уже|раз|так|то|ли|бы|же|если|чтобы|когда';
+ const fwd=new RegExp('(^|[\\s\u00a0(«"—])('+SH+')\\s+(?=\\S)','gi'),back=/\s+(ли|же|бы|—)(?=[\s\u00a0,.?!»]|$)/gi;
+ const fix=t=>{let p;do{p=t;t=t.replace(fwd,(m,a,w)=>a+w+'\u00a0')}while(t!==p);return t.replace(back,'\u00a0$1')};
+ const walk=n=>{for(const c of n.childNodes){if(c.nodeType===3){const v=fix(c.nodeValue);if(v!==c.nodeValue)c.nodeValue=v}else if(c.nodeType===1&&!/^(SCRIPT|STYLE|SVG|IFRAME|VIDEO)$/i.test(c.tagName))walk(c)}};
+ walk(document.body)}
 ['#heroDesc','#relA','#rvH','#appL','#product .ttl','#s2 .s2sub'].forEach(q=>words($(q)));
 $$('.rw .n').forEach(words);
 
