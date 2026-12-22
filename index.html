@@ -36,6 +36,14 @@ p{margin:0}
 .btn{display:inline-flex;align-items:center;gap:1.6rem;height:4.8rem;padding:.4rem .4rem .4rem 2.4rem;border-radius:98rem;background:var(--blue);color:#fff;font-weight:700;white-space:nowrap;transition:background-color .3s,color .3s,scale .2s}
 .btn .arr{width:4rem;height:4rem;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:400;transition:background-color .3s,color .3s,transform .3s var(--e)}
 .btn:active{scale:.97}
+/* «Оформить заказ» мягкая, как Сома: при нажатии продавливается ямка, после отпускания кнопка пружинит и выправляется */
+#buy{position:relative;overflow:hidden;transition:background-color .3s,scale .9s cubic-bezier(.3,1.9,.45,1)}
+#buy::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--px,50%) var(--py,50%),rgba(8,14,70,.34),rgba(8,14,70,.12) 22%,transparent 48%);opacity:0;transition:opacity .9s var(--e)}
+#buy:active{scale:1}
+#buy>span{position:relative;z-index:1}
+#buy.press{scale:1.03 .88!important;transition:background-color .3s,scale .14s ease-out}
+#buy.press::after{opacity:1;transition:opacity .12s}
+@media(prefers-reduced-motion:reduce){#buy.press{scale:1!important}}
 @media(hover:hover){.btn:hover{background:#3550e0}.btn:hover .arr{transform:translateX(.3rem)}}
 
 /* шапка */
@@ -728,6 +736,9 @@ if(touch)$$('.card,.rv').forEach(el=>el.addEventListener('click',()=>el.classLis
 const dlgOpen=d=>{d.showModal();window.__lenis&&__lenis.stop()};
 $$('.dlg').forEach(d=>{d.addEventListener('close',()=>window.__lenis&&__lenis.start());d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})});
 $$('[data-dlg]').forEach(b=>b.addEventListener('click',()=>dlgOpen($('#'+b.dataset.dlg))));
+{const bb=$('#buy');const up=()=>bb.classList.remove('press');
+ bb.addEventListener('pointerdown',e=>{const r=bb.getBoundingClientRect();bb.style.setProperty('--px',(e.clientX-r.left)/r.width*100+'%');bb.style.setProperty('--py',(e.clientY-r.top)/r.height*100+'%');bb.classList.add('press')});
+ ['pointerup','pointerleave','pointercancel'].forEach(t=>bb.addEventListener(t,up))}
 $('#buy').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();$('#ordTxt').textContent='Ваша Сома, размер '+$('.sz.on').dataset.s+', 180\u00a0000\u00a0₽';dlgOpen($('#dlgOrder'))});
 
 /* размеры */
@@ -758,8 +769,7 @@ setInterval(vtick,250);addEventListener('scroll',()=>requestAnimationFrame(vtick
 /* буквы-«барабан» при наведении (как в меню crz.studio) */
 function roll(el){const t=el.textContent;if(!el.closest('[aria-hidden]')&&!el.getAttribute('aria-label'))el.setAttribute('aria-label',t.trim());
  el.innerHTML='<span class="roll" aria-hidden="true">'+[...t].map((ch,i)=>{const c=ch===' '?'\u00a0':ch;return`<span class="c"><i style="--i:${i}" data-l="${c}">${c}</i></span>`}).join('')+'</span>'}
-$$('.menu a,.fnav a').forEach(roll);
-$$('.btn .rl').forEach(r=>{r.setAttribute('aria-hidden','true');r.closest('.btn').setAttribute('aria-label',r.closest('.btn').textContent.replace('→','').trim());roll(r)});
+// буквы-барабан при наведении убраны 22 дек (фидбэк: «что он рассказывает про Сому?»)
 /* разбивка текста на слова для проявления из размытия */
 function words(el){const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/([ \t\n]+)/);if(parts.length<2&&!c.textContent.trim())return;const f=document.createDocumentFragment();
   parts.forEach(p=>{if(!p)return;if(/^[ \t\n]+$/.test(p))f.appendChild(document.createTextNode(' '));else{const w=document.createElement('span');w.className='w';w.textContent=p;f.appendChild(w);out.push(w)}});c.replaceWith(f)}
