@@ -37,15 +37,15 @@ p{margin:0}
 .btn .arr{width:4rem;height:4rem;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:400;transition:background-color .3s,color .3s,transform .3s var(--e)}
 .btn:active{scale:.97}
 /* «Оформить заказ» мягкая, как Сома: под курсором кнопка чуть продавливается, при нажатии ямка глубже, после отпускания поверхность пружинит. Текст не искажается — мнётся только подложка */
-#buy{position:relative;isolation:isolate;background:none!important}
-#buy::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:var(--blue);transition:scale 1s cubic-bezier(.3,2.1,.45,1),border-radius .6s}
+#buy{position:relative;isolation:isolate;background:none!important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#buy::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:radial-gradient(120% 90% at 30% -20%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),linear-gradient(180deg,var(--gl),var(--gl2));box-shadow:inset 0 .1rem .1rem rgba(255,255,255,.75),inset 0 -.1rem .15rem rgba(255,255,255,.35),inset 0 0 0 .1rem rgba(255,255,255,.22),inset 0 -.8rem 1.6rem -.8rem rgba(20,30,140,.35),0 .8rem 2rem -.8rem rgba(40,60,210,.5);-webkit-backdrop-filter:blur(1.4rem) saturate(180%);backdrop-filter:blur(1.4rem) saturate(180%);transition:scale 1s cubic-bezier(.3,2.1,.45,1),border-radius .6s}
 #buy::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 5.6rem 3.4rem at var(--px,50%) var(--py,50%),rgba(6,12,70,.5),rgba(6,12,70,.18) 55%,transparent 100%);opacity:0;transition:opacity .8s var(--e),scale 1s cubic-bezier(.3,2.1,.45,1)}
 #buy:active{scale:1}
 @media(hover:hover){#buy:hover::after{opacity:.55}}
 #buy.press::before{scale:1.025 .9;transition:scale .16s ease-out}
 #buy.press::after{opacity:1;scale:1.025 .9;transition:opacity .12s,scale .16s ease-out}
 @media(prefers-reduced-motion:reduce){#buy.press::before{scale:1}}
-@media(hover:hover){.btn:hover{background:#3550e0}.btn:hover .arr{transform:translateX(.3rem)}}
+@media(hover:hover){.btn:hover .arr{transform:translateX(.3rem)}}
 
 /* шапка */
 .head{position:fixed;inset:0 0 auto;height:10.4rem;z-index:50;pointer-events:none}
@@ -77,6 +77,14 @@ p{margin:0}
 .updn svg{width:2rem;height:2rem;transition:transform .5s var(--e)}
 .updn.dn svg{transform:rotate(180deg)}
 .updn.dark{background:#fff;color:var(--blue)}
+/* liquid glass на всех кнопках (22 дек, просьба Карины): синее стекло — полупрозрачная заливка размывает то, что под кнопкой, сверху блик, по краю тонкий световой ободок. Надпись белая на насыщенном синем, читается и на белом, и над фото */
+.btn,.updn{--gl:rgba(66,97,244,.78);--gl2:rgba(52,80,232,.9);background:radial-gradient(120% 90% at 30% -20%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),linear-gradient(180deg,var(--gl),var(--gl2));
+ -webkit-backdrop-filter:blur(1.4rem) saturate(180%);backdrop-filter:blur(1.4rem) saturate(180%);
+ box-shadow:inset 0 .1rem .1rem rgba(255,255,255,.75),inset 0 -.1rem .15rem rgba(255,255,255,.35),inset 0 0 0 .1rem rgba(255,255,255,.22),inset 0 -.8rem 1.6rem -.8rem rgba(20,30,140,.35),0 .8rem 2rem -.8rem rgba(40,60,210,.5)}
+.btn .arr{background:radial-gradient(100% 80% at 35% 0%,#fff,rgba(255,255,255,.82) 70%);box-shadow:inset 0 -.1rem .2rem rgba(66,97,244,.25),0 .2rem .6rem rgba(20,30,140,.25)}
+@media(hover:hover){.btn:hover,.updn:hover{--gl:rgba(80,110,250,.82);--gl2:rgba(48,74,226,.94)}}
+.head2.dark #order,.updn.dark{--gl:rgba(255,255,255,.62);--gl2:rgba(255,255,255,.78);box-shadow:inset 0 .1rem .1rem #fff,inset 0 0 0 .1rem rgba(255,255,255,.5),inset 0 -.8rem 1.6rem -.8rem rgba(66,97,244,.18),0 .8rem 2rem -.8rem rgba(0,0,0,.35)}
+.head2.dark #order .arr{background:linear-gradient(180deg,#5a77f6,var(--blue))}
 @media(hover:hover){.updn:hover{scale:1.06}}
 @media(hover:hover){.head2.dark #order:hover{background:#e8e8ed}}
 
