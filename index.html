@@ -38,13 +38,12 @@ p{margin:0}
 .btn:active{scale:.97}
 /* «Оформить заказ» мягкая, как Сома: при нажатии под пальцем ямка, после отпускания поверхность пружинит. Текст не искажается — мнётся только подложка */
 #buy{position:relative;isolation:isolate;background:none!important;box-shadow:none}
-#buy::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:linear-gradient(90deg,var(--gb) 2%,rgba(255,255,255,.6) 163%);box-shadow:inset .1rem .1rem .1rem rgba(255,255,255,.85),inset -.1rem -.1rem .1rem rgba(255,255,255,.45),inset .3rem .4rem .8rem -.3rem rgba(255,255,255,.55),inset -.3rem -.4rem .8rem -.3rem rgba(40,60,200,.18);transition:scale 1s cubic-bezier(.3,2.1,.45,1),border-radius .6s}
+#buy::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.6) 50%,transparent 80%) -100% 0/50% 100% no-repeat,linear-gradient(90deg,var(--gb) 2%,rgba(255,255,255,.6) 163%);box-shadow:inset .1rem .1rem .1rem rgba(255,255,255,.85),inset -.1rem -.1rem .1rem rgba(255,255,255,.45),inset .3rem .4rem .8rem -.3rem rgba(255,255,255,.55),inset -.3rem -.4rem .8rem -.3rem rgba(40,60,200,.18);transition:scale 1s cubic-bezier(.3,2.1,.45,1),border-radius .6s}
 #buy::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 5.6rem 3.4rem at var(--px,50%) var(--py,50%),rgba(6,12,70,.5),rgba(6,12,70,.18) 55%,transparent 100%);opacity:0;transition:opacity .8s var(--e),scale 1s cubic-bezier(.3,2.1,.45,1)}
 #buy:active{scale:1}
 #buy.press::before{scale:1.025 .9;transition:scale .16s ease-out}
 #buy.press::after{opacity:1;scale:1.025 .9;transition:opacity .12s,scale .16s ease-out}
 @media(prefers-reduced-motion:reduce){#buy.press::before{scale:1}}
-@media(hover:hover){.btn:hover .arr{transform:translateX(.3rem)}}
 
 /* шапка */
 .head{position:fixed;inset:0 0 auto;height:10.4rem;z-index:50;pointer-events:none}
@@ -76,12 +75,14 @@ p{margin:0}
 .updn svg{width:2rem;height:2rem;transition:transform .5s var(--e)}
 .updn.dn svg{transform:rotate(180deg)}
 .updn.dark{background:#fff;color:var(--blue)}
-/* кнопка по Figma 627:2887 «Кнопка · Сома (единая)» (22 дек): заливка — линейный градиент #5376F5 → белый с прозрачностью 60 %, эффект Glass (преломление .45, глубина 12, свет 294°) без размытия; кружок со стрелкой белый, стрелка #6D88E9. Одинаковая везде, в том числе над тёмными экранами */
-.btn,.updn{--gb:rgba(83,118,245,.6);background:linear-gradient(90deg,var(--gb) 2%,rgba(255,255,255,.6) 163%);color:#fff;
+/* кнопка по Figma 627:2887 «Кнопка · Сома (единая)» (22 дек): заливка — линейный градиент #5376F5 → белый с прозрачностью 60 %, эффект Glass (преломление .45, глубина 12, свет 294°) без размытия; кружок со стрелкой белый, стрелка #6D88E9. Одинаковая везде, в том числе над тёмными экранами. 22 дек: по её просьбе чуть темнее (синий .85), при наведении вместо сдвига стрелки и смены цвета по кнопке один раз пробегает блик */
+.btn,.updn{--gb:rgba(66,97,240,.85);background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.6) 50%,transparent 80%) -100% 0/50% 100% no-repeat,linear-gradient(90deg,var(--gb) 2%,rgba(255,255,255,.6) 163%);color:#fff;
  box-shadow:inset .1rem .1rem .1rem rgba(255,255,255,.85),inset -.1rem -.1rem .1rem rgba(255,255,255,.45),inset .3rem .4rem .8rem -.3rem rgba(255,255,255,.55),inset -.3rem -.4rem .8rem -.3rem rgba(40,60,200,.18)}
 .btn .arr,.head2.dark #order .arr{background:#fff;color:#6d88e9}
-@media(hover:hover){.btn:hover,.updn:hover{--gb:rgba(83,118,245,.75)}}
-.head2.dark #order,.updn.dark{background:linear-gradient(90deg,var(--gb) 2%,rgba(255,255,255,.6) 163%);color:#fff}
+@keyframes sheen{from{background-position:-100% 0,0 0}to{background-position:200% 0,0 0}}
+@media(hover:hover){.btn:not(#buy):hover,.updn:hover,#buy:hover::before{animation:sheen .9s cubic-bezier(.4,0,.2,1)}}
+@media(prefers-reduced-motion:reduce){.btn,.updn,#buy::before{animation:none!important}}
+.head2.dark #order,.updn.dark{background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.6) 50%,transparent 80%) -100% 0/50% 100% no-repeat,linear-gradient(90deg,var(--gb) 2%,rgba(255,255,255,.6) 163%);color:#fff}
 @media(hover:hover){.updn:hover{scale:1.06}}
 @media(hover:hover){.head2.dark #order:hover{background:#e8e8ed}}
 
