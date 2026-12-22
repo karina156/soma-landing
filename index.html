@@ -36,14 +36,15 @@ p{margin:0}
 .btn{display:inline-flex;align-items:center;gap:1.6rem;height:4.8rem;padding:.4rem .4rem .4rem 2.4rem;border-radius:98rem;background:var(--blue);color:#fff;font-weight:700;white-space:nowrap;transition:background-color .3s,color .3s,scale .2s}
 .btn .arr{width:4rem;height:4rem;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:400;transition:background-color .3s,color .3s,transform .3s var(--e)}
 .btn:active{scale:.97}
-/* «Оформить заказ» мягкая, как Сома: при нажатии продавливается ямка, после отпускания кнопка пружинит и выправляется */
-#buy{position:relative;overflow:hidden;transition:background-color .3s,scale .9s cubic-bezier(.3,1.9,.45,1)}
-#buy::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--px,50%) var(--py,50%),rgba(8,14,70,.34),rgba(8,14,70,.12) 22%,transparent 48%);opacity:0;transition:opacity .9s var(--e)}
+/* «Оформить заказ» мягкая, как Сома: под курсором кнопка чуть продавливается, при нажатии ямка глубже, после отпускания поверхность пружинит. Текст не искажается — мнётся только подложка */
+#buy{position:relative;isolation:isolate;background:none!important}
+#buy::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:var(--blue);transition:scale 1s cubic-bezier(.3,2.1,.45,1),border-radius .6s}
+#buy::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 5.6rem 3.4rem at var(--px,50%) var(--py,50%),rgba(6,12,70,.5),rgba(6,12,70,.18) 55%,transparent 100%);opacity:0;transition:opacity .8s var(--e),scale 1s cubic-bezier(.3,2.1,.45,1)}
 #buy:active{scale:1}
-#buy>span{position:relative;z-index:1}
-#buy.press{scale:1.03 .88!important;transition:background-color .3s,scale .14s ease-out}
-#buy.press::after{opacity:1;transition:opacity .12s}
-@media(prefers-reduced-motion:reduce){#buy.press{scale:1!important}}
+@media(hover:hover){#buy:hover::after{opacity:.55}}
+#buy.press::before{scale:1.025 .9;transition:scale .16s ease-out}
+#buy.press::after{opacity:1;scale:1.025 .9;transition:opacity .12s,scale .16s ease-out}
+@media(prefers-reduced-motion:reduce){#buy.press::before{scale:1}}
 @media(hover:hover){.btn:hover{background:#3550e0}.btn:hover .arr{transform:translateX(.3rem)}}
 
 /* шапка */
@@ -737,7 +738,8 @@ const dlgOpen=d=>{d.showModal();window.__lenis&&__lenis.stop()};
 $$('.dlg').forEach(d=>{d.addEventListener('close',()=>window.__lenis&&__lenis.start());d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})});
 $$('[data-dlg]').forEach(b=>b.addEventListener('click',()=>dlgOpen($('#'+b.dataset.dlg))));
 {const bb=$('#buy');const up=()=>bb.classList.remove('press');
- bb.addEventListener('pointerdown',e=>{const r=bb.getBoundingClientRect();bb.style.setProperty('--px',(e.clientX-r.left)/r.width*100+'%');bb.style.setProperty('--py',(e.clientY-r.top)/r.height*100+'%');bb.classList.add('press')});
+ const at=e=>{const r=bb.getBoundingClientRect();bb.style.setProperty('--px',(e.clientX-r.left)/r.width*100+'%');bb.style.setProperty('--py',(e.clientY-r.top)/r.height*100+'%')};
+ bb.addEventListener('pointermove',at);bb.addEventListener('pointerdown',e=>{at(e);bb.classList.add('press')});
  ['pointerup','pointerleave','pointercancel'].forEach(t=>bb.addEventListener(t,up))}
 $('#buy').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();$('#ordTxt').textContent='Ваша Сома, размер '+$('.sz.on').dataset.s+', 180\u00a0000\u00a0₽';dlgOpen($('#dlgOrder'))});
 
