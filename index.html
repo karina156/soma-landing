@@ -119,7 +119,7 @@ p{margin:0}
 .rel-v{position:absolute;inset:0;overflow:hidden;border-radius:2rem}
 .rel-g{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
 .rel-g>p{grid-area:1/1;width:134.4rem}
-#relA{display:grid;place-items:center}#relA .rl{grid-area:1/1;white-space:nowrap}
+
 
 /* 4 ведь иногда */
 .ache-h{position:absolute;left:0;right:0;top:12rem;text-align:center}
@@ -336,7 +336,7 @@ body{font-size:1.6rem;line-height:2.4rem}
 #release{display:flex;flex-direction:column;padding-bottom:4rem}
 .rel-v{position:relative;inset:auto;order:-1;height:70svh}
 .rel-g{position:static;width:auto;height:auto;padding:6.4rem 1.6rem 4.8rem}
-.rel-g{display:block}.rel-g>p{width:auto;max-width:100%}#relA{display:block}#relA .rl{display:block}.rel-g .h2{margin-top:1.6rem}
+.rel-g{display:block}.rel-g>p{width:auto;max-width:100%}.rel-g .h2{margin-top:1.6rem}
 .ache-h{position:static;padding:2.4rem 1.6rem}
 .ache-p{position:relative;left:auto;top:auto;width:auto;height:auto;aspect-ratio:16/9;margin:0 1.6rem}
 /* как работает */
@@ -584,7 +584,6 @@ body{font-size:1.7rem;line-height:2.4rem}
 
 <section id="release" class="scene" data-head="light">
   <div class="rel-g" id="relG">
-    <p class="h1" id="relA" aria-label="События, которые давно остались в прошлом, но всё ещё отзываются в настоящем"><span class="rl">События, которые</span> <span class="rl">давно остались</span> <span class="rl">в&nbsp;прошлом,</span> <span class="rl">но&nbsp;всё ещё</span> <span class="rl">отзываются</span> <span class="rl">в&nbsp;настоящем</span></p>
     <p class="h2" id="relT">Отпустите</p>
   </div>
   <p class="ache-h h1" id="acheH">Ведь иногда хочется,<br>чтобы не&nbsp;болело</p>
@@ -854,25 +853,16 @@ function start(){
   g.fromTo(hv,{yPercent:0,scale:1},{yPercent:14,scale:1.08,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
   g.fromTo('#heroDesc .w',{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(10px)',stagger:.12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:()=>'+='+innerHeight*.5,scrub:true}});}
  const mm=g.matchMedia();
-  {const fit=()=>{const a=$('#relA'),ls=[...a.querySelectorAll('.rl')];a.style.fontSize=a.style.lineHeight='';const cs=getComputedStyle(a),r=parseFloat(cs.lineHeight)/parseFloat(cs.fontSize);
-   let f=parseFloat(cs.fontSize)/u();const room=a.clientWidth;const set=()=>{a.style.fontSize=f*u()+'px';a.style.lineHeight=f*r*u()+'px'};set();
-   while(Math.max(...ls.map(l=>l.scrollWidth))>room&&f>20){f-=1;set()}window.relFit=f};
-   fit();addEventListener('resize',fit);document.fonts.ready.then(()=>{fit();window.ScrollTrigger&&ScrollTrigger.refresh()})}
  if(!mob){
  /* --- 3 полноэкранное видео → «Отпустите» → на его месте «Ведь иногда хочется» → фото --- */
- {const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#release',start:'top top',end:'+=720%',pin:true,scrub:reduce?true:1.3,invalidateOnRefresh:true}});
+ {const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#release',start:'top top',end:'+=420%',pin:true,scrub:reduce?true:1.3,invalidateOnRefresh:true}});
   const mid=()=>innerHeight/2-88*u()-120*u();
   const aw=()=>Math.min(1344*u(),(innerHeight-352*u())*16/9),top=()=>328*u();
-  g.set(['#relA','#relT','#acheH'],{autoAlpha:0});g.set('#relA .rl',{autoAlpha:0});
+  g.set(['#relT','#acheH'],{autoAlpha:0});
   tl.to({},{duration:.6})
    .to('#relV',{autoAlpha:0,scale:1.04,duration:.8})
-   // фраза идёт по строкам: строка проявляется из размытия, растворяется, на её месте встаёт следующая
-   .set('#relA',{autoAlpha:1},'-=.2')
-   ;$$('#relA .rl').forEach((l,i)=>{tl.fromTo(l,{autoAlpha:0,filter:BL,y:()=>18*u()},{autoAlpha:1,filter:'blur(0px)',y:0,duration:.55,ease:'sine.inOut'},i?'+=.02':'<')
-     .to({},{duration:.2})
-     .to(l,{autoAlpha:0,filter:BL,y:()=>-14*u(),duration:.5,ease:'sine.inOut'})});
-   tl.to({},{duration:.2})
-   // потом на чистом белом экране — «Отпустите» размером фразы
+   .to({},{duration:.2})
+   // на чистом белом экране — «Отпустите»
    .fromTo('#relT',{autoAlpha:0,filter:BL,y:()=>12*u()},{autoAlpha:1,filter:'blur(0px)',y:0,duration:.5})
    .to({},{duration:.6})
    // «Отпустите» растворяется, и на том же месте встаёт следующий заголовок
