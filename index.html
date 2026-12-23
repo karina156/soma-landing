@@ -122,6 +122,7 @@ p{margin:0}
 
 
 /* 4 ведь иногда */
+.ache-w{display:contents}
 .ache-h{position:absolute;left:0;right:0;top:12rem;text-align:center}
 .ache-p{position:absolute;top:32.8rem;--aw:min(134.4rem,calc((100vh - 35.2rem) * 16 / 9));left:calc(50% - var(--aw) / 2);width:var(--aw);height:calc(var(--aw) * 9 / 16);border-radius:2rem;overflow:hidden}
 
@@ -323,8 +324,9 @@ body{font-size:1.6rem;line-height:2.4rem}
 .pre .letters{left:1.6rem;bottom:5.2rem;width:35.8rem}
 /* первый экран */
 #hero{height:100svh}
-.hero-media{left:0;top:0;width:100%;height:calc(100svh - 16rem)}
-.hero-desc{left:1.6rem;width:30rem;bottom:4rem}
+#hero{display:flex;flex-direction:column}
+.hero-media{position:relative;left:auto;top:auto;width:100%;height:auto;flex:1 1 auto;min-height:0}
+.hero-desc{position:static;width:auto;max-width:36rem;padding:2.4rem 1.6rem 4rem}
 /* карточки */
 #about{height:auto;padding:4rem 1.6rem}
 .cards{position:static;flex-direction:column;gap:1.6rem}
@@ -335,8 +337,9 @@ body{font-size:1.6rem;line-height:2.4rem}
 /* отпустите + ведь иногда */
 #release{display:flex;flex-direction:column;padding-bottom:4rem}
 .rel-v{position:relative;inset:auto;order:-1;height:70svh}
-.rel-g{position:static;width:auto;height:auto;padding:6.4rem 1.6rem 4.8rem}
-.rel-g{display:block}.rel-g>p{width:auto;max-width:100%}.rel-g .h2{margin-top:1.6rem}
+.rel-g{position:static;width:auto;height:auto;min-height:100svh;padding:6.4rem 1.6rem}
+.ache-w{display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding:6.4rem 0}
+.rel-g{display:grid;place-items:center}.rel-g>p{width:auto;max-width:100%}
 .ache-h{position:static;padding:2.4rem 1.6rem}
 .ache-p{position:relative;left:auto;top:auto;width:auto;height:auto;aspect-ratio:16/9;margin:0 1.6rem}
 /* как работает */
@@ -352,7 +355,7 @@ body{font-size:1.6rem;line-height:2.4rem}
 /* цвета и цикл */
 #stone{display:flex;flex-direction:column;padding:9.6rem 0 4rem;overflow:clip}
 .stone{order:-1}
-.stone{position:relative;left:auto;top:auto;margin:0 auto;width:30rem;height:22.1rem}
+.stone{position:relative;z-index:1;left:auto;top:auto;margin:0 auto;width:30rem;height:22.1rem}
 .st-txt{position:relative;left:auto;bottom:auto;width:auto;padding:3.2rem 1.6rem 0}
 .sws{position:relative;right:auto;bottom:auto;flex-direction:row;width:auto;padding:2.4rem 1.6rem 4rem}
 .cyc{position:relative;left:auto;top:auto;width:auto;height:auto;min-height:30rem;margin:0 1.6rem}
@@ -433,8 +436,7 @@ body{font-size:1.7rem;line-height:2.4rem}
 .letters{width:77rem;height:23.44rem}
 .pre .letters{left:3.2rem;bottom:7.8rem;width:77rem}
 /* первый экран */
-.hero-media{height:calc(100svh - 20.4rem)}
-.hero-desc{left:3.2rem;width:43.2rem;bottom:8rem}
+.hero-desc{max-width:49.6rem;padding:3.2rem 3.2rem 6.4rem}
 /* карточки: широкая «Можно остановить» и две рядом */
 #about{padding:4rem 3.2rem}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
@@ -446,8 +448,7 @@ body{font-size:1.7rem;line-height:2.4rem}
 .card .t .lead{margin-top:2.4rem}
 /* отпустите + ведь иногда */
 #release{padding-bottom:6.4rem}
-.rel-g{padding:12rem 9.6rem 9.6rem}
-.rel-g .h2{margin-top:2.4rem}
+.rel-g{padding:9.6rem}
 .ache-h{padding:4rem 3.2rem 6.4rem}
 .ache-p{margin:0 3.2rem}
 /* как работает */
@@ -469,7 +470,7 @@ body{font-size:1.7rem;line-height:2.4rem}
 .app-r{width:36rem;margin-top:4rem}
 .phone{width:38.37rem;height:79rem;margin-top:4rem}
 .screen{border-radius:3.9rem}
-.stk{display:flex;width:19.6rem;padding:1.6rem;gap:.8rem}
+.stk{display:none}
 .stk b{font-size:2.4rem;line-height:3.2rem}
 #stk1{left:auto!important;right:3.2rem;top:42rem!important}
 #stk2{left:3.2rem!important;top:86rem!important}
@@ -518,9 +519,8 @@ body{font-size:1.7rem;line-height:2.4rem}
 .bur{background:none;border:.1rem solid var(--ink)}
 .head.dark .bur{background:none;border-color:#fff}
 /* первый экран: фото до 704 из 848, текст и «Заказать» поверх фото */
-.hero-media{height:calc(100svh - 14.4rem)}
-.hero-desc{top:calc(100svh - 42.8rem);bottom:auto;width:35.8rem}
-.hero-btn{display:inline-flex;position:absolute;left:1.6rem;top:calc(100svh - 35.6rem);z-index:2}
+.hero-desc{max-width:none;padding:2.4rem 1.6rem 0}
+.hero-btn{display:inline-flex;position:relative;align-self:flex-start;margin:2.4rem 1.6rem 3.2rem;z-index:2}
 /* «Когда отпустить»: текст белым поверх видео на весь экран */
 #how{padding-bottom:0}
 #s2{position:relative;z-index:2;color:#fff;height:100svh;margin:4.8rem -1.6rem -100svh;padding:10.4rem 1.6rem 5.2rem;display:flex;flex-direction:column}
@@ -529,7 +529,7 @@ body{font-size:1.7rem;line-height:2.4rem}
 .how-v{height:100svh;margin:0 -1.6rem}
 /* приложение: стикеры у телефона */
 #app{position:relative}
-.stk{display:flex;width:17.5rem;padding:1.6rem;gap:.8rem;z-index:2}
+.stk{display:none}
 .stk b{font-size:2.2rem;line-height:2.8rem}
 .app-r{margin-top:8rem}
 #stk2{left:auto!important;right:.85rem;top:22.8rem!important}
@@ -561,7 +561,7 @@ body{font-size:1.7rem;line-height:2.4rem}
 
 <header class="head" id="head">
   <a class="logo" href="#hero" aria-label="Soma"><img decoding="async" class="lg-l" src="img/logo.svg" alt=""><img decoding="async" class="lg-d" src="img/logo-dark.svg" alt=""></a>
-  <nav class="menu" id="menu"><a href="#about">О Soma</a><a href="#how">Как работает</a><a href="#faq">Вопросы</a></nav>
+  <nav class="menu" id="menu"><a href="#about">Как работает Soma</a><a href="#how">Как работает</a><a href="#faq">Вопросы</a></nav>
   <button class="bur" id="bur" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
 <div class="head head2" id="head2"><a class="btn" id="order" href="#product"><span class="rl">Заказать</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a></div>
@@ -586,8 +586,8 @@ body{font-size:1.7rem;line-height:2.4rem}
   <div class="rel-g" id="relG">
     <p class="h2" id="relT">Отпустите</p>
   </div>
-  <p class="ache-h h1" id="acheH">Ведь иногда хочется,<br>чтобы не&nbsp;болело</p>
-  <div class="ache-p" id="acheP"><img decoding="async" class="media" src="img/hands.webp" alt="Soma в ладонях"></div>
+  <div class="ache-w"><p class="ache-h h1" id="acheH">Ведь иногда хочется,<br>чтобы не&nbsp;болело</p>
+  <div class="ache-p" id="acheP"><img decoding="async" class="media" src="img/hands.webp" alt="Soma в ладонях"></div></div>
   <div class="rel-v" id="relV"><video class="media" data-src="video/macro" poster="img/poster-macro.webp" muted playsinline loop preload="none"></video></div>
 </section>
 
@@ -681,7 +681,7 @@ body{font-size:1.7rem;line-height:2.4rem}
     <div class="cph" id="cph"><img decoding="async" id="cphA" alt=""><img decoding="async" id="cphB" alt="" style="opacity:0"></div>
   </div>
   <footer class="foot" id="foot">
-    <nav class="fnav cap" id="fnav"><a href="#about">О Soma</a><a href="#how">Как работает</a><a href="#how">Когда отпустить</a><a href="#faq">Вопросы</a><a href="#product">Заказ</a></nav>
+    <nav class="fnav cap" id="fnav"><a href="#about">Как работает Soma</a><a href="#how">Как работает</a><a href="#how">Когда отпустить</a><a href="#faq">Вопросы</a><a href="#product">Заказ</a></nav>
     <div class="letters" id="fLet"><video class="media" data-src="video/macro" poster="img/poster-macro.webp" muted playsinline loop preload="none"></video></div>
     <div class="fbot" id="fbot"><a class="dl cap" href="docs/soma-instrukciya.pdf" download>Скачать инструкцию ↗</a><span class="cap">© 2026 Soma</span><a class="dl2 cap" href="docs/soma-karta-smyagcheniya.pdf" download>Скачать карту смягчения ↗</a></div>
   </footer>
