@@ -119,6 +119,7 @@ p{margin:0}
 .rel-v{position:absolute;inset:0;overflow:hidden;border-radius:2rem}
 .rel-g{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
 .rel-g>p{grid-area:1/1;width:134.4rem}
+#relA{display:grid;place-items:center}#relA .rl{grid-area:1/1;white-space:nowrap}
 
 /* 4 ведь иногда */
 .ache-h{position:absolute;left:0;right:0;top:12rem;text-align:center}
@@ -149,12 +150,12 @@ p{margin:0}
 .cyc{position:absolute;left:86rem;top:calc(50% - 28rem);width:52.8rem}
 
 /* 7 приложение */
-.phone{position:absolute;left:43.26rem;top:16.1rem;width:57.58rem;height:108.35rem;transform-origin:50% 0;will-change:transform}
-.phone>img{width:100%;height:100%}
-.screen{position:absolute;left:10.32%;top:4.05%;width:79.27%;height:89.02%;border-radius:5.6rem;overflow:hidden;background:#fff}
+.phone{position:absolute;left:45.74rem;top:16.1rem;width:52.62rem;height:108.35rem;transform-origin:50% 0;will-change:transform;filter:drop-shadow(0 2.4rem 4rem rgba(38,54,125,.16))}
+.phone>img{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.screen{position:absolute;left:5.05%;top:1.854%;width:90.31%;height:95.67%;border-radius:5.34rem;overflow:hidden;background:#fff}
 .screen iframe{border:0;width:393px;height:852px;transform-origin:0 0;position:absolute;left:0;top:0}
 .app-l{position:absolute;left:4.8rem;top:23.4rem;width:38.6rem}
-.app-r{position:absolute;left:100.1rem;bottom:2.3rem;width:35rem;color:var(--mute);line-height:1.47}
+.app-r{position:absolute;left:100.1rem;bottom:2.3rem;width:38.6rem}
 .stk{position:absolute;width:24rem;padding:1.6rem 1.8rem;border-radius:2rem;background:var(--soft);display:flex;flex-direction:column;gap:.8rem;box-shadow:0 1rem 3rem rgba(29,29,31,.06)}
 .stk b{font-weight:500;font-size:3rem;line-height:4rem;color:var(--blue)}
 .stk .bar{height:.6rem;border-radius:.8rem;background:#fff;position:relative;overflow:hidden}
@@ -330,7 +331,7 @@ body{font-size:1.6rem;line-height:2.4rem}
 #release{display:flex;flex-direction:column;padding-bottom:4rem}
 .rel-v{position:relative;inset:auto;order:-1;height:70svh}
 .rel-g{position:static;width:auto;height:auto;padding:6.4rem 1.6rem 4.8rem}
-.rel-g{display:block}.rel-g>p{width:auto;max-width:100%}.rel-g .h2{margin-top:1.6rem}
+.rel-g{display:block}.rel-g>p{width:auto;max-width:100%}#relA{display:block}#relA .rl{display:block}.rel-g .h2{margin-top:1.6rem}
 .ache-h{position:static;padding:2.4rem 1.6rem}
 .ache-p{position:relative;left:auto;top:auto;width:auto;height:auto;aspect-ratio:16/9;margin:0 1.6rem}
 /* как работает */
@@ -355,8 +356,8 @@ body{font-size:1.6rem;line-height:2.4rem}
 #app{display:flex;flex-direction:column;padding:9.6rem 1.6rem 4rem}
 .app-l,.app-r{position:static;width:auto}
 .app-r{order:3;margin-top:2.4rem}
-.phone{position:relative;left:auto;top:auto;width:26rem;height:48.9rem;margin:3.2rem auto 0;order:2}
-.screen{opacity:1;border-radius:2.5rem}
+.phone{position:relative;left:auto;top:auto;width:23.75rem;height:48.9rem;margin:3.2rem auto 0;order:2}
+.screen{opacity:1;border-radius:2.41rem}
 .stk{display:none}
 /* отзывы */
 #reviews{height:auto;padding:9.6rem 0 4.8rem}
@@ -461,8 +462,8 @@ body{font-size:1.7rem;line-height:2.4rem}
 #app{position:relative;padding:13.6rem 3.2rem 6.4rem}
 .app-l{width:52rem}
 .app-r{width:36rem;margin-top:4rem}
-.phone{width:42rem;height:79rem;margin-top:4rem}
-.screen{border-radius:4rem}
+.phone{width:38.37rem;height:79rem;margin-top:4rem}
+.screen{border-radius:3.9rem}
 .stk{display:flex;width:19.6rem;padding:1.6rem;gap:.8rem}
 .stk b{font-size:2.4rem;line-height:3.2rem}
 #stk1{left:auto!important;right:3.2rem;top:42rem!important}
@@ -523,7 +524,6 @@ body{font-size:1.7rem;line-height:2.4rem}
 .how-v{height:100svh;margin:0 -1.6rem}
 /* приложение: стикеры у телефона */
 #app{position:relative}
-.app-l{font-size:2rem;line-height:2.8rem}
 .stk{display:flex;width:17.5rem;padding:1.6rem;gap:.8rem;z-index:2}
 .stk b{font-size:2.2rem;line-height:2.8rem}
 .app-r{margin-top:8rem}
@@ -579,7 +579,7 @@ body{font-size:1.7rem;line-height:2.4rem}
 
 <section id="release" class="scene" data-head="light">
   <div class="rel-g" id="relG">
-    <p class="dsp" id="relA">События, которые давно остались в&nbsp;прошлом, но&nbsp;всё ещё отзываются в&nbsp;настоящем.</p>
+    <p class="dsp" id="relA" aria-label="События, которые давно остались в прошлом, но всё ещё отзываются в настоящем."><span class="rl">События, которые</span> <span class="rl">давно остались</span> <span class="rl">в&nbsp;прошлом,</span> <span class="rl">но&nbsp;всё ещё</span> <span class="rl">отзываются</span> <span class="rl">в&nbsp;настоящем.</span></p>
     <p class="h2" id="relT">Отпустите</p>
   </div>
   <p class="ache-h h1" id="acheH">Ведь иногда хочется,<br>чтобы не&nbsp;болело</p>
@@ -621,8 +621,8 @@ body{font-size:1.7rem;line-height:2.4rem}
 <section id="app" class="scene" data-head="light">
   <!-- прежняя композиция с телефоном (23 дек, по просьбе Карины); в экране — прототип app/proto.html по Figma 301:1164. Блок с четырьмя карточками сохранён в landing-v4/cards-app-section.html -->
   <p class="app-l lead" id="appL">Приложение станет доступно после покупки Soma. Оно подскажет, когда камень готов к&nbsp;сеансу, когда пора разжать ладонь, сколько осталось отдыхать и&nbsp;сколько дней до&nbsp;годовщины первого прикосновения.</p>
-  <p class="app-r" id="appR">Только самое нужное. Приложение не&nbsp;знает ни&nbsp;ваших воспоминаний, ни&nbsp;ваших переживаний.</p>
-  <div class="phone" id="phone"><img decoding="async" src="img/phone.webp" loading="lazy" alt="Приложение «Ваша Soma» в телефоне"><div class="screen" id="screen"><iframe id="appF" title="Прототип приложения «Ваша Soma»" loading="lazy"></iframe></div></div>
+  <p class="app-r lead" id="appR">Только самое нужное. Приложение не&nbsp;знает ни&nbsp;ваших воспоминаний, ни&nbsp;ваших переживаний.</p>
+  <div class="phone" id="phone"><img decoding="async" src="img/phone-14.webp" loading="lazy" alt=""><div class="screen" id="screen"><iframe id="appF" title="Прототип приложения «Ваша Soma»" loading="lazy"></iframe></div></div>
   <div class="stk" id="stk1" style="left:84.6rem;top:30.4rem"><p class="cap">Состояние</p><b>Готова</b></div>
   <div class="stk" id="stk2" style="left:35.4rem;top:66.4rem"><p class="cap">До годовщины первого прикосновения</p><p style="display:flex;gap:.6rem;align-items:baseline"><b>3</b><span class="cap">дня</span></p><div class="bar"><i></i></div></div>
 </section>
@@ -798,7 +798,7 @@ function words(el){const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{if(
   const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;while(n=tw.nextNode())if(/\S\s+\S/.test(n.nodeValue.trim())||/\s\S/.test(n.nodeValue))last=n;
   if(!last)return;const v=last.nodeValue.replace(/\s+$/,''),k=v.search(/\s\S+$/);if(k<0)return;const tail=v.slice(k+1);if(tail.length>14)return;
   last.nodeValue=v.slice(0,k)+'\u00a0'+tail+last.nodeValue.slice(v.length)})}
-['#heroDesc','#relA','#appL','#rvH','#product .ttl','#s2 .s2sub'].forEach(q=>words($(q)));
+['#heroDesc','#appL','#rvH','#product .ttl','#s2 .s2sub'].forEach(q=>words($(q)));
 $$('.rw .n').forEach(words);
 
 /* живой 3D-камень: грузится, когда экран цветов близко */
@@ -857,24 +857,24 @@ function start(){
   g.fromTo(hv,{yPercent:0,scale:1},{yPercent:14,scale:1.08,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
   g.fromTo('#heroDesc .w',{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(10px)',stagger:.12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:()=>'+='+innerHeight*.5,scrub:true}});}
  const mm=g.matchMedia();
-  {const fit=()=>{const a=$('#relA');a.style.fontSize=a.style.lineHeight='';const m=innerWidth<=1100,r=m?1:.86;
-   let f=m?parseFloat(getComputedStyle(a).fontSize)/u():158;const room=m?1e9:innerHeight-200*u();a.style.fontSize=f*u()+'px';a.style.lineHeight=f*r*u()+'px';
-   while((a.offsetHeight>room||a.scrollWidth>a.clientWidth+1)&&f>(m?20:60)){f-=m?1:2;a.style.fontSize=f*u()+'px';a.style.lineHeight=f*r*u()+'px'}window.relFit=f};
+  {const fit=()=>{const a=$('#relA'),ls=[...a.querySelectorAll('.rl')];a.style.fontSize=a.style.lineHeight='';const m=innerWidth<=1100,r=m?1:.86;
+   let f=m?parseFloat(getComputedStyle(a).fontSize)/u():158;const room=a.clientWidth;const set=()=>{a.style.fontSize=f*u()+'px';a.style.lineHeight=f*r*u()+'px'};set();
+   while(Math.max(...ls.map(l=>l.scrollWidth))>room&&f>20){f-=1;set()}window.relFit=f};
    fit();addEventListener('resize',fit);document.fonts.ready.then(()=>{fit();window.ScrollTrigger&&ScrollTrigger.refresh()})}
  if(!mob){
  /* --- 3 полноэкранное видео → «Отпустите» → на его месте «Ведь иногда хочется» → фото --- */
- {const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#release',start:'top top',end:'+=560%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
+ {const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#release',start:'top top',end:'+=900%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
   const mid=()=>innerHeight/2-88*u()-120*u();
   const aw=()=>Math.min(1344*u(),(innerHeight-352*u())*16/9),top=()=>328*u();
-  g.set(['#relA','#relT','#acheH'],{autoAlpha:0});g.set('#relA .w',{opacity:0});
+  g.set(['#relA','#relT','#acheH'],{autoAlpha:0});g.set('#relA .rl',{autoAlpha:0});
   tl.to({},{duration:.6})
    .to('#relV',{autoAlpha:0,scale:1.04,duration:.8})
-   // сначала фраза крупно, как раньше «Отпустите»
+   // фраза идёт по строкам: строка проявляется из размытия, растворяется, на её месте встаёт следующая
    .set('#relA',{autoAlpha:1},'-=.2')
-   .fromTo('#relA .w',{opacity:0,filter:BL,y:()=>24*u()},{opacity:1,filter:'blur(0px)',y:0,duration:.6,stagger:.05},'<')
-   .to({},{duration:.6})
-   .to('#relA .w',{opacity:0,filter:BL,y:()=>-16*u(),duration:.5,stagger:.02})
-   .to({},{duration:.25})
+   ;$$('#relA .rl').forEach((l,i)=>{tl.fromTo(l,{autoAlpha:0,filter:BL,y:()=>24*u()},{autoAlpha:1,filter:'blur(0px)',y:0,duration:.7,ease:'power2.out'},i?'+=.05':'<')
+     .to({},{duration:.35})
+     .to(l,{autoAlpha:0,filter:BL,y:()=>-20*u(),duration:.6,ease:'power2.in'})});
+   tl.to({},{duration:.2})
    // потом на чистом белом экране — «Отпустите» размером фразы
    .fromTo('#relT',{autoAlpha:0,filter:BL,y:()=>12*u()},{autoAlpha:1,filter:'blur(0px)',y:0,duration:.5})
    .to({},{duration:.6})
