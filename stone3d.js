@@ -193,6 +193,8 @@ function make(box, host, section, S) {
     const pre = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: U, vertexShader: VS, fragmentShader: 'void main(){gl_FragColor=vec4(0.);}', colorWrite: false }));
     pre.renderOrder = 0; pivot.add(pre);
     mesh = new THREE.Mesh(g, mat); mesh.renderOrder = 1; pivot.add(mesh);
+    // шейдеры собираются заранее, пока экран ещё далеко: при подходе камень появляется сразу, без подвисания
+    try { size(); R.compile(scene, cam); R.render(scene, cam); } catch (e) {}
     if (on && !raf) raf = requestAnimationFrame(frame);
   }).catch(() => {});
 }
