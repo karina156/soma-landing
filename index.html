@@ -117,9 +117,8 @@ p{margin:0}
 
 /* 3 отпустите */
 .rel-v{position:absolute;inset:0;overflow:hidden;border-radius:2rem}
-.rel-g{position:absolute;left:27.6rem;width:88.8rem;top:calc(50% - 14.4rem);height:28.8rem;text-align:center}
-.rel-g .dsp{position:absolute;left:0;right:0;top:0}
-.rel-g .h2{position:absolute;left:0;right:0;top:19.2rem}
+.rel-g{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.rel-g>p{grid-area:1/1;width:134.4rem}
 
 /* 4 ведь иногда */
 .ache-h{position:absolute;left:0;right:0;top:12rem;text-align:center}
@@ -331,7 +330,7 @@ body{font-size:1.6rem;line-height:2.4rem}
 #release{display:flex;flex-direction:column;padding-bottom:4rem}
 .rel-v{position:relative;inset:auto;order:-1;height:70svh}
 .rel-g{position:static;width:auto;height:auto;padding:6.4rem 1.6rem 4.8rem}
-.rel-g .dsp,.rel-g .h2{position:static}.rel-g .h2{margin-top:1.6rem}
+.rel-g{display:block}.rel-g>p{width:auto;max-width:100%}.rel-g .h2{margin-top:1.6rem}
 .ache-h{position:static;padding:2.4rem 1.6rem}
 .ache-p{position:relative;left:auto;top:auto;width:auto;height:auto;aspect-ratio:16/9;margin:0 1.6rem}
 /* как работает */
@@ -562,8 +561,9 @@ body{font-size:1.7rem;line-height:2.4rem}
 /* мягкие круги от камня на экране — как ожидание касания */
 .apph .ring{position:absolute;left:50.16%;top:33.1%;width:26.35%;aspect-ratio:1;border-radius:50%;border:.15rem solid rgba(255,255,255,.85);translate:-50% -50%;opacity:0;animation:apRing 4.8s cubic-bezier(.25,.6,.3,1) infinite;pointer-events:none}
 .apph .ring+.ring{animation-delay:2.4s}
-.apn{width:62rem;margin:-1.6rem auto 0;text-align:center;color:var(--mute)}
-@media(max-width:1100px){.apn{width:auto;max-width:56rem;margin-top:3.2rem}}
+.apn{width:54.6rem;margin:-1.6rem 0 0 50.4rem}
+@media(max-width:1100px){.apn{width:auto;max-width:56rem;margin:3.2rem 1.6rem 0}}
+@media(min-width:761px) and (max-width:1100px){.apn{margin:4.8rem 3.2rem 0 22.4rem}}
 @keyframes apRing{0%{scale:1;opacity:.0}12%{opacity:.9}100%{scale:2.6;opacity:0}}
 @media(prefers-reduced-motion:reduce){.apph .ring{animation:none}}
 @media(max-width:1100px){
@@ -608,8 +608,8 @@ body{font-size:1.7rem;line-height:2.4rem}
 
 <section id="release" class="scene" data-head="light">
   <div class="rel-g" id="relG">
-    <p class="dsp" id="relT">Отпустите</p>
-    <p class="h2" id="relA">События, которые давно остались в&nbsp;прошлом, но&nbsp;всё ещё отзываются в&nbsp;настоящем.</p>
+    <p class="dsp" id="relA">События, которые давно остались в&nbsp;прошлом, но&nbsp;всё ещё отзываются в&nbsp;настоящем.</p>
+    <p class="h2" id="relT">Отпустите</p>
   </div>
   <p class="ache-h h1" id="acheH">Ведь иногда хочется,<br>чтобы не&nbsp;болело</p>
   <div class="ache-p" id="acheP"><img decoding="async" class="media" src="img/hands.webp" alt="Soma в ладонях"></div>
@@ -889,6 +889,10 @@ function start(){
   g.fromTo(hv,{yPercent:0,scale:1},{yPercent:14,scale:1.08,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
   g.fromTo('#heroDesc .w',{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(10px)',stagger:.12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:()=>'+='+innerHeight*.5,scrub:true}});}
  const mm=g.matchMedia();
+  {const fit=()=>{const a=$('#relA');a.style.fontSize=a.style.lineHeight='';const m=innerWidth<=1100,r=m?1:.86;
+   let f=m?parseFloat(getComputedStyle(a).fontSize)/u():158;const room=m?1e9:innerHeight-200*u();a.style.fontSize=f*u()+'px';a.style.lineHeight=f*r*u()+'px';
+   while((a.offsetHeight>room||a.scrollWidth>a.clientWidth+1)&&f>(m?20:60)){f-=m?1:2;a.style.fontSize=f*u()+'px';a.style.lineHeight=f*r*u()+'px'}window.relFit=f};
+   fit();addEventListener('resize',fit);document.fonts.ready.then(()=>{fit();window.ScrollTrigger&&ScrollTrigger.refresh()})}
  if(!mob){
  /* --- 3 полноэкранное видео → «Отпустите» → на его месте «Ведь иногда хочется» → фото --- */
  {const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#release',start:'top top',end:'+=560%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
@@ -897,13 +901,17 @@ function start(){
   g.set(['#relA','#relT','#acheH'],{autoAlpha:0});g.set('#relA .w',{opacity:0});
   tl.to({},{duration:.6})
    .to('#relV',{autoAlpha:0,scale:1.04,duration:.8})
-   .fromTo('#relT',{autoAlpha:0,y:()=>110*u()},{autoAlpha:1,y:()=>80*u(),duration:.6},'-=.2')
-   .to('#relT',{y:0,duration:.8},'+=.2')
-   .set('#relA',{autoAlpha:1},'<')
-   .fromTo('#relA .w',{opacity:0,filter:BL,y:()=>12*u()},{opacity:1,filter:'blur(0px)',y:0,duration:.5,stagger:.04},'<.15')
+   // сначала фраза крупно, как раньше «Отпустите»
+   .set('#relA',{autoAlpha:1},'-=.2')
+   .fromTo('#relA .w',{opacity:0,filter:BL,y:()=>24*u()},{opacity:1,filter:'blur(0px)',y:0,duration:.6,stagger:.05},'<')
+   .to({},{duration:.6})
+   .to('#relA .w',{opacity:0,filter:BL,y:()=>-16*u(),duration:.5,stagger:.02})
+   .to({},{duration:.25})
+   // потом на чистом белом экране — «Отпустите» размером фразы
+   .fromTo('#relT',{autoAlpha:0,filter:BL,y:()=>12*u()},{autoAlpha:1,filter:'blur(0px)',y:0,duration:.5})
    .to({},{duration:.6})
    // «Отпустите» растворяется, и на том же месте встаёт следующий заголовок
-   .to(['#relT','#relA .w'],{opacity:0,filter:BL,y:()=>-12*u(),duration:.5,stagger:.02})
+   .to('#relT',{autoAlpha:0,filter:BL,y:()=>-12*u(),duration:.5})
    .set('#relG',{autoAlpha:0})
    .fromTo('#acheH',{autoAlpha:0,filter:BL,y:()=>mid()+30*u()},{autoAlpha:1,filter:'blur(0px)',y:mid,duration:.6},'-=.15')
    .to({},{duration:.4})
@@ -962,7 +970,7 @@ function start(){
  {const place=()=>{const s2=$('#s2 .s2sub');if(innerWidth<=1100){s2.style.top='';return}
    const t1=$('#w1'),p1=$('#s1 .s1sub'),t2=$('#s2 .stm');s2.style.top=(t2.offsetTop+t2.offsetHeight+(p1.offsetTop-t1.offsetTop-t1.offsetHeight))+'px'};
   place();addEventListener('resize',place);document.fonts.ready.then(place)}
- /* --- 7 приложение: блок из Figma 743:5576 — спокойно поднимается, картинки в карточках слегка плывут --- */
+ /* --- 7 приложение: блок из Figma 743:5576 — спокойно поднимается, без покачивания (по её просьбе) --- */
  {const cards=['#apc2','#apc3','#apc1','#apc4'];
   if(!mob){
    const tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#app',start:'top 85%',end:'top 5%',scrub:reduce?true:.9,invalidateOnRefresh:true}});
@@ -970,10 +978,6 @@ function start(){
      .fromTo(cards,{y:()=>120*u(),autoAlpha:0},{y:0,autoAlpha:1,duration:.8,stagger:.12},.15)
      .fromTo(cards.map(c=>c+' .apt'),{autoAlpha:0,y:()=>14*u()},{autoAlpha:1,y:0,duration:.4,stagger:.12},.55)
      .fromTo('#apN',{autoAlpha:0,y:()=>14*u()},{autoAlpha:1,y:0,duration:.4},'-=.2');
-   // параллакс внутри карточек: соседние в разные стороны
-   cards.forEach((c,i)=>g.fromTo(c+' img',{yPercent:i%2?-3:3},{yPercent:i%2?3:-3,ease:'none',scrollTrigger:{trigger:'#app',start:'top bottom',end:'bottom top',scrub:true}}));
-   // телефон в центре чуть дышит вверх-вниз
-   if(!reduce)g.to('#apPh',{y:()=>-8*u(),duration:3.2,ease:'sine.inOut',yoyo:true,repeat:-1,delay:1.2});
   }else{
    ['#apPh',...cards.slice().sort(),'#apN'].forEach(q=>g.fromTo(q,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:reduce?0:.8,ease:'power2.out',scrollTrigger:{trigger:q,start:'top 90%',toggleActions:'play none none reverse'}}));
   }}
