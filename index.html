@@ -156,7 +156,7 @@ p{margin:0}
 .screen iframe{border:0;width:393px;height:852px;transform-origin:0 0;position:absolute;left:0;top:0}
 .app-l{position:absolute;left:4.8rem;top:23.4rem;width:38.6rem}
 .app-r{position:absolute;left:100.1rem;bottom:2.3rem;width:38.6rem}
-.stk{position:absolute;width:24rem;padding:1.6rem 1.8rem;border-radius:2rem;background:var(--soft);display:flex;flex-direction:column;gap:.8rem;box-shadow:0 1rem 3rem rgba(29,29,31,.06)}
+.stk{position:absolute;width:24rem;padding:1.6rem 1.8rem;border-radius:2rem;background:#ebebf0;display:flex;flex-direction:column;gap:.8rem;box-shadow:0 1rem 3rem rgba(29,29,31,.06)}
 .stk b{font-weight:500;font-size:3rem;line-height:4rem;color:var(--blue)}
 .stk .bar{height:.6rem;border-radius:.8rem;background:#fff;position:relative;overflow:hidden}
 .stk .bar i{position:absolute;inset:0 .98% 0 0;background:var(--blue);border-radius:.8rem}
@@ -195,14 +195,21 @@ p{margin:0}
 .pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:1.4rem;height:.2rem;margin:-.1rem 0 0 -.7rem;background:var(--ink);border-radius:.2rem;transition:transform .35s var(--e),background-color .3s}
 .pm::after{transform:rotate(90deg)}
 .pm .x{position:absolute;inset:0;transition:transform .35s var(--e)}
-@media(hover:hover){.qr:hover .pm{background:var(--ink);border-color:var(--line)}.qr:hover .pm::before,.qr:hover .pm::after{background:#fff}.qr:hover .pm{transform:rotate(45deg)}}
-.pm{transition:background-color .3s,border-color .3s,transform .35s var(--e)}
-.qi.open .pm{background:var(--ink);border-color:var(--line);transform:rotate(45deg)}
+@media(hover:hover){.qr:hover .pm{background:var(--ink);border-color:var(--line)}.qr:hover .pm::before,.qr:hover .pm::after{background:#fff}}
+.pm{transition:background-color .4s,border-color .4s,transform .7s cubic-bezier(.65,0,.35,1)}
+.pm::before,.pm::after{transition:transform .7s cubic-bezier(.65,0,.35,1),background-color .4s}
+/* плюс плавно поворачивается и становится минусом */
+.qi.open .pm{background:var(--ink);border-color:var(--line);transform:rotate(180deg)}
+.qi.open .pm::after{transform:rotate(0deg)}
 .qi.open .pm::before,.qi.open .pm::after{background:#fff}
-.qa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--e)}
+.qa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.65,0,.35,1)}
 .qa>div{overflow:hidden}
 .qa p{width:54.6rem;color:var(--mute);padding:.1rem 2.3rem 3.2rem}
 .qi.open .qa{grid-template-rows:1fr}
+/* ответ проявляется из лёгкого размытия, как остальные тексты; при закрытии уходит первым */
+.qa p{opacity:0;filter:blur(8px);transform:translateY(-.8rem);transition:opacity .35s ease,filter .35s ease,transform .45s cubic-bezier(.65,0,.35,1)}
+.qi.open .qa p{opacity:1;filter:blur(0);transform:none;transition:opacity .55s ease .2s,filter .6s ease .2s,transform .7s cubic-bezier(.22,1,.36,1) .15s}
+@media(prefers-reduced-motion:reduce){.qa p{filter:none;transform:none}}
 .more{margin-top:4rem;color:var(--mute)}
 .more+a{margin-top:.8rem;font-weight:700;text-decoration:underline}
 
@@ -230,7 +237,7 @@ p{margin:0}
 .sz.on{color:#fff;border-color:transparent}
 .sz:active{transform:scale(.95)}
 @media(hover:hover){.sz:not(.on):hover{border-color:var(--ink)}}
-.szi{position:absolute;left:0;top:0;width:5.6rem;height:5.6rem;border-radius:50%;background:var(--blue);transition:transform .35s var(--e)}
+.szi{position:absolute;left:0;top:0;width:5.6rem;height:5.6rem;border-radius:50%;background:linear-gradient(90deg,#869dff 0%,#869dff 55%,#c6d1fb 100%);transition:transform .35s var(--e)}
 .hint{display:flex;gap:1.6rem;margin-top:1.2rem;font-size:1.5rem;line-height:2rem}
 .hint .m{color:var(--mute)}
 .hint a{color:var(--blue);text-decoration:underline}
@@ -268,10 +275,8 @@ p{margin:0}
 .fnav a{transition:color .3s}
 @media(hover:hover){.fnav a:hover{color:var(--line)}}
 .foot .letters{left:4.85rem;top:18rem;background:#2a2a2e}
-.fbot{position:absolute;left:4.85rem;width:134.3rem;top:66.6rem;display:flex;justify-content:space-between;align-items:flex-end}
-.fbot .dl{font-weight:700;text-decoration:underline;font-size:1.7rem;color:#fff}
-.fbot span,.fbot .dl2{color:var(--mute)}
-.fbot .dl2{text-decoration:none}
+.fbot{position:absolute;left:4.85rem;width:134.3rem;top:66.6rem;display:flex;justify-content:space-between;align-items:baseline}
+.fbot span,.fbot .dl,.fbot .dl2{color:var(--mute);text-decoration:none}
 @media(hover:hover){.fbot a:hover{opacity:.7}}
 
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
@@ -579,7 +584,7 @@ body{font-size:1.7rem;line-height:2.4rem}
 
 <section id="release" class="scene" data-head="light">
   <div class="rel-g" id="relG">
-    <p class="dsp" id="relA" aria-label="События, которые давно остались в прошлом, но всё ещё отзываются в настоящем."><span class="rl">События, которые</span> <span class="rl">давно остались</span> <span class="rl">в&nbsp;прошлом,</span> <span class="rl">но&nbsp;всё ещё</span> <span class="rl">отзываются</span> <span class="rl">в&nbsp;настоящем.</span></p>
+    <p class="h1" id="relA" aria-label="События, которые давно остались в прошлом, но всё ещё отзываются в настоящем"><span class="rl">События, которые</span> <span class="rl">давно остались</span> <span class="rl">в&nbsp;прошлом,</span> <span class="rl">но&nbsp;всё ещё</span> <span class="rl">отзываются</span> <span class="rl">в&nbsp;настоящем</span></p>
     <p class="h2" id="relT">Отпустите</p>
   </div>
   <p class="ache-h h1" id="acheH">Ведь иногда хочется,<br>чтобы не&nbsp;болело</p>
@@ -624,7 +629,7 @@ body{font-size:1.7rem;line-height:2.4rem}
   <p class="app-r lead" id="appR">Только самое нужное. Приложение не&nbsp;знает ни&nbsp;ваших воспоминаний, ни&nbsp;ваших переживаний.</p>
   <div class="phone" id="phone"><img decoding="async" src="img/phone-14.webp" loading="lazy" alt=""><div class="screen" id="screen"><iframe id="appF" title="Прототип приложения «Ваша Soma»" loading="lazy"></iframe></div></div>
   <div class="stk" id="stk1" style="left:84.6rem;top:30.4rem"><p class="cap">Состояние</p><b>Готова</b></div>
-  <div class="stk" id="stk2" style="left:35.4rem;top:66.4rem"><p class="cap">До годовщины первого прикосновения</p><p style="display:flex;gap:.6rem;align-items:baseline"><b>3</b><span class="cap">дня</span></p><div class="bar"><i></i></div></div>
+  <div class="stk" id="stk2" style="left:20.4rem;top:66.4rem"><p class="cap">До годовщины первого прикосновения</p><p style="display:flex;gap:.6rem;align-items:baseline"><b>3</b><span class="cap">дня</span></p><div class="bar"><i></i></div></div>
 </section>
 
 <section id="reviews" data-head="dark">
@@ -668,7 +673,7 @@ body{font-size:1.7rem;line-height:2.4rem}
     <p class="d2 pa">Чтобы сохранить воспоминание, отпустите камень, как только он станет твёрдым и&nbsp;мутным.</p>
     <div class="pa">
       <div class="sizes" id="sizes" role="radiogroup" aria-label="Размер"><span class="szi" id="szi"></span><button class="sz" role="radio" data-s="S">S</button><button class="sz on" role="radio" aria-checked="true" data-s="M">M</button><button class="sz" role="radio" data-s="L">L</button></div>
-      <p class="hint"><span class="m" id="hint">M — ладонь 8–9,5 см</span><button class="lnk" type="button" data-dlg="dlgMeasure">Как измерить ладонь</button></p>
+      <p class="hint"><span class="m" id="hint">M — ладонь 8–9,5 см</span></p>
     </div>
     <a class="btn pa" href="#order-done" id="buy"><span class="rl">Оформить заказ</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a>
     <a class="lnk ins pa" href="docs/soma-instrukciya.pdf" target="_blank" rel="noopener">Прочитать инструкцию до заказа ↗</a>
@@ -679,17 +684,11 @@ body{font-size:1.7rem;line-height:2.4rem}
   <footer class="foot" id="foot">
     <nav class="fnav cap" id="fnav"><a href="#about">О Soma</a><a href="#how">Как работает</a><a href="#how">Когда отпустить</a><a href="#faq">Вопросы</a><a href="#product">Заказ</a></nav>
     <div class="letters" id="fLet"><video class="media" data-src="video/macro" poster="img/poster-macro.webp" muted playsinline loop preload="none"></video></div>
-    <div class="fbot" id="fbot"><a class="dl" href="docs/soma-instrukciya.pdf" download>Скачать инструкцию ↗</a><span class="cap">© 2026 Soma</span><a class="dl2 cap" href="docs/soma-karta-smyagcheniya.pdf" download>Скачать карту смягчения ↗</a></div>
+    <div class="fbot" id="fbot"><a class="dl cap" href="docs/soma-instrukciya.pdf" download>Скачать инструкцию ↗</a><span class="cap">© 2026 Soma</span><a class="dl2 cap" href="docs/soma-karta-smyagcheniya.pdf" download>Скачать карту смягчения ↗</a></div>
   </footer>
 </section>
 </main>
 
-<dialog class="dlg" id="dlgMeasure" aria-labelledby="dmT">
-  <p class="h3" id="dmT">Как измерить ладонь</p>
-  <p class="lead">Положите ладонь на&nbsp;стол и&nbsp;измерьте линейкой её ширину по&nbsp;костяшкам, без большого пальца</p>
-  <ul class="szl"><li><b>S</b><span>до 8 см</span></li><li><b>M</b><span>8–9,5 см</span></li><li><b>L</b><span>от 9,5 см</span></li></ul>
-  <button class="btn" type="button" data-close><span>Понятно</span></button>
-</dialog>
 <dialog class="dlg" id="dlgOrder" aria-labelledby="doT">
   <p class="h3" id="doT">Спасибо!</p>
   <p class="lead" id="ordTxt">Ваша Soma, размер M, 180&nbsp;000&nbsp;₽</p>
@@ -702,7 +701,7 @@ const HD=[];
 /* данные */
 const RV=[
  ['anna','А','«Я держала Soma, пока не ушла обида на отца. Наш последний разговор я помню весь, только больше не плачу. Камень затвердел, и я его отложила»','Анна, 27 лет','Soma M, голубая'],
- ['mark','М','','Марк, 34 года','Soma L, бесцветная'],
+ ['mark','М','«После аварии я год не садился за руль. В первую минуту с Soma стало страшнее, потом отпустило. Аварию помню, а вчера сам отвёз дочь в школу»','Марк, 34 года','Soma L, бесцветная'],
  ['ilya','И','«Боялся, что забуду её лицо. Лицо осталось, и улыбка тоже. Ушло только чувство, что я опоздал»','Илья, 41 год','Soma L, синяя'],
  ['vera','В','«Пять лет носила в себе ошибку на работе. Хватило одного вечера с Soma. Теперь это просто история, которую я могу рассказать»','Вера, 30 лет','Soma S, голубая'],
  ['darya','Д','«Думала, что после расставания не смогу слушать нашу музыку. Слушаю»','Дарья, 25 лет','Soma S, бесцветная']];
@@ -730,13 +729,11 @@ $('#rvT').innerHTML=RV.map(([k,l,q,n,s])=>`<article class="rv">
  <div class="ava">${AVA[k]?`<img decoding="async" src="img/ava-${k}.webp" alt="" loading="lazy">`:l}</div>
  <p class="q">${q}</p><p class="nm lead">${n}</p><p class="sb">${s}</p>
  <div class="ph"><img decoding="async" src="img/rev-${k}.webp" alt="" loading="lazy"><p class="nm lead">${n}</p><p class="sb">${s}</p></div></article>`).join('');
-// у Марка в макете нет текста отзыва: показываю только имя, как в Figma
-$$('.rv')[1].querySelector('.q').remove();
 $('#qs').innerHTML=FAQ.map(([q,a],i)=>`<div class="qi"><button class="qr" aria-expanded="false" aria-controls="qa${i}"><span>${q}</span><span class="pm" aria-hidden="true"></span></button><div class="qa" id="qa${i}"><div><p>${a}</p></div></div></div>`).join('');
 $('#chars').insertAdjacentHTML('beforeend',CH.map(([n,v,k])=>`<div class="rw" data-k="${k}"><p class="n h2">${n}</p><p class="v">${v}</p>${k==='color'?'<img class="rwph" src="img/ch-color.webp" alt="" loading="lazy">':''}</div>`).join(''));
 
 /* FAQ */
-$$('.qi').forEach(q=>q.querySelector('.qr').addEventListener('click',()=>{const o=q.classList.toggle('open');q.querySelector('.qr').setAttribute('aria-expanded',o);setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),450)}));
+$$('.qi').forEach(q=>q.querySelector('.qr').addEventListener('click',()=>{const o=q.classList.toggle('open');q.querySelector('.qr').setAttribute('aria-expanded',o);clearTimeout(q._t);q._t=setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),700)}));
 
 /* касание вместо наведения */
 if(touch)$$('.card,.rv').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
@@ -857,13 +854,13 @@ function start(){
   g.fromTo(hv,{yPercent:0,scale:1},{yPercent:14,scale:1.08,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
   g.fromTo('#heroDesc .w',{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(10px)',stagger:.12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:()=>'+='+innerHeight*.5,scrub:true}});}
  const mm=g.matchMedia();
-  {const fit=()=>{const a=$('#relA'),ls=[...a.querySelectorAll('.rl')];a.style.fontSize=a.style.lineHeight='';const m=innerWidth<=1100,r=m?1:.86;
-   let f=m?parseFloat(getComputedStyle(a).fontSize)/u():158;const room=a.clientWidth;const set=()=>{a.style.fontSize=f*u()+'px';a.style.lineHeight=f*r*u()+'px'};set();
+  {const fit=()=>{const a=$('#relA'),ls=[...a.querySelectorAll('.rl')];a.style.fontSize=a.style.lineHeight='';const cs=getComputedStyle(a),r=parseFloat(cs.lineHeight)/parseFloat(cs.fontSize);
+   let f=parseFloat(cs.fontSize)/u();const room=a.clientWidth;const set=()=>{a.style.fontSize=f*u()+'px';a.style.lineHeight=f*r*u()+'px'};set();
    while(Math.max(...ls.map(l=>l.scrollWidth))>room&&f>20){f-=1;set()}window.relFit=f};
    fit();addEventListener('resize',fit);document.fonts.ready.then(()=>{fit();window.ScrollTrigger&&ScrollTrigger.refresh()})}
  if(!mob){
  /* --- 3 полноэкранное видео → «Отпустите» → на его месте «Ведь иногда хочется» → фото --- */
- {const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#release',start:'top top',end:'+=900%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true}});
+ {const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#release',start:'top top',end:'+=720%',pin:true,scrub:reduce?true:1.3,invalidateOnRefresh:true}});
   const mid=()=>innerHeight/2-88*u()-120*u();
   const aw=()=>Math.min(1344*u(),(innerHeight-352*u())*16/9),top=()=>328*u();
   g.set(['#relA','#relT','#acheH'],{autoAlpha:0});g.set('#relA .rl',{autoAlpha:0});
@@ -871,9 +868,9 @@ function start(){
    .to('#relV',{autoAlpha:0,scale:1.04,duration:.8})
    // фраза идёт по строкам: строка проявляется из размытия, растворяется, на её месте встаёт следующая
    .set('#relA',{autoAlpha:1},'-=.2')
-   ;$$('#relA .rl').forEach((l,i)=>{tl.fromTo(l,{autoAlpha:0,filter:BL,y:()=>24*u()},{autoAlpha:1,filter:'blur(0px)',y:0,duration:.7,ease:'power2.out'},i?'+=.05':'<')
-     .to({},{duration:.35})
-     .to(l,{autoAlpha:0,filter:BL,y:()=>-20*u(),duration:.6,ease:'power2.in'})});
+   ;$$('#relA .rl').forEach((l,i)=>{tl.fromTo(l,{autoAlpha:0,filter:BL,y:()=>18*u()},{autoAlpha:1,filter:'blur(0px)',y:0,duration:.55,ease:'sine.inOut'},i?'+=.02':'<')
+     .to({},{duration:.2})
+     .to(l,{autoAlpha:0,filter:BL,y:()=>-14*u(),duration:.5,ease:'sine.inOut'})});
    tl.to({},{duration:.2})
    // потом на чистом белом экране — «Отпустите» размером фразы
    .fromTo('#relT',{autoAlpha:0,filter:BL,y:()=>12*u()},{autoAlpha:1,filter:'blur(0px)',y:0,duration:.5})
