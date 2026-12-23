@@ -665,7 +665,7 @@ body{font-size:1.7rem;line-height:2.4rem}
     <div class="stage" id="stage">
       <div class="sl on"><img decoding="async" class="gst" src="img/stone.webp" alt="Soma" loading="lazy"></div>
       <div class="sl"><img decoding="async" src="img/hands.webp" alt="Soma в ладонях" loading="lazy"></div>
-      <div class="sl"><img decoding="async" src="img/closeup.webp" alt="Поверхность Soma крупно" loading="lazy"></div>
+      <div class="sl"><img decoding="async" src="img/closeup.webp?v=2" alt="Поверхность Soma крупно" loading="lazy"></div>
       <div class="sl"><img decoding="async" src="img/touch.webp" alt="Касание Soma" loading="lazy"></div>
       <div class="sl"><img decoding="async" class="gbox" src="img/box.webp" alt="Коробка Soma" loading="lazy"></div>
       <div class="pctl">
@@ -680,11 +680,11 @@ body{font-size:1.7rem;line-height:2.4rem}
       </div>
     </div>
     <div class="ths" id="ths">
-      <button class="th stn on" aria-label="Фото 1"><img decoding="async" loading="lazy" src="img/thumb-stone.webp" alt=""></button>
-      <button class="th" aria-label="Фото 2"><img decoding="async" loading="lazy" src="img/th-hands.webp" alt=""></button>
-      <button class="th" aria-label="Фото 3"><img decoding="async" loading="lazy" src="img/th-closeup.webp" alt=""></button>
-      <button class="th" aria-label="Фото 4"><img decoding="async" loading="lazy" src="img/th-touch.webp" alt=""></button>
-      <button class="th stn" aria-label="Фото 5"><img decoding="async" loading="lazy" src="img/th-box.webp" alt=""></button>
+      <button class="th stn on" aria-label="Фото 1"><img decoding="async" loading="lazy" src="img/th2-stone.webp" alt=""></button>
+      <button class="th" aria-label="Фото 2"><img decoding="async" loading="lazy" src="img/th2-hands.webp" alt=""></button>
+      <button class="th" aria-label="Фото 3"><img decoding="async" loading="lazy" src="img/th2-closeup.webp" alt=""></button>
+      <button class="th" aria-label="Фото 4"><img decoding="async" loading="lazy" src="img/th2-touch.webp" alt=""></button>
+      <button class="th stn" aria-label="Фото 5"><img decoding="async" loading="lazy" src="img/th2-box.webp" alt=""></button>
     </div>
   </div>
   <div class="chars" id="chars">
@@ -938,7 +938,7 @@ function start(){
  {const ph=$('#phone'),f=$('#appF'),scr=$('#screen');let loaded=0,on=false;
   const fit=()=>{const k=u(),th=innerHeight-128*k;return Math.min(1,th/(1083.45*k))};
   const fitApp=()=>{f.style.transform=`scale(${scr.offsetWidth/393})`};addEventListener('resize',fitApp);
-  const load=()=>{if(loaded)return;loaded=1;f.src='app/proto.html';f.addEventListener('load',()=>{fitApp();if(on)send('play')},{once:true})};
+  const load=()=>{if(loaded)return;loaded=1;f.src='app/proto.html?v=2';f.addEventListener('load',()=>{fitApp();if(on)send('play')},{once:true})};
   const send=c=>{try{f.contentWindow&&f.contentWindow.postMessage({soma:'proto',cmd:c},location.origin)}catch(e){}};
   // история в телефоне идёт сама, пока экран виден: готова → сеанс → отдых → снова готова
   // наклейка «Состояние» повторяет то, что сейчас в телефоне
