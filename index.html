@@ -545,6 +545,33 @@ body{font-size:1.7rem;line-height:2.4rem}
 /* характеристики: фото внутри строки «Цвет» */
 .rwph{display:block;width:100%;height:20rem;object-fit:cover;border-radius:1.2rem;margin-top:.8rem}
 }
+
+/* === «Приложение» — блок по Figma 743:5576 (23 дек). Размеры из макета 1920: 1 px макета = .075rem; тексты в карточках — в cqw карточки, чтобы масштабировались вместе с ней === */
+#app{position:relative;height:auto;padding:4.8rem 0;overflow:hidden}
+.apx{position:relative;width:144rem;height:81rem;margin:0 auto}
+.apc{position:absolute;top:19.5rem;width:23.25rem;aspect-ratio:310/650;border-radius:2.25rem;overflow:hidden;container-type:inline-size;background:#f5f5f7}
+#apc1{left:5.625rem}#apc2{left:30.75rem}#apc3{left:90rem}#apc4{left:115.125rem}
+.apc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.08;will-change:transform}
+.apt{position:absolute;z-index:1;margin:0;font-weight:500;font-size:10.32cqw;line-height:11.61cqw;color:#1d1d1f;white-space:nowrap}
+#apc1 .apt{left:7.74cqw;top:9.68cqw}
+#apc2 .apt{left:9.8cqw;top:175.2cqw}
+#apc3 .apt{left:0;right:0;top:89.5cqw;text-align:center}
+#apc4 .apt{left:8.55cqw;top:176.25cqw}
+.apph{position:absolute;left:54rem;top:3.75rem;width:36rem;aspect-ratio:480/1000;will-change:transform}
+.apph img{width:100%;height:100%;display:block}
+/* мягкие круги от камня на экране — как ожидание касания */
+.apph .ring{position:absolute;left:50.16%;top:33.1%;width:26.35%;aspect-ratio:1;border-radius:50%;border:.15rem solid rgba(255,255,255,.85);translate:-50% -50%;opacity:0;animation:apRing 4.8s cubic-bezier(.25,.6,.3,1) infinite;pointer-events:none}
+.apph .ring+.ring{animation-delay:2.4s}
+@keyframes apRing{0%{scale:1;opacity:.0}12%{opacity:.9}100%{scale:2.6;opacity:0}}
+@media(prefers-reduced-motion:reduce){.apph .ring{animation:none}}
+@media(max-width:1100px){
+ #app{padding:6.4rem 1.6rem}
+ .apx{width:100%;height:auto;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+ .apph{position:relative;left:auto;top:auto;grid-column:1/-1;width:min(30rem,70%);margin:0 auto 1.6rem}
+ .apc{position:relative;left:auto!important;top:auto;width:auto;border-radius:2rem}
+ #apc1{order:1}#apc2{order:2}#apc3{order:3}#apc4{order:4}
+}
+@media(min-width:761px) and (max-width:1100px){#app{padding:9.6rem 3.2rem}.apx{grid-template-columns:repeat(4,1fr)}.apph{width:36rem}}
 </style>
 </head>
 <body class="lock">
@@ -618,12 +645,15 @@ body{font-size:1.7rem;line-height:2.4rem}
   <div class="card cyc" id="cyc"><div class="ph"><img src="img/card3.webp" alt=""></div><div class="t" style="left:1.9rem"><p class="h3">Годовой цикл</p><p class="lead" style="width:34.4rem;margin-top:4rem">В&nbsp;годовщину первого прикосновения Soma снова становится прозрачной, но&nbsp;сохраняет свой оттенок.</p></div></div>
 </section>
 
-<section id="app" class="scene" data-head="light">
-  <p class="app-l lead" id="appL">В приложении видно состояние камня и&nbsp;сколько дней осталось до&nbsp;годовщины первого прикосновения.</p>
-  <p class="app-r" id="appR">Только самое нужное. Приложение не&nbsp;знает ни&nbsp;ваших воспоминаний, ни&nbsp;ваших переживаний.</p>
-  <div class="phone" id="phone"><img decoding="async" src="img/phone.webp" loading="lazy" alt="Приложение «Ваша Soma» в телефоне"><div class="screen" id="screen"><iframe id="appF" title="Прототип приложения «Ваша Soma»" loading="lazy"></iframe></div></div>
-  <div class="stk" id="stk1" style="left:84.6rem;top:30.4rem"><p class="cap">Состояние</p><b>Отдыхает</b></div>
-  <div class="stk" id="stk2" style="left:35.4rem;top:66.4rem"><p class="cap">До годовщины первого прикосновения</p><p style="display:flex;gap:.6rem;align-items:baseline"><b>3</b><span class="cap">дня</span></p><div class="bar"><i></i></div></div>
+<section id="app" data-head="light">
+  <!-- блок по Figma 743:5576 «30 · App Store · концепт» (23 дек). Прежняя сцена с живым приложением — в git до коммита «Приложение: блок из Figma…» и в landing-v4/old-app-section.html -->
+  <div class="apx">
+    <div class="apc" id="apc1"><img decoding="async" src="img/app-c1.webp" loading="lazy" alt="Экран приложения «Soma готова»"><p class="apt">Soma готова<br>к&nbsp;сеансу</p></div>
+    <div class="apc" id="apc2"><img decoding="async" src="img/app-c2.webp" loading="lazy" alt="Экран приложения «Soma твёрдая и мутная? Разожмите ладонь»"><p class="apt">Когда пора<br>разжать ладонь</p></div>
+    <div class="apph" id="apPh"><img decoding="async" src="img/app-phone.webp" loading="lazy" alt="Приложение Soma: «Добро пожаловать в Soma»"><i class="ring"></i><i class="ring"></i></div>
+    <div class="apc" id="apc3"><img decoding="async" src="img/app-c3.webp" loading="lazy" alt="Экраны приложения: сколько осталось отдыхать"><p class="apt">Сколько осталось<br>отдыхать</p></div>
+    <div class="apc" id="apc4"><img decoding="async" src="img/app-c4.webp" loading="lazy" alt="Экран приложения «Годовщина»"><p class="apt">Первое<br>прикосновение</p></div>
+  </div>
 </section>
 
 <section id="reviews" data-head="dark">
@@ -792,15 +822,13 @@ function words(el){const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{if(
  const fix=t=>{let p;do{p=t;t=t.replace(fwd,(m,a,w)=>a+w+'\u00a0')}while(t!==p);return t.replace(back,'\u00a0$1')};
  const walk=n=>{for(const c of n.childNodes){if(c.nodeType===3){const v=fix(c.nodeValue);if(v!==c.nodeValue)c.nodeValue=v}else if(c.nodeType===1&&!/^(SCRIPT|STYLE|SVG|IFRAME|VIDEO)$/i.test(c.tagName))walk(c)}};
  walk(document.body)}
-['#heroDesc','#relA','#rvH','#appL','#product .ttl','#s2 .s2sub'].forEach(q=>words($(q)));
+['#heroDesc','#relA','#rvH','#product .ttl','#s2 .s2sub'].forEach(q=>words($(q)));
 $$('.rw .n').forEach(words);
 
 /* живой 3D-камень: грузится, когда экран цветов близко */
 {const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const sc=document.createElement('script');sc.type='module';sc.src='stone3d.js?v=3';document.body.appendChild(sc)},{rootMargin:'150% 0px'});io.observe($('#stone'))}
 
 /* прототип приложения в телефоне */
-function fitApp(){const s=$('#screen'),f=$('#appF');f.style.transform=`scale(${s.offsetWidth/390},${s.offsetHeight/824})`}
-addEventListener('resize',fitApp);
 
 /* прелоадер: процент считает реальную загрузку */
 const need=[...$$('#hero video,#pre video')].map(v=>new Promise(r=>{if(v.readyState>=3)r();else{v.addEventListener('canplay',r,{once:true});v.addEventListener('error',r,{once:true})}}));
@@ -922,38 +950,20 @@ function start(){
    .to({},{duration:.4});
   HD.push([tl.scrollTrigger,p=>p<.53&&cur!=0]);}}
 
- /* --- 7 приложение «Ваша Soma» --- */
- {const ph=$('#phone'),f=$('#appF');let loaded=0;
-  const fit=()=>{const k=u(),th=innerHeight-128*k;return Math.min(1,th/(1083.45*k))};
-  // при прокрутке приложение по очереди показывает «Готова», «Отдыхает», «Годовщина»
-  const AS=['ready','rest','anniv'],asP={v:0};let asCur='';
-  const sendAs=()=>{const st=AS[Math.max(0,Math.min(2,Math.round(asP.v)))];if(st!==asCur&&f.contentWindow){asCur=st;f.contentWindow.postMessage({soma:'demo',state:st},'*')}};
-  f.addEventListener('load',()=>{asCur='';sendAs()});
-  if(mob){
-   ST.create({trigger:'#app',start:'top 150%',once:true,onEnter:()=>{f.src='app/index.html';f.addEventListener('load',fitApp,{once:true})}});
-   ST.create({trigger:'#phone',start:'top 70%',end:'bottom 30%',onUpdate:s=>{asP.v=s.progress*2.4;sendAs()}});
-   $('#screen').style.pointerEvents='auto';
+ /* --- 7 приложение: блок из Figma 743:5576 — спокойно поднимается, картинки в карточках слегка плывут --- */
+ {const cards=['#apc2','#apc3','#apc1','#apc4'];
+  if(!mob){
+   const tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#app',start:'top 85%',end:'top 5%',scrub:reduce?true:.9,invalidateOnRefresh:true}});
+   tl.fromTo('#apPh',{y:()=>90*u(),autoAlpha:0,scale:.96},{y:0,autoAlpha:1,scale:1,duration:1})
+     .fromTo(cards,{y:()=>120*u(),autoAlpha:0},{y:0,autoAlpha:1,duration:.8,stagger:.12},.15)
+     .fromTo(cards.map(c=>c+' .apt'),{autoAlpha:0,y:()=>14*u()},{autoAlpha:1,y:0,duration:.4,stagger:.12},.55);
+   // параллакс внутри карточек: соседние в разные стороны
+   cards.forEach((c,i)=>g.fromTo(c+' img',{yPercent:i%2?-3:3},{yPercent:i%2?3:-3,ease:'none',scrollTrigger:{trigger:'#app',start:'top bottom',end:'bottom top',scrub:true}}));
+   // телефон в центре чуть дышит вверх-вниз
+   if(!reduce)g.to('#apPh',{y:()=>-8*u(),duration:3.2,ease:'sine.inOut',yoyo:true,repeat:-1,delay:1.2});
   }else{
-  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#app',start:'top top',end:'+=460%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true,
-    onUpdate:s=>{if(!loaded&&s.progress>.3){loaded=1;f.src='app/index.html';f.addEventListener('load',fitApp,{once:true})}$('#screen').style.pointerEvents=s.progress>.85?'auto':'none'}}});
-  g.set('#appL',{autoAlpha:0});
-  tl.fromTo(ph,{y:()=>innerHeight},{y:0,duration:1,ease:reduce?E:'power2.out'})
-   .set('#appL',{autoAlpha:1},'-=.2')
-   .fromTo('#appL .w',{opacity:0,filter:BL},{opacity:1,filter:'blur(0px)',duration:.5,stagger:.02},'<')
-   .fromTo('#appR',{autoAlpha:0,y:()=>16*u()},{autoAlpha:1,y:0,duration:.5},'-=.3')
-   .fromTo('#stk1',{autoAlpha:0,y:()=>24*u(),scale:.94},{autoAlpha:1,y:0,scale:1,duration:.5},'+=.05')
-   .fromTo('#stk2',{autoAlpha:0,y:()=>24*u(),scale:.94},{autoAlpha:1,y:0,scale:1,duration:.5},'-=.2')
-   .to({},{duration:.4})
-   .to(['#stk1','#stk2','#appL','#appR'],{autoAlpha:0,duration:.4})
-   .to(ph,{scale:fit,y:()=>104*u()-161*u(),duration:1.1},'<')
-   .to('#screen',{opacity:1,duration:.4})
-   .to({},{duration:.8})
-   .to(asP,{v:1,duration:.1,ease:'none',onUpdate:sendAs})
-   .to({},{duration:.6})
-   .to(asP,{v:2,duration:.1,ease:'none',onUpdate:sendAs})
-   .to({},{duration:.7});
-  }
-  fitApp();}
+   ['#apPh',...cards.slice().sort()].forEach(q=>g.fromTo(q,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:reduce?0:.8,ease:'power2.out',scrollTrigger:{trigger:q,start:'top 90%',toggleActions:'play none none reverse'}}));
+  }}
 
  /* --- 8 отзывы --- */
  if(!mob){
@@ -971,7 +981,7 @@ function start(){
 
  /* --- телефон: блоки проявляются из размытия --- */
  if(mob){
-  ['#relG','#acheH','#acheP','#s1','#s2','#stTxt','#cyc','#appL','#appR','#rvH','#faqT','#qs','.card'].forEach(q=>$$(q).forEach(el=>
+  ['#relG','#acheH','#acheP','#s1','#s2','#stTxt','#cyc','#rvH','#faqT','#qs','.card'].forEach(q=>$$(q).forEach(el=>
    g.fromTo(el,{autoAlpha:0,y:24,filter:BL},{autoAlpha:1,y:0,filter:'blur(0px)',duration:reduce?0:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none reverse'}})));
  }
 
