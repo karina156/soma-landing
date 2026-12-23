@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=393">
+<title>Ваша Soma · прототип</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Прототип «Ваша Soma» по Figma 301:1164 (кадры 03 готова → 04 пора отложить → 05 отдыхает → 03).
+     Сам проигрывается, когда лендинг присылает {soma:'proto',cmd:'play'}; кнопки нажимаются и вручную. -->
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:393px;height:852px;overflow:hidden;background:#fff}
+body{font-family:"Golos Text",system-ui,sans-serif;color:#1d1d1f;-webkit-font-smoothing:antialiased;user-select:none}
+:root{--e:cubic-bezier(.22,.8,.24,1);--blue:#4261f4;--mute:#6e6e73}
+#ph{position:relative;width:393px;height:852px;overflow:hidden;background:#fff}
+.abs{position:absolute}
+
+/* верх: облако → крупный план камня → облако */
+#cloud{position:absolute;left:0;top:0;width:393px;height:456px;overflow:hidden;background:#4261f4;transition:height 1.1s var(--e),background-color 1.1s var(--e)}
+#bg{position:absolute;left:-99.21px;top:-388.09px;width:577.42px;height:885.09px;object-fit:cover;filter:blur(var(--bl,46px)) saturate(var(--sat,1)) brightness(var(--br,1));transform:scale(var(--sc,1.12));transition:left 1.2s var(--e),top 1.2s var(--e),width 1.2s var(--e),height 1.2s var(--e),filter 1.2s var(--e),opacity 1.2s var(--e),transform 1.2s var(--e)}
+#cl{position:absolute;left:0;top:0;width:393px;height:456px;transition:opacity 1s var(--e),transform 1.2s var(--e)}
+body.session #cl{opacity:0;transform:scale(1.25)}
+body.rest #cl{transform:translateY(-30px)}
+#haze{position:absolute;inset:0;background:radial-gradient(120% 90% at 40% 60%,rgba(255,255,255,.9),rgba(245,245,247,.75));opacity:0;pointer-events:none}
+#ring{position:absolute;left:47.5px;top:95px;width:298px;height:298px;border-radius:50%;background:rgba(255,255,255,.19);box-shadow:inset 0 0 0 .8px rgba(255,255,255,.75);transition:all 1s var(--e)}
+#icon{position:absolute;left:114.5px;top:162px;width:164px;height:164px;border-radius:50%;background:#fff;transition:all 1s var(--e);overflow:hidden}
+#icon .st{position:absolute;inset:0;transition:opacity .9s var(--e),filter .9s var(--e)}
+#icon #sReady{left:9.8%;top:21.3%;width:80.4%;height:57.4%;overflow:hidden}
+#sReady img{position:absolute;width:472.37%;height:372.02%;left:-183.09%;top:-160.57%;max-width:none}
+#icon #sRest img{position:absolute;left:6.2%;top:21.3%;width:80.4%;height:57.4%;object-fit:contain;object-position:bottom;opacity:.85}
+.pulse{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);pointer-events:none;opacity:0}
+#logo{position:absolute;left:24px;top:65px;width:65.22px;height:21.76px;transition:opacity .6s}
+#chip{position:absolute;left:24px;top:301px;height:36px;width:126px;border-radius:18px;background:#fff;opacity:0;transform:translateY(10px);transition:opacity .6s var(--e),transform .6s var(--e)}
+#chip i{position:absolute;left:14px;top:14px;width:8px;height:8px;border-radius:4px;background:var(--blue);animation:dot 1.6s ease-in-out infinite}
+#chip span{position:absolute;left:30px;top:8px;font:500 14px/20px "Golos Text";letter-spacing:-.007em}
+@keyframes dot{50%{opacity:.25}}
+
+/* белая панель */
+#panel{position:absolute;left:0;top:430px;width:393px;height:422px;background:#fff;border-radius:24px 24px 44px 44px;transition:top 1.1s var(--e),height 1.1s var(--e)}
+#status{position:absolute;left:0;top:0;width:393px;height:54px;padding:14px 28px 0 32px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#status b{font:590 17px/1 -apple-system,"SF Pro Text","Golos Text",sans-serif;font-weight:600}
+#status img{width:66px;height:12px}
+
+/* содержимое состояний */
+.grp{position:absolute;inset:0;pointer-events:none}
+.grp>*{opacity:0;transform:translateY(16px);transition:opacity .55s var(--e),transform .7s var(--e)}
+.grp.on>*{opacity:1;transform:none}
+.grp.on>*:nth-child(2){transition-delay:.08s}.grp.on>*:nth-child(3){transition-delay:.16s}.grp.on>*:nth-child(4){transition-delay:.24s}
+.h1{font:700 34px/40px "Golos Text";letter-spacing:-.03em}
+.h2{font:700 28px/33px "Golos Text";letter-spacing:-.03em}
+.p{font:400 17px/24px "Golos Text";letter-spacing:-.007em;color:var(--mute)}
+.lk{font:500 16px/44px "Golos Text";letter-spacing:-.007em;color:var(--blue)}
+.warn{background:#f5f5f7;border-radius:20px;padding:19px 16px;font:500 14px/21px "Golos Text";letter-spacing:-.007em}
+#rest-card{left:24px;top:348px;width:345px;height:130px;border-radius:20px;background:#f5f5f7;box-shadow:0 10px 28px rgba(38,54,125,.12);padding:18px}
+#rest-card small{display:block;font:500 13px/16px "Golos Text"}
+#rest-card b{display:block;margin-top:6px;font:500 39px/48px "Golos Text";letter-spacing:-.03em;color:var(--blue);font-variant-numeric:tabular-nums}
+#rest-card .bar{position:absolute;left:18px;top:104px;width:309px;height:6px;border-radius:8px;background:#fff;overflow:hidden}
+#rest-card .bar i{position:absolute;left:0;top:0;bottom:0;width:191px;border-radius:8px;background:var(--blue)}
+
+/* капсула */
+#cap{position:absolute;left:24px;top:655px;width:345px;height:58px;border-radius:29px;background:linear-gradient(90deg,#8da2ff,#c0ccfb);overflow:hidden;cursor:pointer;border:0;padding:0;transition:transform .35s var(--e);z-index:4}
+#cap::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);background-size:250% 100%;background-position:150% 0;pointer-events:none}
+#cap.sheen::after{animation:sheen 1s ease forwards}
+@keyframes sheen{to{background-position:-60% 0}}
+#cap .lab{position:absolute;left:24px;top:17px;width:260px;height:24px;overflow:hidden;text-align:left}
+#cap .lab span{position:absolute;left:0;top:0;font:700 17px/24px "Golos Text";letter-spacing:-.007em;color:#fff;white-space:nowrap;transition:transform .5s var(--e),opacity .4s}
+#cap .arr{position:absolute;left:292px;top:5px;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--blue);font:400 20.4px/28.8px "Golos Text";transition:transform .45s var(--e)}
+#cap.press{transform:scale(.965)}
+#cap.press .arr{transform:translateX(-4px) scale(.92)}
+#cap .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);pointer-events:none;animation:rip .7s ease-out forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+#hint{position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(66,97,244,.18);box-shadow:0 0 0 1px rgba(66,97,244,.35);left:300px;top:664px;opacity:0;transform:scale(.6);pointer-events:none;z-index:6;transition:opacity .3s,transform .3s}
+#hint.on{opacity:1;transform:scale(1)}
+
+#div{position:absolute;left:24px;top:738px;width:345px;height:1px;background:#e6e6e9}
+#nav{position:absolute;left:16px;top:742px;width:361px;height:78px}
+#nav div{position:absolute;top:8px;width:115px;height:62px}
+#nav img{position:absolute;left:44.5px;top:7px;width:26px;height:26px}
+#nav span{position:absolute;left:0;top:36px;width:115px;text-align:center;font:500 12px/16px "Golos Text";letter-spacing:-.007em;color:var(--mute)}
+#nav .on span{font-weight:600;color:var(--blue)}
+
+/* состояния */
+body.session #cloud{height:378px;background:#fff}
+body.session #bg{left:-120px;top:-12px;width:706px;height:397.125px;--bl:0px;--sc:1;opacity:.76}
+body.session #ring{left:146.5px;top:194px;width:100px;height:100px;opacity:0}
+body.session #icon{left:146.5px;top:194px;width:100px;height:100px;opacity:0}
+body.session #logo,body.rest #logo{opacity:0}
+body.session #chip{opacity:1;transform:none}
+body.session #panel{top:352px;height:500px}
+body.rest #cloud{height:422px}
+body.rest #bg{top:-418.09px}
+body.rest #ring{left:77.5px;top:78px;width:238px;height:238px}
+body.rest #icon{left:144.5px;top:145px;width:104px;height:104px}
+body.rest #panel{top:396px;height:456px}
+#sRest{opacity:0}
+body.rest #sReady{opacity:0}body.rest #sRest{opacity:1}
+body.rest.soft #sReady{opacity:1}body.rest.soft #sRest{opacity:0}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style>
+</head>
+<body class="ready">
+<div id="ph">
+  <div id="cloud">
+    <img id="bg" src="proto/closeup.webp" alt="">
+    <img id="cl" src="proto/cloud.webp" alt="">
+    <div id="haze"></div>
+    <div id="ring"></div>
+    <div id="icon">
+      <div class="st" id="sReady"><img src="proto/stone-ready.webp" alt="Soma"></div>
+      <div class="st" id="sRest"><img src="proto/stone-rest.webp" alt="Soma отдыхает"></div>
+    </div>
+    <img id="logo" src="proto/logo.svg" alt="Soma">
+    <div id="chip"><i></i><span>Сеанс идёт</span></div>
+  </div>
+  <div id="panel"></div>
+  <div id="status"><b>9:41</b><img src="proto/status.svg" alt=""></div>
+
+  <div class="grp on" id="gReady">
+    <p class="abs h1" style="left:24px;top:469px;width:345px">Soma готова</p>
+    <p class="abs p" style="left:24px;top:514px;width:264px">Возьмите Soma в&nbsp;ту же руку, что и&nbsp;в&nbsp;первый раз. Держите, пока она мягкая</p>
+    <p class="abs lk" style="left:24px;top:586px">Как пользоваться Soma</p>
+  </div>
+  <div class="grp" id="gSession">
+    <p class="abs h2" style="left:24px;top:387px;width:345px">Soma твёрдая и&nbsp;мутная?<br>Разожмите ладонь</p>
+    <p class="abs p" style="left:24px;top:467px;width:345px;font-size:16px;line-height:22px">Боль может ненадолго усилиться,<br>вы можете остановиться в&nbsp;любой момент</p>
+    <p class="abs warn" style="left:24px;top:542px;width:345px;height:82px">Если держать камень дольше, часть воспоминания может исчезнуть навсегда.</p>
+  </div>
+  <div class="grp" id="gRest">
+    <div class="abs" id="rest-card"><small>До конца отдыха</small><b id="left">2 дня 4 ч</b><div class="bar"><i id="bar"></i></div></div>
+    <p class="abs p" style="left:24px;top:510px;width:345px">Перед следующим сеансом убедитесь, что камень снова полностью мягкий.</p>
+    <p class="abs lk" style="left:24px;top:558px">Сколько отдыхает Soma?</p>
+  </div>
+
+  <button id="cap" type="button"><span class="lab"><span id="l1">Начать сеанс</span><span id="l2" style="transform:translateY(28px);opacity:0"></span></span><span class="arr">→</span></button>
+  <div id="hint"></div>
+  <div id="div"></div>
+  <div id="nav">
+    <div class="on" style="left:8px"><img src="proto/tab-now.svg" alt=""><span>Сейчас</span></div>
+    <div style="left:123px"><img src="proto/tab-anniv.svg" alt=""><span>Годовщина</span></div>
+    <div style="left:238px"><img src="proto/tab-soma.svg" alt=""><span>Моя Soma</span></div>
+  </div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s),B=document.body,cap=$('#cap'),icon=$('#icon');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LAB={ready:'Начать сеанс',session:'Камень отложен',rest:'Камень снова мягкий'};
+const NEXT={ready:'session',session:'rest',rest:'ready'};
+let st='ready',auto=false,tm=[],anims=[],lab=0,round=0;
+const later=(f,ms)=>tm.push(setTimeout(f,reduce?Math.min(ms,400):ms));
+const clear=()=>{tm.forEach(clearTimeout);tm=[];anims.forEach(a=>a.cancel());anims=[]};
+const post=d=>{try{parent.postMessage({soma:'proto',...d},location.origin)}catch(e){}};
+
+function setLabel(t){const a=$(lab?'#l2':'#l1'),b=$(lab?'#l1':'#l2');b.textContent=t;
+  a.style.transform='translateY(-28px)';a.style.opacity=0;b.style.transition='none';b.style.transform='translateY(28px)';b.style.opacity=0;
+  b.offsetWidth;b.style.transition='';b.style.transform='none';b.style.opacity=1;lab^=1}
+
+// камень в круге дышит, от него расходятся круги (как касание)
+function readyLife(){
+  if(reduce)return;
+  anims.push(icon.animate([{transform:'scale(1)'},{transform:'scale(1.035)'},{transform:'scale(1)'}],{duration:3400,iterations:Infinity,easing:'ease-in-out'}));
+  const cl=$('#cloud');for(let i=0;i<2;i++){const p=document.createElement('i');p.className='pulse';const r=icon.getBoundingClientRect();
+    Object.assign(p.style,{left:(114.5)+'px',top:(162)+'px',width:'164px',height:'164px'});cl.insertBefore(p,$('#icon'));
+    anims.push(p.animate([{transform:'scale(1)',opacity:.9},{transform:'scale(2.3)',opacity:0}],{duration:3600,delay:i*1800,iterations:Infinity,easing:'cubic-bezier(.25,.6,.3,1)'}));
+    const a=anims[anims.length-1];a.onremove=null;p.dataset.k=1}
+}
+function killPulses(){document.querySelectorAll('.pulse').forEach(p=>p.remove())}
+
+// сеанс: крупный план мутнеет и твердеет, камень медленно «вдыхает»
+function sessionLife(){
+  const bg=$('#bg'),hz=$('#haze');
+  anims.push(hz.animate([{opacity:0},{opacity:.62}],{duration:reduce?1:5200,delay:600,fill:'forwards',easing:'ease-in'}));
+  anims.push(bg.animate([{filter:'blur(0px) saturate(1) brightness(1)'},{filter:'blur(2.5px) saturate(.35) brightness(1.12)'}],{duration:reduce?1:5200,delay:600,fill:'forwards',easing:'ease-in'}));
+  if(!reduce)anims.push(bg.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:4200,iterations:Infinity,easing:'ease-in-out'}));
+}
+
+// отдых: время идёт быстрее, полоска дотягивается до конца, камень снова прозрачный
+function restLife(){
+  const el=$('#left'),bar=$('#bar'),T0=52;let t0=performance.now();const D=reduce?300:3600;
+  const fmt=h=>{h=Math.max(0,Math.round(h));const d=Math.floor(h/24),r=h%24;
+    const dw=d%10==1&&d%100!=11?'день':(d%10>=2&&d%10<=4&&(d%100<10||d%100>=20))?'дня':'дней';
+    return d?`${d}\u00a0${dw}${r?` ${r}\u00a0ч`:''}`:`${r}\u00a0ч`};
+  el.textContent=fmt(T0);bar.style.width='191px';
+  const tick=now=>{if(st!=='rest')return;const k=Math.min(1,(now-t0-900)/D);if(k<0){requestAnimationFrame(tick);return}
+    const e=1-Math.pow(1-k,2);el.textContent=fmt(T0*(1-e));bar.style.width=(191+118*e)+'px';
+    if(k<1)requestAnimationFrame(tick);else{B.classList.add('soft')}};
+  requestAnimationFrame(tick);
+}
+
+function go(to,fromUser){
+  clear();killPulses();
+  const was=st;st=to;
+  B.classList.remove('ready','session','rest','soft');B.classList.add(to);
+  ['gReady','gSession','gRest'].forEach(id=>$('#'+id).classList.toggle('on',id==='g'+to[0].toUpperCase()+to.slice(1)));
+  if(was===to&&lab===0)$('#l1').textContent=LAB[to];else setLabel(LAB[to]);
+  $('#haze').style.opacity=0;$('#bg').style.filter='';
+  post({state:to});
+  if(to==='ready'){later(readyLife,900);if(auto&&was==='rest'){round++;auto=false;post({done:true})}else if(auto)later(()=>press(),3400)}
+  if(to==='session'){sessionLife();if(auto)later(()=>press(),6200)}
+  if(to==='rest'){restLife();if(auto)later(()=>press(),6000)}
+}
+function press(e){
+  cap.classList.remove('sheen');cap.offsetWidth;cap.classList.add('sheen','press');
+  const r=document.createElement('i');r.className='rip';const x=e&&e.offsetX!=null?e.offsetX:316,y=e&&e.offsetY!=null?e.offsetY:29;
+  Object.assign(r.style,{left:(x-180)+'px',top:(y-180)+'px',width:'360px',height:'360px'});cap.appendChild(r);setTimeout(()=>r.remove(),800);
+  if(!e){$('#hint').classList.add('on');setTimeout(()=>$('#hint').classList.remove('on'),420)}
+  setTimeout(()=>{cap.classList.remove('press');go(NEXT[st],!!e)},260);
+}
+cap.addEventListener('click',e=>{if(e.isTrusted){auto=false}press(e)});
+
+addEventListener('message',e=>{const d=e.data;if(!d||d.soma!=='proto'||e.origin!==location.origin)return;
+  if(d.cmd==='play'){if(!auto){auto=true;go('ready')}}
+  if(d.cmd==='stop'){auto=false;clear();go('ready')}
+});
+go('ready');
+if(location.hash==='#play'){auto=true;go('ready')}
+}
+</script>
+</body>
+</html>

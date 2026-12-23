@@ -151,9 +151,9 @@ p{margin:0}
 /* 7 приложение */
 .phone{position:absolute;left:43.26rem;top:16.1rem;width:57.58rem;height:108.35rem;transform-origin:50% 0;will-change:transform}
 .phone>img{width:100%;height:100%}
-.screen{position:absolute;left:10.32%;top:4.05%;width:79.27%;height:89.02%;border-radius:5.6rem;overflow:hidden;opacity:0;background:#F3F2FA}
-.screen iframe{border:0;width:390px;height:824px;transform-origin:0 0;position:absolute;left:0;top:0}
-.app-l{position:absolute;left:4.8rem;top:23.4rem;width:38.6rem;color:var(--mute);line-height:1.3}
+.screen{position:absolute;left:10.32%;top:4.05%;width:79.27%;height:89.02%;border-radius:5.6rem;overflow:hidden;background:#fff}
+.screen iframe{border:0;width:393px;height:852px;transform-origin:0 0;position:absolute;left:0;top:0}
+.app-l{position:absolute;left:4.8rem;top:23.4rem;width:38.6rem}
 .app-r{position:absolute;left:100.1rem;bottom:2.3rem;width:35rem;color:var(--mute);line-height:1.47}
 .stk{position:absolute;width:24rem;padding:1.6rem 1.8rem;border-radius:2rem;background:var(--soft);display:flex;flex-direction:column;gap:.8rem;box-shadow:0 1rem 3rem rgba(29,29,31,.06)}
 .stk b{font-weight:500;font-size:3rem;line-height:4rem;color:var(--blue)}
@@ -545,35 +545,6 @@ body{font-size:1.7rem;line-height:2.4rem}
 .rwph{display:block;width:100%;height:20rem;object-fit:cover;border-radius:1.2rem;margin-top:.8rem}
 }
 
-/* === «Приложение» — блок по Figma 743:5576 (23 дек). Размеры из макета 1920: 1 px макета = .075rem; тексты в карточках — в cqw карточки, чтобы масштабировались вместе с ней === */
-#app{position:relative;height:auto;padding:4.8rem 0;overflow:hidden}
-.apx{position:relative;width:144rem;height:81rem;margin:0 auto}
-.apc{position:absolute;top:19.5rem;width:23.25rem;aspect-ratio:310/650;border-radius:2.25rem;overflow:hidden;container-type:inline-size;background:#f5f5f7}
-#apc1{left:5.625rem}#apc2{left:30.75rem}#apc3{left:90rem}#apc4{left:115.125rem}
-.apc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.08;will-change:transform}
-.apt{position:absolute;z-index:1;margin:0;font-weight:500;font-size:10.32cqw;line-height:11.61cqw;color:#1d1d1f;white-space:nowrap}
-#apc1 .apt{left:7.74cqw;top:9.68cqw}
-#apc2 .apt{left:9.8cqw;top:175.2cqw}
-#apc3 .apt{left:0;right:0;top:89.5cqw;text-align:center}
-#apc4 .apt{left:8.55cqw;top:176.25cqw}
-.apph{position:absolute;left:54rem;top:3.75rem;width:36rem;aspect-ratio:480/1000;will-change:transform}
-.apph img{width:100%;height:100%;display:block}
-/* мягкие круги от камня на экране — как ожидание касания */
-.apph .ring{position:absolute;left:50.16%;top:33.1%;width:26.35%;aspect-ratio:1;border-radius:50%;border:.15rem solid rgba(255,255,255,.85);translate:-50% -50%;opacity:0;animation:apRing 4.8s cubic-bezier(.25,.6,.3,1) infinite;pointer-events:none}
-.apph .ring+.ring{animation-delay:2.4s}
-.apn{width:54.6rem;margin:-1.6rem 0 0 50.4rem}
-@media(max-width:1100px){.apn{width:auto;max-width:56rem;margin:3.2rem 1.6rem 0}}
-@media(min-width:761px) and (max-width:1100px){.apn{margin:4.8rem 3.2rem 0 22.4rem}}
-@keyframes apRing{0%{scale:1;opacity:.0}12%{opacity:.9}100%{scale:2.6;opacity:0}}
-@media(prefers-reduced-motion:reduce){.apph .ring{animation:none}}
-@media(max-width:1100px){
- #app{padding:6.4rem 1.6rem}
- .apx{width:100%;height:auto;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
- .apph{position:relative;left:auto;top:auto;grid-column:1/-1;width:min(30rem,70%);margin:0 auto 1.6rem}
- .apc{position:relative;left:auto!important;top:auto;width:auto;border-radius:2rem}
- #apc1{order:1}#apc2{order:2}#apc3{order:3}#apc4{order:4}
-}
-@media(min-width:761px) and (max-width:1100px){#app{padding:9.6rem 3.2rem}.apx{grid-template-columns:repeat(4,1fr)}.apph{width:36rem}}
 </style>
 </head>
 <body class="lock">
@@ -647,16 +618,13 @@ body{font-size:1.7rem;line-height:2.4rem}
   <div class="card cyc" id="cyc"><div class="ph"><img src="img/card3.webp" alt=""></div><div class="t" style="left:1.9rem"><p class="h3">Годовой цикл</p><p class="lead" style="width:34.4rem;margin-top:4rem">В&nbsp;годовщину первого прикосновения Soma снова становится прозрачной, но&nbsp;сохраняет свой оттенок.</p></div></div>
 </section>
 
-<section id="app" data-head="light">
-  <!-- блок по Figma 743:5576 «30 · App Store · концепт» (23 дек). Прежняя сцена с живым приложением — в git до коммита «Приложение: блок из Figma…» и в landing-v4/old-app-section.html -->
-  <div class="apx">
-    <div class="apc" id="apc1"><img decoding="async" src="img/app-c1.webp" loading="lazy" alt="Экран приложения «Soma готова»"><p class="apt">Soma готова<br>к&nbsp;сеансу</p></div>
-    <div class="apc" id="apc2"><img decoding="async" src="img/app-c2.webp" loading="lazy" alt="Экран приложения «Soma твёрдая и мутная? Разожмите ладонь»"><p class="apt">Когда пора<br>разжать ладонь</p></div>
-    <div class="apph" id="apPh"><img decoding="async" src="img/app-phone.webp" loading="lazy" alt="Приложение Soma: «Добро пожаловать в Soma»"><i class="ring"></i><i class="ring"></i></div>
-    <div class="apc" id="apc3"><img decoding="async" src="img/app-c3.webp" loading="lazy" alt="Экраны приложения: сколько осталось отдыхать"><p class="apt">Сколько осталось<br>отдыхать</p></div>
-    <div class="apc" id="apc4"><img decoding="async" src="img/app-c4.webp" loading="lazy" alt="Экран приложения «Годовщина»"><p class="apt">Первое<br>прикосновение</p></div>
-  </div>
-  <p class="apn lead" id="apN">Приложение станет доступно после покупки Soma. Оно подскажет, когда камень готов к сеансу, когда пора разжать ладонь, сколько осталось отдыхать и сколько дней до годовщины первого прикосновения.</p>
+<section id="app" class="scene" data-head="light">
+  <!-- прежняя композиция с телефоном (23 дек, по просьбе Карины); в экране — прототип app/proto.html по Figma 301:1164. Блок с четырьмя карточками сохранён в landing-v4/cards-app-section.html -->
+  <p class="app-l lead" id="appL">Приложение станет доступно после покупки Soma. Оно подскажет, когда камень готов к&nbsp;сеансу, когда пора разжать ладонь, сколько осталось отдыхать и&nbsp;сколько дней до&nbsp;годовщины первого прикосновения.</p>
+  <p class="app-r" id="appR">Только самое нужное. Приложение не&nbsp;знает ни&nbsp;ваших воспоминаний, ни&nbsp;ваших переживаний.</p>
+  <div class="phone" id="phone"><img decoding="async" src="img/phone.webp" loading="lazy" alt="Приложение «Ваша Soma» в телефоне"><div class="screen" id="screen"><iframe id="appF" title="Прототип приложения «Ваша Soma»" loading="lazy"></iframe></div></div>
+  <div class="stk" id="stk1" style="left:84.6rem;top:30.4rem"><p class="cap">Состояние</p><b>Готова</b></div>
+  <div class="stk" id="stk2" style="left:35.4rem;top:66.4rem"><p class="cap">До годовщины первого прикосновения</p><p style="display:flex;gap:.6rem;align-items:baseline"><b>3</b><span class="cap">дня</span></p><div class="bar"><i></i></div></div>
 </section>
 
 <section id="reviews" data-head="dark">
@@ -830,7 +798,7 @@ function words(el){const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{if(
   const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;while(n=tw.nextNode())if(/\S\s+\S/.test(n.nodeValue.trim())||/\s\S/.test(n.nodeValue))last=n;
   if(!last)return;const v=last.nodeValue.replace(/\s+$/,''),k=v.search(/\s\S+$/);if(k<0)return;const tail=v.slice(k+1);if(tail.length>14)return;
   last.nodeValue=v.slice(0,k)+'\u00a0'+tail+last.nodeValue.slice(v.length)})}
-['#heroDesc','#relA','#rvH','#product .ttl','#s2 .s2sub'].forEach(q=>words($(q)));
+['#heroDesc','#relA','#appL','#rvH','#product .ttl','#s2 .s2sub'].forEach(q=>words($(q)));
 $$('.rw .n').forEach(words);
 
 /* живой 3D-камень: грузится, когда экран цветов близко */
@@ -970,17 +938,39 @@ function start(){
  {const place=()=>{const s2=$('#s2 .s2sub');if(innerWidth<=1100){s2.style.top='';return}
    const t1=$('#w1'),p1=$('#s1 .s1sub'),t2=$('#s2 .stm');s2.style.top=(t2.offsetTop+t2.offsetHeight+(p1.offsetTop-t1.offsetTop-t1.offsetHeight))+'px'};
   place();addEventListener('resize',place);document.fonts.ready.then(place)}
- /* --- 7 приложение: блок из Figma 743:5576 — спокойно поднимается, без покачивания (по её просьбе) --- */
- {const cards=['#apc2','#apc3','#apc1','#apc4'];
-  if(!mob){
-   const tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#app',start:'top 85%',end:'top 5%',scrub:reduce?true:.9,invalidateOnRefresh:true}});
-   tl.fromTo('#apPh',{y:()=>90*u(),autoAlpha:0,scale:.96},{y:0,autoAlpha:1,scale:1,duration:1})
-     .fromTo(cards,{y:()=>120*u(),autoAlpha:0},{y:0,autoAlpha:1,duration:.8,stagger:.12},.15)
-     .fromTo(cards.map(c=>c+' .apt'),{autoAlpha:0,y:()=>14*u()},{autoAlpha:1,y:0,duration:.4,stagger:.12},.55)
-     .fromTo('#apN',{autoAlpha:0,y:()=>14*u()},{autoAlpha:1,y:0,duration:.4},'-=.2');
+ /* --- 7 приложение «Ваша Soma»: прежняя сцена с телефоном, в экране прототип по Figma 301:1164 --- */
+ {const ph=$('#phone'),f=$('#appF'),scr=$('#screen');let loaded=0,on=false;
+  const fit=()=>{const k=u(),th=innerHeight-128*k;return Math.min(1,th/(1083.45*k))};
+  const fitApp=()=>{f.style.transform=`scale(${scr.offsetWidth/393})`};addEventListener('resize',fitApp);
+  const load=()=>{if(loaded)return;loaded=1;f.src='app/proto.html';f.addEventListener('load',()=>{fitApp();if(on)send('play')},{once:true})};
+  const send=c=>{try{f.contentWindow&&f.contentWindow.postMessage({soma:'proto',cmd:c},location.origin)}catch(e){}};
+  // история в телефоне идёт сама, пока экран виден: готова → сеанс → отдых → снова готова
+  // наклейка «Состояние» повторяет то, что сейчас в телефоне
+  const SN={ready:'Готова',session:'Сеанс идёт',rest:'Отдыхает'},sb=$('#stk1 b');
+  addEventListener('message',e=>{const d=e.data;if(e.origin!==location.origin||!d||d.soma!=='proto'||!d.state||!SN[d.state])return;
+   if(sb.textContent!==SN[d.state]){g.fromTo(sb,{autoAlpha:0,y:6},{autoAlpha:1,y:0,duration:.4});sb.textContent=SN[d.state]}});
+  const play=v=>{if(v===on)return;on=v;load();send(v?'play':'stop')};
+  ST.create({trigger:'#app',start:'top 200%',once:true,onEnter:load});
+  if(mob){
+   ST.create({trigger:'#phone',start:'top 75%',end:'bottom 15%',onToggle:s=>play(s.isActive)});
+   scr.style.pointerEvents='auto';
   }else{
-   ['#apPh',...cards.slice().sort(),'#apN'].forEach(q=>g.fromTo(q,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:reduce?0:.8,ease:'power2.out',scrollTrigger:{trigger:q,start:'top 90%',toggleActions:'play none none reverse'}}));
-  }}
+  const tl=g.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#app',start:'top top',end:'+=400%',pin:true,scrub:reduce?true:.8,invalidateOnRefresh:true,
+    onUpdate:s=>{scr.style.pointerEvents=s.progress>.62?'auto':'none';play(s.progress>.62&&s.progress<.999)},
+    onLeave:()=>play(false),onLeaveBack:()=>play(false)}});
+  g.set('#appL',{autoAlpha:0});
+  tl.fromTo(ph,{y:()=>innerHeight},{y:0,duration:1,ease:reduce?E:'power2.out'})
+   .set('#appL',{autoAlpha:1},'-=.2')
+   .fromTo('#appL .w',{opacity:0,filter:BL},{opacity:1,filter:'blur(0px)',duration:.5,stagger:.02},'<')
+   .fromTo('#appR',{autoAlpha:0,y:()=>16*u()},{autoAlpha:1,y:0,duration:.5},'-=.3')
+   .fromTo('#stk1',{autoAlpha:0,y:()=>24*u(),scale:.94},{autoAlpha:1,y:0,scale:1,duration:.5},'+=.05')
+   .fromTo('#stk2',{autoAlpha:0,y:()=>24*u(),scale:.94},{autoAlpha:1,y:0,scale:1,duration:.5},'-=.2')
+   .to({},{duration:.5})
+   .to(['#stk1','#stk2','#appL','#appR'],{autoAlpha:0,duration:.4})
+   .to(ph,{scale:fit,y:()=>104*u()-161*u(),duration:1.1},'<')
+   .to({},{duration:2.4});
+  }
+  fitApp();}
 
  /* --- 8 отзывы --- */
  if(!mob){
