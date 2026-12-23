@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Soma — персональный камень для работы с эмоциональной болью</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="claude:search" content="Учебный рекламный лендинг вымышленного камня Soma для работы с эмоциональной болью. Страница с прелоадером, видео внутри букв, закреплёнными сценами при прокрутке, карточками с раскрытием фото, приложением в мокапе телефона, отзывами, FAQ и карточкой товара. Белый фон, синий акцент, гротеск Golos Text.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -820,11 +820,16 @@ function words(el){const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{if(
   parts.forEach(p=>{if(!p)return;if(/^[ \t\n]+$/.test(p))f.appendChild(document.createTextNode(' '));else{const w=document.createElement('span');w.className='w';w.textContent=p;f.appendChild(w);out.push(w)}});c.replaceWith(f)}
   else if(c.nodeType===1&&c.tagName!=='BR'){if(c.classList.contains('pl')){out.push(c)}else walk(c)}})};walk(el);return out}
 /* без висячих предлогов (22 дек, Карина): короткие предлоги, союзы и частицы приклеиваются неразрывным пробелом к следующему слову, «ли/же/бы» и тире — к предыдущему */
-{const SH='а|в|во|и|к|ко|с|со|у|о|об|от|до|из|за|на|по|не|ни|но|да|без|для|под|над|при|про|что|как|или|это|его|её|их|все|всё|вы|мы|я|он|она|они|ей|ему|чем|где|уже|раз|так|то|ли|бы|же|если|чтобы|когда';
- const fwd=new RegExp('(^|[\\s\u00a0(«"—])('+SH+')\\s+(?=\\S)','gi'),back=/\s+(ли|же|бы|—)(?=[\s\u00a0,.?!»]|$)/gi;
+{const SH='а|в|во|и|к|ко|с|со|у|о|об|от|до|из|за|на|по|не|ни|но|да|без|для|под|над|при|про|что|чего|чем|как|или|это|эта|этот|его|её|их|все|всё|вы|мы|я|ты|он|она|оно|они|ей|ему|им|ней|нему|вам|нам|мне|вас|нас|где|уже|раз|так|то|ли|бы|же|если|чтобы|когда|пока|ваш|ваша|ваши|свою|свой|моя|мой|один|одна|ещё|только|сама|сам';
+ const fwd=new RegExp('(^|[\\s\u00a0(«"—])('+SH+')[ \\t\\n]+(?=\\S)','gi'),back=/\s+(ли|же|бы|—)(?=[\s\u00a0,.?!»]|$)/gi;
  const fix=t=>{let p;do{p=t;t=t.replace(fwd,(m,a,w)=>a+w+'\u00a0')}while(t!==p);return t.replace(back,'\u00a0$1')};
  const walk=n=>{for(const c of n.childNodes){if(c.nodeType===3){const v=fix(c.nodeValue);if(v!==c.nodeValue)c.nodeValue=v}else if(c.nodeType===1&&!/^(SCRIPT|STYLE|SVG|IFRAME|VIDEO)$/i.test(c.tagName))walk(c)}};
- walk(document.body)}
+ walk(document.body);
+ // последнее слово абзаца не остаётся одно на строке: склеиваем его с предыдущим
+ $$('p,h1,h2,h3,li,.lead,.cap,.qr>span:first-child,.apt,.rw .v').forEach(el=>{if(el.textContent.trim().length<24)return;
+  const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;while(n=tw.nextNode())if(/\S\s+\S/.test(n.nodeValue.trim())||/\s\S/.test(n.nodeValue))last=n;
+  if(!last)return;const v=last.nodeValue.replace(/\s+$/,''),k=v.search(/\s\S+$/);if(k<0)return;const tail=v.slice(k+1);if(tail.length>14)return;
+  last.nodeValue=v.slice(0,k)+'\u00a0'+tail+last.nodeValue.slice(v.length)})}
 ['#heroDesc','#relA','#rvH','#product .ttl','#s2 .s2sub'].forEach(q=>words($(q)));
 $$('.rw .n').forEach(words);
 
@@ -840,8 +845,8 @@ need.push(new Promise(r=>{const t=setInterval(()=>{if(window.gsap&&window.Scroll
 let done=0,shown=0;const total=need.length,pct=$('#pct'),t0=performance.now();
 need.forEach(p=>p.then(()=>done++));
 let seen=false;try{seen=!!localStorage.getItem('soma-seen');localStorage.setItem('soma-seen','1')}catch(e){}
-const cap=setTimeout(()=>done=total,seen?3500:9000);
-(function tick(){const target=done/total*100,minT=Math.min(100,(performance.now()-t0)/(seen?5:16));shown+=(Math.min(target,minT)-shown)*(seen?.3:.12);if(target>=100&&minT>=100&&shown>99.4)shown=100;pct.textContent=Math.round(shown)+'%';if(shown<100)requestAnimationFrame(tick);else{clearTimeout(cap);start()}})();
+const cap=setTimeout(()=>done=total,seen?4500:10000);
+(function tick(){const target=done/total*100,minT=Math.min(100,(performance.now()-t0)/(seen?14:25));shown+=(Math.min(target,minT)-shown)*(seen?.3:.12);if(target>=100&&minT>=100&&shown>99.4)shown=100;pct.textContent=Math.round(shown)+'%';if(shown<100)requestAnimationFrame(tick);else{clearTimeout(cap);start()}})();
 
 const MOB=matchMedia('(max-width:1100px)');
 MOB.addEventListener('change',()=>location.reload());
