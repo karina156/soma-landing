@@ -355,6 +355,8 @@ body{font-size:1.6rem;line-height:2.4rem}
 /* цвета и цикл */
 #stone{display:flex;flex-direction:column;padding:9.6rem 0 4rem;overflow:clip}
 .stone{order:-1}
+/* во всю ширину экрана — без скруглений */
+.hero-media,.rel-v,#pause .pv{border-radius:0}
 .stone{position:relative;z-index:1;left:auto;top:auto;margin:0 auto;width:30rem;height:22.1rem}
 .st-txt{position:relative;left:auto;bottom:auto;width:auto;padding:3.2rem 1.6rem 0}
 .sws{position:relative;right:auto;bottom:auto;flex-direction:row;width:auto;padding:2.4rem 1.6rem 4rem}
@@ -526,7 +528,7 @@ body{font-size:1.7rem;line-height:2.4rem}
 #s2{position:relative;z-index:2;color:#fff;height:100svh;margin:4.8rem -1.6rem -100svh;padding:10.4rem 1.6rem 5.2rem;display:flex;flex-direction:column}
 #s2 .stm{margin-top:2.4rem}
 #s2 .s2sub{margin-top:auto}
-.how-v{height:100svh;margin:0 -1.6rem}
+.how-v{height:100svh;margin:0 -1.6rem;border-radius:0}
 /* приложение: стикеры у телефона */
 #app{position:relative}
 .stk{display:none}
@@ -547,7 +549,7 @@ body{font-size:1.7rem;line-height:2.4rem}
 .ins{order:5}
 .chars{order:6}.foot{order:7}
 /* характеристики: фото внутри строки «Цвет» */
-.rwph{display:block;width:100%;height:20rem;object-fit:cover;border-radius:1.2rem;margin-top:.8rem}
+.rwph{display:block;width:100%;height:20rem;object-fit:cover;border-radius:2rem;margin-top:.8rem}
 }
 
 </style>
