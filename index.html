@@ -562,6 +562,8 @@ body{font-size:1.7rem;line-height:2.4rem}
 /* мягкие круги от камня на экране — как ожидание касания */
 .apph .ring{position:absolute;left:50.16%;top:33.1%;width:26.35%;aspect-ratio:1;border-radius:50%;border:.15rem solid rgba(255,255,255,.85);translate:-50% -50%;opacity:0;animation:apRing 4.8s cubic-bezier(.25,.6,.3,1) infinite;pointer-events:none}
 .apph .ring+.ring{animation-delay:2.4s}
+.apn{width:62rem;margin:-1.6rem auto 0;text-align:center;color:var(--mute)}
+@media(max-width:1100px){.apn{width:auto;max-width:56rem;margin-top:3.2rem}}
 @keyframes apRing{0%{scale:1;opacity:.0}12%{opacity:.9}100%{scale:2.6;opacity:0}}
 @media(prefers-reduced-motion:reduce){.apph .ring{animation:none}}
 @media(max-width:1100px){
@@ -654,6 +656,7 @@ body{font-size:1.7rem;line-height:2.4rem}
     <div class="apc" id="apc3"><img decoding="async" src="img/app-c3.webp" loading="lazy" alt="Экраны приложения: сколько осталось отдыхать"><p class="apt">Сколько осталось<br>отдыхать</p></div>
     <div class="apc" id="apc4"><img decoding="async" src="img/app-c4.webp" loading="lazy" alt="Экран приложения «Годовщина»"><p class="apt">Первое<br>прикосновение</p></div>
   </div>
+  <p class="apn lead" id="apN">Приложение станет доступно после покупки Soma. Оно подскажет, когда камень готов к сеансу, когда пора разжать ладонь, сколько осталось отдыхать и сколько дней до годовщины первого прикосновения.</p>
 </section>
 
 <section id="reviews" data-head="dark">
@@ -956,13 +959,14 @@ function start(){
    const tl=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#app',start:'top 85%',end:'top 5%',scrub:reduce?true:.9,invalidateOnRefresh:true}});
    tl.fromTo('#apPh',{y:()=>90*u(),autoAlpha:0,scale:.96},{y:0,autoAlpha:1,scale:1,duration:1})
      .fromTo(cards,{y:()=>120*u(),autoAlpha:0},{y:0,autoAlpha:1,duration:.8,stagger:.12},.15)
-     .fromTo(cards.map(c=>c+' .apt'),{autoAlpha:0,y:()=>14*u()},{autoAlpha:1,y:0,duration:.4,stagger:.12},.55);
+     .fromTo(cards.map(c=>c+' .apt'),{autoAlpha:0,y:()=>14*u()},{autoAlpha:1,y:0,duration:.4,stagger:.12},.55)
+     .fromTo('#apN',{autoAlpha:0,y:()=>14*u()},{autoAlpha:1,y:0,duration:.4},'-=.2');
    // параллакс внутри карточек: соседние в разные стороны
    cards.forEach((c,i)=>g.fromTo(c+' img',{yPercent:i%2?-3:3},{yPercent:i%2?3:-3,ease:'none',scrollTrigger:{trigger:'#app',start:'top bottom',end:'bottom top',scrub:true}}));
    // телефон в центре чуть дышит вверх-вниз
    if(!reduce)g.to('#apPh',{y:()=>-8*u(),duration:3.2,ease:'sine.inOut',yoyo:true,repeat:-1,delay:1.2});
   }else{
-   ['#apPh',...cards.slice().sort()].forEach(q=>g.fromTo(q,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:reduce?0:.8,ease:'power2.out',scrollTrigger:{trigger:q,start:'top 90%',toggleActions:'play none none reverse'}}));
+   ['#apPh',...cards.slice().sort(),'#apN'].forEach(q=>g.fromTo(q,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:reduce?0:.8,ease:'power2.out',scrollTrigger:{trigger:q,start:'top 90%',toggleActions:'play none none reverse'}}));
   }}
 
  /* --- 8 отзывы --- */
