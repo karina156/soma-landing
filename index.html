@@ -102,6 +102,11 @@ p{margin:0}
 .hero-desc{position:absolute;left:4.8rem;bottom:7.2rem;width:45.6rem}
 
 /* 2 карточки */
+/* 1а цитата Дарьи по кадру 822:10910 */
+#quote{display:flex;flex-direction:column;align-items:center;justify-content:center;height:32.3rem;padding:0 4.8rem;text-align:center}
+.qt-t{width:88.8rem;max-width:100%}
+.qt-a{margin-top:2.4rem;display:flex;flex-direction:column;align-items:center}
+.qt-s{font-size:1.7rem;line-height:2.4rem;color:var(--mute)}
 #about{position:relative;height:68rem}
 .cards{position:absolute;left:4rem;top:4.8rem;display:flex;gap:2.4rem}
 .card{position:relative;width:44rem;height:56rem;border-radius:2rem;overflow:hidden;background:var(--soft);cursor:default}
@@ -331,6 +336,9 @@ body{font-size:1.6rem;line-height:2.4rem}
 .hero-media{position:relative;left:auto;top:auto;width:100%;height:auto;flex:1 1 auto;min-height:0}
 .hero-desc{position:static;width:auto;max-width:36rem;padding:2.4rem 1.6rem 4rem}
 /* карточки */
+#quote{height:auto;padding:8rem 1.6rem}
+.qt-a{margin-top:1.6rem}
+.qt-s{font-size:1.5rem;line-height:2rem}
 #about{height:auto;padding:4rem 1.6rem}
 .cards{position:static;flex-direction:column;gap:1.6rem}
 .card{width:100%;height:44rem}
@@ -444,6 +452,8 @@ body{font-size:1.7rem;line-height:2.4rem}
 /* первый экран */
 .hero-desc{max-width:49.6rem;padding:3.2rem 3.2rem 6.4rem}
 /* карточки: широкая «Можно остановить» и две рядом */
+#quote{padding:9.6rem 3.2rem}
+.qt-t{width:64rem}
 #about{padding:4rem 3.2rem}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
 .cards .card:last-child{grid-column:1/-1;order:-1}
@@ -567,6 +577,11 @@ body{font-size:1.7rem;line-height:2.4rem}
   <div class="hero-media" id="heroMedia"><video class="media" data-src="video/hero" data-now poster="img/poster-hero.jpg" muted playsinline loop autoplay preload="auto"></video></div>
   <p class="hero-desc lead" id="heroDesc">Персональное устройство для работы с&nbsp;эмоциональной болью</p>
   <a class="btn hero-btn" href="#product"><span class="rl">Заказать</span><span class="arr" aria-hidden="true"><span class="rl">→</span></span></a>
+</section>
+
+<section id="quote" data-head="light">
+  <p class="h2 qt-t" id="qtT">«Думала, что после расставания не&nbsp;смогу слушать нашу музыку. Теперь слушаю»</p>
+  <div class="qt-a" id="qtA"><p class="lead">Дарья, 25&nbsp;лет</p><p class="qt-s">Soma S, бесцветная</p></div>
 </section>
 
 <section id="about" data-head="light">
@@ -697,8 +712,7 @@ const RV=[
  ['anna','А','«Я держала Soma, пока не ушла обида на отца. Наш последний разговор я помню весь, только больше не плачу. Камень затвердел, и я его отложила»','Анна, 27 лет','Soma M, голубая'],
  ['mark','М','«После аварии я год не садился за руль. В первую минуту с Soma стало страшнее, потом отпустило. Аварию помню, а вчера сам отвёз дочь в школу»','Марк, 34 года','Soma L, бесцветная'],
  ['ilya','И','«Боялся, что забуду её лицо. Лицо осталось, и улыбка тоже. Ушло только чувство, что я опоздал»','Илья, 41 год','Soma L, синяя'],
- ['vera','В','«Пять лет носила в себе ошибку на работе. Хватило одного вечера с Soma. Теперь это просто история, которую я могу рассказать»','Вера, 30 лет','Soma S, голубая'],
- ['darya','Д','«Думала, что после расставания не смогу слушать нашу музыку. Слушаю»','Дарья, 25 лет','Soma S, бесцветная']];
+ ['vera','В','«Пять лет носила в себе ошибку на работе. Хватило одного вечера с Soma. Теперь это просто история, которую я могу рассказать»','Вера, 30 лет','Soma S, голубая']];
 const AVA={anna:1,mark:1,ilya:1,vera:1};
 const FAQ=[
  ['Можно ли выбрать, какую <em class="kw">боль</em> заберёт Soma?','Нет. Камень самостоятельно находит самое острое переживание.'],
@@ -789,7 +803,7 @@ function words(el){const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{if(
   const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;while(n=tw.nextNode())if(/\S\s+\S/.test(n.nodeValue.trim())||/\s\S/.test(n.nodeValue))last=n;
   if(!last)return;const v=last.nodeValue.replace(/\s+$/,''),k=v.search(/\s\S+$/);if(k<0)return;const tail=v.slice(k+1);if(tail.length>14)return;
   last.nodeValue=v.slice(0,k)+'\u00a0'+tail+last.nodeValue.slice(v.length)})}
-['#heroDesc','#appL','#rvH','#s2 .s2sub'].forEach(q=>words($(q)));
+['#heroDesc','#appL','#rvH','#qtT','#s2 .s2sub'].forEach(q=>words($(q)));
 $$('.rw .n').forEach(words);
 
 /* живой 3D-камень: грузится, когда экран цветов близко */
@@ -986,6 +1000,9 @@ function start(){
    .fromTo(['#qs','#faq .more','#faq .more+a'],{y:()=>innerHeight},{y:0,duration:1.15})
    .to('#faqT',{y:0,duration:1},'<.15');}
 
+ /* --- цитата Дарьи: слова проявляются из размытия --- */
+ g.fromTo('#qtT .w',{opacity:0,filter:BL},{opacity:1,filter:'blur(0px)',duration:reduce?0:.7,stagger:reduce?0:.06,ease:'power2.out',scrollTrigger:{trigger:'#quote',start:'top 75%',toggleActions:'play none none reverse'}});
+ g.fromTo('#qtA',{autoAlpha:0,y:()=>12*u()},{autoAlpha:1,y:0,duration:reduce?0:.7,delay:reduce?0:.5,ease:'power2.out',scrollTrigger:{trigger:'#quote',start:'top 75%',toggleActions:'play none none reverse'}});
  /* --- 11 карточка товара --- */
  g.from('#product .pa',{autoAlpha:0,y:()=>24*u(),duration:reduce?0:.8,stagger:reduce?0:.08,ease:'power2.out',scrollTrigger:{trigger:'#product',start:'top 70%',toggleActions:'play none none reverse'}});
  {const ths=$$('.th'),sls=$$('.sl');let cur=0;
