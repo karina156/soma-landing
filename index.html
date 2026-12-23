@@ -953,6 +953,10 @@ function start(){
    .to({},{duration:.4});
   HD.push([tl.scrollTrigger,p=>p<.53&&cur!=0]);}}
 
+ /* «Когда отпустить»: абзац под заголовком на том же расстоянии, что в «Как работает» (заголовки разной высоты) */
+ {const place=()=>{const s2=$('#s2 .s2sub');if(innerWidth<=1100){s2.style.top='';return}
+   const t1=$('#w1'),p1=$('#s1 .s1sub'),t2=$('#s2 .stm');s2.style.top=(t2.offsetTop+t2.offsetHeight+(p1.offsetTop-t1.offsetTop-t1.offsetHeight))+'px'};
+  place();addEventListener('resize',place);document.fonts.ready.then(place)}
  /* --- 7 приложение: блок из Figma 743:5576 — спокойно поднимается, картинки в карточках слегка плывут --- */
  {const cards=['#apc2','#apc3','#apc1','#apc4'];
   if(!mob){
