@@ -53,15 +53,37 @@ void main(){vec3 V=normalize(vV);
 const CORE = [new THREE.Color(.86, .88, .93), new THREE.Color(.55, .68, .96), new THREE.Color(.36, .42, .88)];
 const coreOf = b => { b = Math.max(0, Math.min(2, b)); const i = Math.min(1, Math.floor(b)), t = b - i; return CORE[i].clone().lerp(CORE[i + 1], t); };
 
-// сетка грузится один раз на все экземпляры
-let geoP = null;
-const loadGeo = () => geoP || (geoP = import('./soma-geo-v2.js').then(({ default: G }) => {
+// сетка лежит в soma-geo-v2.bin.gz: те же числа без потерь, но в 6 раз легче (дельты по осям, байты раскладкой, gzip);
+// если браузер не умеет распаковывать, берётся прежний soma-geo-v2.js
+const GEO = { count: 12162, icount: 72960, ps: 1.1550464630126953, ds: 0.10621076822280884 };
+async function geoBin() {
+  if (!('DecompressionStream' in self)) throw 0;
+  const r = await fetch(new URL('./soma-geo-v2.bin.gz', import.meta.url)); if (!r.ok) throw 0;
+  let ab = await r.arrayBuffer(); const h = new Uint8Array(ab, 0, 2);
+  if (h[0] === 0x1f && h[1] === 0x8b) ab = await new Response(new Blob([ab]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const u = new Uint8Array(ab), n = GEO.count, m = n * 3, ic = GEO.icount; let o = 0;
+  const p16 = len => { const a = new Int16Array(len); for (let i = 0; i < len; i++) a[i] = u[o + i] | (u[o + len + i] << 8); o += len * 2; return a; };
+  // оси лежат подряд (все x, все y, все z) дельтами; собираем обратно в xyz
+  const unsoa = (d, Out) => { const a = new Out(m); for (let k = 0; k < 3; k++) { let v = 0; for (let i = 0; i < n; i++) { v = (v + d[k * n + i]) << 16 >> 16; a[i * 3 + k] = v; } } return a; };
+  const P = unsoa(p16(m), Int16Array);
+  const Nd = new Int8Array(u.buffer, u.byteOffset + o, m); o += m;
+  const N = new Int8Array(m); for (let k = 0; k < 3; k++) { let v = 0; for (let i = 0; i < n; i++) { v = (v + Nd[k * n + i]) << 24 >> 24; N[i * 3 + k] = v; } }
+  const D = unsoa(p16(m), Int16Array);
+  const Id = p16(ic), I = new Uint16Array(ic); { let v = 0; for (let i = 0; i < ic; i++) { v = (v + Id[i]) & 0xffff; I[i] = v; } }
+  return { G: GEO, P, N, D, I };
+}
+async function geoJs() {
+  const { default: G } = await import('./soma-geo-v2.js');
   const bs = atob(G.b64), u8 = new Uint8Array(bs.length);
   for (let i = 0; i < bs.length; i++) u8[i] = bs.charCodeAt(i);
   const n = G.count, b = u8.buffer; let o = 0;
   const take = (T, len) => { const a = new T(b.slice(o, o + len * T.BYTES_PER_ELEMENT)); o += len * T.BYTES_PER_ELEMENT; return a; };
   const P = take(Int16Array, n * 3), N = take(Int8Array, n * 3); o += G.pad || 0;
   const D = take(Int16Array, n * 3), I = take(Uint16Array, G.icount);
+  return { G, P, N, D, I };
+}
+let geoP = null;
+const loadGeo = () => geoP || (geoP = geoBin().catch(geoJs).then(({ G, P, N, D, I }) => {
   const f = (a, s) => Float32Array.from(a, v => v / s);
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(f(P, 32767 / G.ps), 3));

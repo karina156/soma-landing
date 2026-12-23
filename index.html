@@ -766,8 +766,8 @@ szs.forEach(b=>b.addEventListener('click',()=>setSize(b)));
 
 /* видео в родном разрешении 1344: AV1 (webm) или H.264 (mp4); грузятся по мере приближения */
 const vids=$$('video');
-// AV1 (webm) там, где браузер его умеет: в 6–8 раз легче при том же качестве; иначе H.264
-const vext=document.createElement('video').canPlayType('video/webm; codecs="av01.0.05M.08"')?'.webm':'.mp4';
+// AV1 (webm) там, где браузер его умеет; Safari без AV1 берёт HEVC (втрое легче H.264 при том же качестве); иначе H.264
+const vext=(t=>t.canPlayType('video/webm; codecs="av01.0.05M.08"')?'.webm':t.canPlayType('video/mp4; codecs="hvc1.1.6.L120.90"')?'.hevc.mp4':'.mp4')(document.createElement('video'));
 const vload=v=>{if(!v.src){v.preload='auto';v.src=v.dataset.src+vext}};
 vids.filter(v=>'now' in v.dataset).forEach(vload);
 // крупный план в «Как работает» снят замедленно: показываю его в 1,5 раза быстрее
@@ -807,7 +807,7 @@ function words(el){const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{if(
 $$('.rw .n').forEach(words);
 
 /* живой 3D-камень: грузится, когда экран цветов близко */
-{const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const sc=document.createElement('script');sc.type='module';sc.src='stone3d.js?v=3';document.body.appendChild(sc)},{rootMargin:'150% 0px'});io.observe($('#stone'))}
+{const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const sc=document.createElement('script');sc.type='module';sc.src='stone3d.js?v=4';document.body.appendChild(sc)},{rootMargin:'150% 0px'});io.observe($('#stone'))}
 
 /* прототип приложения в телефоне */
 
